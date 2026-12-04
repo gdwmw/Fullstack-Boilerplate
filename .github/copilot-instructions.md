@@ -35,6 +35,10 @@
 - Put code in the narrowest place that fits: a part used by one module goes in that module's `batches/`, a part shared across modules goes in `components/`, and a non-UI helper goes in `utils/`.
 - `.gitkeep` files are placeholders only. Do not copy them into real routes, and remove one when you add a real file to its folder.
 
+## Imports
+
+- Use only plain `import` statements. Do not use `import type`, `import { type X }`, or any other import variant. Import types the same way as values (`import { IFoo } from "..."`) even if they are used only as types.
+
 ## Declarations
 
 - Declare React components with the `FC` type and an explicit return type. Use the appropriate return type for async or null-rendering components. Do not declare components with the `function` keyword.

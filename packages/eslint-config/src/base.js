@@ -3,6 +3,7 @@ import eslintConfigPrettier from "eslint-config-prettier";
 import perfectionist from "eslint-plugin-perfectionist";
 import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 import turboPlugin from "eslint-plugin-turbo";
+import unusedImports from "eslint-plugin-unused-imports";
 import tseslint from "typescript-eslint";
 
 /**
@@ -20,6 +21,7 @@ export const baseConfig = [
   {
     plugins: {
       turbo: turboPlugin,
+      "unused-imports": unusedImports,
     },
     rules: {
       "turbo/no-undeclared-env-vars": "warn",
@@ -35,14 +37,7 @@ export const baseConfig = [
       "@typescript-eslint/no-empty-object-type": "off",
       "@typescript-eslint/no-explicit-any": "warn",
       "@typescript-eslint/no-unused-expressions": "warn",
-      "@typescript-eslint/no-unused-vars": [
-        "warn",
-        {
-          argsIgnorePattern: "^_",
-          caughtErrorsIgnorePattern: "^_",
-          varsIgnorePattern: "^_",
-        },
-      ],
+      "@typescript-eslint/no-unused-vars": "off",
       "@typescript-eslint/prefer-function-type": "warn",
       "arrow-body-style": ["warn", "as-needed"],
       complexity: ["warn", 25],
@@ -112,6 +107,15 @@ export const baseConfig = [
       "prefer-const": "warn",
       "prefer-promise-reject-errors": "warn",
       "prefer-template": "warn",
+      "unused-imports/no-unused-imports": "warn",
+      "unused-imports/no-unused-vars": [
+        "warn",
+        {
+          argsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
+        },
+      ],
     },
   },
   {

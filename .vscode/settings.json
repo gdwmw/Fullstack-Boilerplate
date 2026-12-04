@@ -5,7 +5,7 @@
   "editor.codeActionsOnSave": {
     "source.fixAll": "explicit",
     "source.addMissingImports.ts": "explicit",
-    "source.organizeImports": "explicit"
+    "source.organizeImports": "never"
   },
   "explorer.fileNesting.enabled": true,
   "workbench.iconTheme": "material-icon-theme",

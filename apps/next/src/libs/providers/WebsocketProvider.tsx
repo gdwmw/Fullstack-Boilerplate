@@ -7,7 +7,7 @@ import { clientEnv } from "@/src/environments/env.client";
 import { websocket } from "@/src/utils/server/websocket";
 
 interface IWebsocketContext {
-  clientId: string;
+  clientId: null | string;
   subscribe: (channel: string) => void;
   unsubscribe: (channel: string) => void;
   ws: null | WebSocket;
@@ -20,10 +20,18 @@ type T = Readonly<PropsWithChildren>;
 export const WebsocketProvider: FC<T> = (props): ReactElement => {
   const session = useSession();
   const [ws, setWs] = useState<null | WebSocket>(null);
-  const [uuid] = useState(() => crypto.randomUUID());
-  const clientId = [session.data?.user?.id, uuid].join("-");
+  const [clientId, setClientId] = useState<null | string>(null);
   const connectionRef = useRef<null | WebSocket>(null);
   const subscriptionsRef = useRef(new Set<string>());
+
+  useEffect(() => {
+    const userId = session.data?.user?.id;
+    const uuid = crypto.randomUUID();
+    if (userId && uuid) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      setClientId([userId, uuid].join("-"));
+    }
+  }, [session.data?.user?.id]);
 
   const subscribe = useCallback((channel: string) => {
     if (subscriptionsRef.current.has(channel)) {
