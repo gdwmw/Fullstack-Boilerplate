@@ -84,7 +84,7 @@ export const service = {
         name: payload.name,
         password: hashedPassword,
         phone: payload.phone,
-        role: payload.role ?? "user",
+        role: "user",
         username: payload.username,
       },
       omit: { ...USER_OMIT_FIELDS, imageId: true },

@@ -1,4 +1,4 @@
-import { INextAuthResponse } from "../utils/api/authentication/type";
+import { INextAuthResponse } from "../utils/api/authentication/types";
 
 import "next-auth";
 import "next-auth/jwt";

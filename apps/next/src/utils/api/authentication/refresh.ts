@@ -2,7 +2,7 @@ import { ISuccessResponse } from "@repo/types";
 import axios from "axios";
 
 import { postApi } from "../base";
-import { IAuthResponse } from "./type";
+import { IAuthResponse } from "./types";
 
 const label = "refresh";
 

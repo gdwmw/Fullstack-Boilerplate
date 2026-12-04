@@ -1,4 +1,21 @@
-import { IFilesModel, IUsersModel } from "@repo/types";
+import { IFilesModel, USER_OMIT_FIELDS } from "@repo/types";
+
+interface UsersModel {
+  createdAt: Date;
+  email: string;
+  id: string;
+  imageId: null | string;
+  name: string;
+  password: null | string;
+  phone: string;
+  role: "admin" | "user";
+  updatedAt: Date;
+  username: string;
+}
+
+export interface IUsersModel extends Omit<UsersModel, keyof typeof USER_OMIT_FIELDS> {
+  image: IFilesModel | null;
+}
 
 export interface IAuthResponse extends IUsersModel {
   accessToken: string;

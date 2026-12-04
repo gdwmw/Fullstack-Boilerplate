@@ -1,4 +1,6 @@
-import { FilesModel } from "@/elysia/src/generated/prisma/models";
+export const FORMAT_OPTIONS = ["large", "medium", "small", "thumbnail"] as const;
+
+export type TFormatKey = (typeof FORMAT_OPTIONS)[number];
 
 export interface IFormats {
   filename: string;
@@ -10,12 +12,21 @@ export interface IFormats {
   width: number;
 }
 
-export const FORMAT_OPTIONS = ["large", "medium", "small", "thumbnail"] as const;
-
-export type TFormatKey = (typeof FORMAT_OPTIONS)[number];
-
 export type TFormats = Partial<Record<TFormatKey, IFormats>>;
 
-export interface IFilesModel extends Omit<FilesModel, "formats"> {
+export interface IFilesModel {
+  createdAt: Date;
+  dominantColor: null | string;
+  filename: string;
   formats: null | TFormats;
+  height: null | number;
+  id: string;
+  mimetype: string;
+  originalFilename: string;
+  path: string;
+  placeholder: null | string;
+  size: number;
+  updatedAt: Date;
+  url: string;
+  width: null | number;
 }

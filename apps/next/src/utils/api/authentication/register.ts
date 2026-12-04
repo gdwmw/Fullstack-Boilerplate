@@ -1,7 +1,7 @@
 import { ISuccessResponse } from "@repo/types";
 
 import { postApi } from "../base";
-import { IAuthResponse } from "./type";
+import { IAuthResponse } from "./types";
 
 export interface IRegisterPayload {
   email: string;

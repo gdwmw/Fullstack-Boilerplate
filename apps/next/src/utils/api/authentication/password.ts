@@ -1,6 +1,7 @@
-import { ISuccessResponse, IUsersModel } from "@repo/types";
+import { ISuccessResponse } from "@repo/types";
 
 import { postApi } from "../base";
+import { IUsersModel } from "./types";
 
 export interface IPasswordPayload {
   newPassword: string;

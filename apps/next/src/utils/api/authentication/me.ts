@@ -1,6 +1,7 @@
-import { ISuccessResponse, IUsersModel } from "@repo/types";
+import { ISuccessResponse } from "@repo/types";
 
 import { getApi } from "../base";
+import { IUsersModel } from "./types";
 
 const label = "me";
 

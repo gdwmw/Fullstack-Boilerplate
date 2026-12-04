@@ -3,48 +3,65 @@ import { z } from "zod";
 
 const PASSWORD_MIN = 8;
 const PASSWORD_MAX = 72;
+const PASSWORD_SYMBOLS = "!@#$%^&*";
 
 const passwordPolicySchema = (label: string) =>
   z
     .string()
     .min(PASSWORD_MIN, { message: schemaMessage.string.min(label, PASSWORD_MIN) })
     .max(PASSWORD_MAX, { message: schemaMessage.string.max(label, PASSWORD_MAX) })
-    .regex(/^(?=.*[A-Z])/, { message: schemaMessage.string.hasUppercase(label) })
-    .regex(/^(?=.*\d)/, { message: schemaMessage.string.hasNumber(label) })
-    .regex(/^(?=.*[!@#$%^&*])/, { message: schemaMessage.string.hasSymbol(label, "!@#$%^&*") });
+    .regex(/(?=.*[A-Z])/, { message: schemaMessage.string.hasUppercase(label) })
+    .regex(/(?=.*\d)/, { message: schemaMessage.string.hasNumber(label) })
+    .regex(new RegExp(`(?=.*[${PASSWORD_SYMBOLS}])`), { message: schemaMessage.string.hasSymbol(label, PASSWORD_SYMBOLS) });
+
+const confirmPasswordSchema = z.string().min(1, { message: schemaMessage.string.required("confirm password") });
+
+const passwordMatchMessage = "confirm password does not match password";
+
+const passwordMatchRefine = (dt: { confirmPassword: string; password: string }) => dt.password === dt.confirmPassword;
 
 export const registerSchema = z.object({
   email: z.email({ message: schemaMessage.string.email("email") }),
-  name: z.string().min(3, { message: schemaMessage.string.min("name", 3) }),
+  name: z
+    .string()
+    .trim()
+    .min(3, { message: schemaMessage.string.min("name", 3) }),
   password: passwordPolicySchema("password"),
-  phone: z.string().min(10, { message: schemaMessage.string.min("phone", 10) }),
-  role: z
-    .enum(["user", "admin"], { message: schemaMessage.string.enum("role") })
-    .default("user")
-    .optional(),
-  username: z.string().min(4, { message: schemaMessage.string.min("username", 4) }),
+  phone: z
+    .string()
+    .trim()
+    .min(10, { message: schemaMessage.string.min("phone", 10) }),
+  username: z
+    .string()
+    .trim()
+    .min(4, { message: schemaMessage.string.min("username", 4) }),
 });
 
-export const registerFormSchema = registerSchema.extend({
-  confirmPassword: z.string().min(1, { message: schemaMessage.string.required("confirm password") }),
-});
+export const registerFormSchema = registerSchema
+  .extend({ confirmPassword: confirmPasswordSchema })
+  .refine(passwordMatchRefine, { message: passwordMatchMessage, path: ["confirmPassword"] });
+
+const loginIdentifierSchema = (method: "email" | "username") =>
+  method === "email"
+    ? z.email({ message: schemaMessage.string.email("email") })
+    : z
+        .string()
+        .trim()
+        .min(1, { message: schemaMessage.string.required("username") });
+
+const loginPasswordSchema = z.string().min(1, { message: schemaMessage.string.required("password") });
 
 export const loginSchema = (method: "email" | "username") =>
   z.object({
-    identifier:
-      method === "email"
-        ? z.email({ message: schemaMessage.string.email("email") })
-        : z.string().min(1, { message: schemaMessage.string.required("username") }),
+    identifier: loginIdentifierSchema(method),
     method: z.enum(["email", "username"], { message: schemaMessage.string.enum("method") }),
-    password: z.string().min(1, { message: schemaMessage.string.required("password") }),
+    password: loginPasswordSchema,
   });
 
 export const loginFormSchema = (isEmail: boolean) =>
   z.object({
-    identifier: isEmail
-      ? z.email({ message: schemaMessage.string.email("email") })
-      : z.string().min(1, { message: schemaMessage.string.required("username") }),
-    password: z.string().min(1, { message: schemaMessage.string.required("password") }),
+    identifier: loginIdentifierSchema(isEmail ? "email" : "username"),
+    password: loginPasswordSchema,
   });
 
 export const changePasswordSchema = z.object({
@@ -52,9 +69,12 @@ export const changePasswordSchema = z.object({
   oldPassword: z.string().min(1, { message: schemaMessage.string.required("current password") }),
 });
 
-export const changePasswordFormSchema = changePasswordSchema.extend({
-  confirmPassword: z.string().min(1, { message: schemaMessage.string.required("confirm password") }),
-});
+export const changePasswordFormSchema = changePasswordSchema
+  .extend({ confirmPassword: confirmPasswordSchema })
+  .refine((dt) => dt.newPassword === dt.confirmPassword, {
+    message: "confirm password does not match new password",
+    path: ["confirmPassword"],
+  });
 
 export type TRegisterSchema = z.infer<typeof registerSchema>;
 export type TRegisterFormSchema = z.infer<typeof registerFormSchema>;
