@@ -1,26 +1,25 @@
 {
-  "name": "nextjs",
+  "name": "next",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "clean": "rimraf .next",
     "storybook": "storybook dev -p 6006 --ci",
     "storybook:build": "storybook build",
     "storybook:start": "pnpm dlx http-server storybook-static",
     "vitest": "vitest",
     "vitest:run": "vitest run",
+    "check-types": "tsc --noEmit",
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
     "prettier": "prettier --write .",
-    "check-types": "tsc --noEmit",
     "vercel": "vercel --prod",
     "vercel:link": "vercel link",
     "vercel:pull": "vercel env pull .env",
     "cpenv": "cp .env.example .env",
-    "base64": "openssl rand -base64 33"
+    "clean": "rimraf .next"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.9.2",

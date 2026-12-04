@@ -1,22 +1,22 @@
 {
-  "name": "elysiajs",
+  "name": "elysia",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "bun run --watch src/index.ts",
     "start": "bun run src/index.ts",
     "generate": "prisma generate",
-    "format": "prisma format --schema prisma",
     "migrate": "prisma migrate dev",
+    "migrate:deploy": "prisma migrate deploy",
+    "format": "prisma format --schema prisma",
     "reset": "prisma migrate reset",
     "vitest": "vitest",
     "vitest:run": "vitest run",
+    "check-types": "tsc --noEmit",
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
     "prettier": "prettier --write .",
-    "check-types": "tsc --noEmit",
-    "cpenv": "cp .env.example .env",
-    "base64": "openssl rand -base64 64"
+    "cpenv": "cp .env.example .env"
   },
   "dependencies": {
     "@elysiajs/cors": "^1.4.3",

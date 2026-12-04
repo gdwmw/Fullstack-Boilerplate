@@ -36,6 +36,7 @@ Make sure the following are installed:
 - ⚡ Bun
 - 🐘 PostgreSQL
 - 🔴 Redis
+- 🐳 Docker (optional, for container deployment)
 
 ---
 
@@ -48,44 +49,53 @@ git clone https://github.com/gdwmw/Fullstack-Boilerplate.git
 cd Fullstack-Boilerplate
 ```
 
-1. **Install dependencies**
+2. **Install dependencies**
 
 ```bash
 pnpm install
 ```
 
-1. **Setup environment variables**
+3. **Prepare environment files & generate Prisma client**
 
 ```bash
-pnpm cpenv
+pnpm ready
 ```
 
-1. **Configure `.env`**
+> `pnpm ready` runs `cpenv` (copies `.env.example` → `.env` in every app) then `generate` (Prisma client). **Careful:** `cpenv` overwrites existing `.env` files.
+
+4. **Configure `.env`**
 
 Update at least:
 
 - `apps/elysia/.env`
 - `apps/next/.env`
 
-1. **Ensure services are running**
+💡 Generate random secrets for JWT/tokens:
+
+```bash
+pnpm base64
+```
+
+5. **Ensure services are running**
 
 - 🐘 PostgreSQL must be active (`DATABASE_URL`)
 - 🔴 Redis must be active (`REDIS_URL`)
 
-1. **Generate Prisma Client and run migrations**
+6. **Run database migrations**
 
 ```bash
-pnpm generate
 pnpm migrate
 ```
 
-1. **Run development mode**
+> For production/deploy use `pnpm --filter elysia migrate:deploy` (non-interactive).
+
+7. **Run development mode**
 
 ```bash
 pnpm dev
 ```
 
-1. **Access the application**
+8. **Access the application**
 
 - 🌐 Frontend: [http://localhost:3000](http://localhost:3000)
 - 🔗 API: [http://localhost:1337](http://localhost:1337)
@@ -98,16 +108,18 @@ pnpm dev
 ```text
 .
 ├── apps
-│   ├── next        # Next.js frontend
-│   └── elysia      # Elysia.js backend + Prisma
-├── packages        # Shared packages/config across apps
-└── turbo.json      # Turborepo configuration
+│   ├── next              # Next.js frontend (standalone build)
+│   └── elysia            # Elysia.js backend + Prisma
+├── packages              # Shared packages/config across apps
+├── docker-compose.yml    # Production compose stack (Dokploy)
+└── .env.example          # Root environment template for Docker Compose
 ```
 
 ---
 
 ## 📜 Important Scripts
 
+- ⚙️ `pnpm ready` - first-time setup: create `.env` files + generate Prisma client
 - ▶️ `pnpm dev` - run all apps in development mode
 - 🏗️ `pnpm build` - build all apps/packages
 - 🌐 `pnpm prod:start:next` - run Next.js production server directly
@@ -115,9 +127,10 @@ pnpm dev
 - ⚙️ `pnpm generate` - generate Prisma client
 - 🗄️ `pnpm migrate` - run Prisma migrations
 - 🧽 `pnpm format` - run workspace format task
+- 🔍 `pnpm check-types` - TypeScript type-check
 - 🧹 `pnpm lint` - lint the entire workspace
 - 🎨 `pnpm prettier` - format codebase
-- 🔍 `pnpm check-types` - TypeScript type-check
+- 🔑 `pnpm base64` - generate a random secret string
 
 ---
 
@@ -131,12 +144,44 @@ For production, use Turborepo for build orchestration, then run each app directl
 pnpm build
 ```
 
-1. **Run each app process directly**
+2. **Run each app process directly**
 
 ```bash
 pnpm prod:start:next
 pnpm prod:start:elysia
 ```
+
+---
+
+## 🐳 Docker (Dokploy)
+
+Each app has its own `Dockerfile`, and the root `docker-compose.yml` is ready for **Dokploy** deployment via GitHub (connects to external PostgreSQL & Redis via `dokploy-network`).
+
+1. **Create a Compose service in Dokploy**
+   - Connect your GitHub repository and use `./docker-compose.yml` as the Compose path.
+2. **Set Environment Variables**
+   - Add the variables from root `.env.example` in Dokploy's **Environment Variables** tab.
+3. **Configure Domains**
+   - Map your frontend domain to `next` (port `3000`) and API domain to `elysia` (port `1337`), then click **Deploy**.
+
+> `elysia` automatically runs database migrations on startup. For `next`, only `NEXT_PUBLIC_*` variables are baked at build time (trigger a **Rebuild** if you change them).
+
+<details>
+<summary>Run individual Docker images locally (optional)</summary>
+
+```bash
+# Backend (port 1337)
+docker build -f apps/elysia/Dockerfile -t boilerplate-elysia .
+docker run -p 1337:1337 --env-file apps/elysia/.env boilerplate-elysia
+
+# Frontend (port 3000)
+docker build -f apps/next/Dockerfile -t boilerplate-next \
+  --build-arg NEXT_PUBLIC_BASE_API_URL=http://localhost:1337 \
+  .
+docker run -p 3000:3000 --env-file apps/next/.env boilerplate-next
+```
+
+</details>
 
 ---
 
