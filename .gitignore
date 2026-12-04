@@ -1,0 +1,30 @@
+# Dependencies
+node_modules
+
+# Env files
+.env
+.env.*
+!.env.example
+
+# Testing
+coverage
+
+# Turbo / Vercel
+.turbo
+.vercel
+
+# Build outputs
+.next/
+out/
+build
+dist
+storybook-static
+
+# Logs & caches
+*.log
+*.tsbuildinfo
+.eslintcache
+
+# OS / secrets
+.DS_Store
+*.pem

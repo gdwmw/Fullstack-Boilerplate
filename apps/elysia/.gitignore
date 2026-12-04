@@ -1,0 +1,10 @@
+# Env files
+.env*
+!.env.example
+
+# Prisma
+/src/generated/prisma
+
+# Runtime data
+/uploads
+/backups

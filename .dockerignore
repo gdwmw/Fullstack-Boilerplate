@@ -1,0 +1,44 @@
+# Dependencies
+**/node_modules
+
+# Build outputs
+**/.next
+**/dist
+**/out
+**/build
+**/storybook-static
+.turbo
+
+# Tests / coverage
+**/coverage
+
+# Env files (never bake secrets into images)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Git / CI
+.git
+.github
+.husky
+
+# Editor / OS
+.vscode
+.DS_Store
+*.pem
+
+# Logs & caches
+**/*.log
+**/*.tsbuildinfo
+.eslintcache
+**/next-env.d.ts
+
+# Prisma generated client (regenerated inside the image)
+apps/elysia/src/generated
+
+# Runtime data
+apps/elysia/uploads
+apps/elysia/backups
+
+# README screenshots (not needed inside images)
+public/project
