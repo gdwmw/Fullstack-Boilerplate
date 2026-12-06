@@ -12,6 +12,7 @@
     "vitest": "vitest",
     "vitest:run": "vitest run",
     "playwright": "pnpm exec playwright test",
+    "playwright:ui": "pnpm exec playwright test --ui",
     "check-types": "tsc --noEmit",
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",

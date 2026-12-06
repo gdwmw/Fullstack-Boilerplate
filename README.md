@@ -122,8 +122,10 @@ pnpm dev
 - ⚙️ `pnpm ready` - first-time setup: create `.env` files + generate Prisma client
 - ▶️ `pnpm dev` - run all apps in development mode
 - 🏗️ `pnpm build` - build all apps/packages
-- 🌐 `pnpm prod:start:next` - run Next.js production server directly
-- ⚙️ `pnpm prod:start:elysia` - run Elysia.js production server directly
+- 🌐 `pnpm start:next` - run Next.js production server directly
+- ⚙️ `pnpm start:elysia` - run Elysia.js production server directly
+- 🧪 `pnpm playwright` - run E2E tests (Playwright)
+- 🧪 `pnpm playwright:ui` - run E2E tests (Playwright) with UI
 - ⚙️ `pnpm generate` - generate Prisma client
 - 🗄️ `pnpm migrate` - run Prisma migrations
 - 🧽 `pnpm format` - run workspace format task
@@ -147,8 +149,8 @@ pnpm build
 2. **Run each app process directly**
 
 ```bash
-pnpm prod:start:next
-pnpm prod:start:elysia
+pnpm start:next
+pnpm start:elysia
 ```
 
 ---

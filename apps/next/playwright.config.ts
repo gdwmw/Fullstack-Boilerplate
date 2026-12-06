@@ -1,4 +1,5 @@
 import { defineConfig, devices } from "@playwright/test";
+import { parseDurationToMs } from "@repo/utils";
 
 /**
  * Read environment variables from file.
@@ -67,13 +68,22 @@ export default defineConfig({
     trace: "on-first-retry",
   },
 
+  /* Run your local dev server before starting the tests */
+  webServer: [
+    {
+      command: "pnpm -C ../elysia start",
+      reuseExistingServer: !process.env.CI,
+      timeout: parseDurationToMs("1m"),
+      url: "http://localhost:1337",
+    },
+    {
+      command: "pnpm build && pnpm start",
+      reuseExistingServer: !process.env.CI,
+      timeout: parseDurationToMs("5m"),
+      url: "http://localhost:3000",
+    },
+  ],
+
   /* Opt out of parallel tests on CI. */
   workers: process.env.CI ? 1 : undefined,
-
-  /* Run your local dev server before starting the tests */
-  // webServer: {
-  //   command: 'npm run start',
-  //   url: 'http://localhost:3000',
-  //   reuseExistingServer: !process.env.CI,
-  // },
 });

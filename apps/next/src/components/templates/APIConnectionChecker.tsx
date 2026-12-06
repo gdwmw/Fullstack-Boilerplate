@@ -1,5 +1,6 @@
 "use client";
 
+import { parseDurationToMs } from "@repo/utils";
 import axios from "axios";
 import { Check, Server, X } from "lucide-react";
 import { FC, ReactElement, useEffect, useState } from "react";
@@ -55,7 +56,7 @@ export const APIConnectionChecker: FC = (): ReactElement => {
 
     checkConfiguredConnections();
 
-    const interval = setInterval(checkConfiguredConnections, 30000);
+    const interval = setInterval(checkConfiguredConnections, parseDurationToMs("30s"));
     return () => clearInterval(interval);
   }, [isOpen]);
 

@@ -26,6 +26,11 @@ export const nextConfig = defineConfig([
     "storybook-static/**",
     "coverage/**",
     "dist/**",
+    "test-results/**",
+    "playwright-report/**",
+    "blob-report/**",
+    "playwright/.cache/**",
+    "playwright/.auth/**",
     "playwright.config.ts",
   ]),
   {

@@ -1,5 +1,6 @@
 "use client";
 
+import { parseDurationToMs } from "@repo/utils";
 import { useSession } from "next-auth/react";
 import { createContext, FC, PropsWithChildren, ReactElement, useCallback, useContext, useEffect, useRef, useState } from "react";
 
@@ -89,7 +90,7 @@ export const WebsocketProvider: FC<T> = (props): ReactElement => {
 
         setWs(null);
 
-        reconnectTimeout = setTimeout(connect, 3000);
+        reconnectTimeout = setTimeout(connect, parseDurationToMs("3s"));
       };
 
       connection.addEventListener("open", handleOpen);

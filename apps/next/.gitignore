@@ -6,6 +6,7 @@
 next-env.d.ts
 
 # Playwright
+AGENTS.md
 /test-results/
 /playwright-report/
 /blob-report/
