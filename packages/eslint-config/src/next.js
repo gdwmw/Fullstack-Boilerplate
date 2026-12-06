@@ -26,6 +26,7 @@ export const nextConfig = defineConfig([
     "storybook-static/**",
     "coverage/**",
     "dist/**",
+    "playwright.config.ts",
   ]),
   {
     plugins: {

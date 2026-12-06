@@ -9,6 +9,7 @@ export default defineConfig({
   },
   test: {
     environment: "jsdom",
+    exclude: ["**/node_modules/**", "**/.git/**", "**/playwright/**"],
     globals: true,
     setupFiles: ["./vitest.setup.ts"],
   },
