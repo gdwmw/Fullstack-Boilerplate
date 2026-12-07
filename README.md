@@ -117,22 +117,42 @@ pnpm dev
 
 ---
 
-## 📜 Important Scripts
+### 🚀 Setup & Development
 
 - ⚙️ `pnpm ready` - first-time setup: create `.env` files + generate Prisma client
 - ▶️ `pnpm dev` - run all apps in development mode
 - 🏗️ `pnpm build` - build all apps/packages
 - 🌐 `pnpm start:next` - run Next.js production server directly
 - ⚙️ `pnpm start:elysia` - run Elysia.js production server directly
+- 📖 `pnpm storybook` - run Storybook dev server
+- 📦 `pnpm storybook:build` - build Storybook static site
+- 🌍 `pnpm storybook:start` - serve built Storybook static site
+
+### 🗄️ Database (Prisma)
+
+- ⚙️ `pnpm generate` - generate Prisma client
+- 🗄️ `pnpm migrate` - run Prisma migrations (development)
+- 🚀 `pnpm migrate:deploy` - run Prisma migrations (production)
+- 🧽 `pnpm format` - format Prisma schema
+- ♻️ `pnpm reset` - reset database & re-run migrations
+
+### 🧪 Testing
+
 - 🧪 `pnpm playwright` - run E2E tests (Playwright)
 - 🧪 `pnpm playwright:ui` - run E2E tests (Playwright) with UI
-- ⚙️ `pnpm generate` - generate Prisma client
-- 🗄️ `pnpm migrate` - run Prisma migrations
-- 🧽 `pnpm format` - run workspace format task
+- 🧪 `pnpm vitest:run` - run unit tests (Vitest)
+
+### 🔍 Quality Checks
+
 - 🔍 `pnpm check-types` - TypeScript type-check
 - 🧹 `pnpm lint` - lint the entire workspace
+- 🧹 `pnpm lint:fix` - lint & auto-fix the entire workspace
 - 🎨 `pnpm prettier` - format codebase
+
+### 🔑 Utilities
+
 - 🔑 `pnpm base64` - generate a random secret string
+- 💬 `pnpm commit` - commit with Commitizen (cz-git)
 
 ---
 

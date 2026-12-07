@@ -27,25 +27,15 @@
       "persistent": true
     },
     "build": {
-      "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
-    "generate": {
-      "dependsOn": ["^generate"]
-    },
-    "migrate": {
-      "dependsOn": ["^migrate"]
-    },
-    "format": {
-      "dependsOn": ["^format"]
-    },
     "storybook:build": {
-      "dependsOn": ["^vitest:run"],
       "outputs": ["storybook-static/**"]
     },
-    "vitest:run": {
-      "dependsOn": ["^vitest:run"]
+    "vitest:run": {},
+    "check-types": {
+      "dependsOn": ["^check-types"]
     },
     "lint": {
       "dependsOn": ["^lint"]
@@ -56,11 +46,6 @@
     "prettier": {
       "dependsOn": ["^prettier"]
     },
-    "check-types": {
-      "dependsOn": ["^check-types"]
-    },
-    "cpenv": {
-      "dependsOn": ["^cpenv"]
-    }
+    "cpenv": {}
   }
 }
