@@ -5,12 +5,21 @@ import { responseMessage } from "@/src/constants/responseMessage";
 import { ERROR_RESPONSE, SUCCESS_RESPONSE } from "@/src/constants/responseTemplate";
 import { Prisma } from "@/src/generated/prisma/client";
 import { errorResponseMessage, generateAccessAndRefreshTokens, getAuthenticatedJWT } from "@/src/utils/auth";
+import { errorHandler } from "@/src/utils/errorHandler";
 import { accessJWTPlugin, refreshJWTPlugin } from "@/src/utils/plugins/jwtPlugin";
 
-import { service } from "./service";
+import { service, TError } from "./service";
 import { docs } from "./swagger";
 
 const LABEL = "authentication";
+
+const ERROR_MAP: Record<TError, { message: string; status: number }> = {
+  invalidCredentials: { message: responseMessage("credentials").invalid, status: 401 },
+  invalidCurrentPassword: { message: responseMessage("current password").invalid, status: 401 },
+  userNotFound: { message: responseMessage("users").notFound, status: 404 },
+};
+
+const error = errorHandler(ERROR_MAP);
 
 export const authRoutes = new Elysia({ prefix: "/auth" })
   .use(accessJWTPlugin)
@@ -19,20 +28,19 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
   .get(
     "/me",
     async ({ accessJWT, headers, set }) => {
-      const { error, jwt } = await getAuthenticatedJWT({ accessJWT, headers, set });
+      const { error: authError, jwt } = await getAuthenticatedJWT({ accessJWT, headers, set });
 
-      if (error) {
-        return error;
+      if (authError) {
+        return authError;
       }
 
       const res = await service.getUserById({ userId: jwt.sub });
 
-      if (!res) {
-        set.status = 404;
-        return ERROR_RESPONSE({ message: responseMessage("users").notFound });
+      if ("error" in res) {
+        return error(res.error, set);
       }
 
-      return SUCCESS_RESPONSE({ data: res, message: responseMessage("users").retrieved });
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage("users").retrieved });
     },
 
     { detail: docs(LABEL).me },
@@ -46,10 +54,14 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
       try {
         const res = await service.register({ payload });
 
-        const tokens = await generateAccessAndRefreshTokens({ accessJWT, refreshJWT, userId: res.id });
+        if ("error" in res) {
+          return error(res.error, set);
+        }
+
+        const tokens = await generateAccessAndRefreshTokens({ accessJWT, refreshJWT, userId: res.data.id });
 
         return SUCCESS_RESPONSE({
-          data: { ...res, accessToken: tokens.accessToken, refreshToken: tokens.encryptedRefreshToken },
+          data: { ...res.data, accessToken: tokens.accessToken, refreshToken: tokens.encryptedRefreshToken },
           message: responseMessage("register").success,
         });
       } catch (error) {
@@ -90,17 +102,17 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
 
       const res = await service.login({ payload });
 
-      if (!res) {
+      if ("error" in res) {
         set.status = 401;
         return ERROR_RESPONSE({
           message: payload.method === "email" ? responseMessage("email or password").invalid : responseMessage("username or password").invalid,
         });
       }
 
-      const tokens = await generateAccessAndRefreshTokens({ accessJWT, refreshJWT, userId: res.id });
+      const tokens = await generateAccessAndRefreshTokens({ accessJWT, refreshJWT, userId: res.data.id });
 
       return SUCCESS_RESPONSE({
-        data: { ...res, accessToken: tokens.accessToken, refreshToken: tokens.encryptedRefreshToken },
+        data: { ...res.data, accessToken: tokens.accessToken, refreshToken: tokens.encryptedRefreshToken },
         message: responseMessage("login").success,
       });
     },
@@ -149,16 +161,15 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
 
       const user = await service.getUserById({ userId: decoded.sub });
 
-      if (!user) {
-        set.status = 404;
-        return ERROR_RESPONSE({ message: responseMessage("users").notFound });
+      if ("error" in user) {
+        return error(user.error, set);
       }
 
       const refreshExpiresAt = new Date(decoded.exp * 1000);
       await service.addToBlocklist(decoded.jti, refreshExpiresAt);
 
       return SUCCESS_RESPONSE({
-        data: { ...user, accessToken: tokens.accessToken, refreshToken: tokens.encryptedRefreshToken },
+        data: { ...user.data, accessToken: tokens.accessToken, refreshToken: tokens.encryptedRefreshToken },
         message: responseMessage("token").updated,
       });
     },
@@ -169,10 +180,10 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
   .post(
     "/logout",
     async ({ accessJWT, headers, set }) => {
-      const { error, jwt } = await getAuthenticatedJWT({ accessJWT, headers, set });
+      const { error: authError, jwt } = await getAuthenticatedJWT({ accessJWT, headers, set });
 
-      if (error) {
-        return error;
+      if (authError) {
+        return authError;
       }
 
       const expiresAt = new Date(jwt.exp * 1000);
@@ -187,22 +198,21 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
   .post(
     "/change-password",
     async ({ accessJWT, body, headers, set }) => {
-      const { error, jwt } = await getAuthenticatedJWT({ accessJWT, headers, set });
+      const { error: authError, jwt } = await getAuthenticatedJWT({ accessJWT, headers, set });
 
-      if (error) {
-        return error;
+      if (authError) {
+        return authError;
       }
 
       const payload = changePasswordSchema.parse(body);
 
       const res = await service.changePassword({ payload, userId: jwt.sub });
 
-      if (!res) {
-        set.status = 401;
-        return ERROR_RESPONSE({ message: responseMessage("current password").invalid });
+      if ("error" in res) {
+        return error(res.error, set);
       }
 
-      return SUCCESS_RESPONSE({ data: res, message: responseMessage("password").updated });
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage("password").updated });
     },
 
     { detail: docs(LABEL).changePassword },

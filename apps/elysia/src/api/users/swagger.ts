@@ -14,6 +14,7 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
       parameters: [idParameter],
       responses: {
         200: { description: "user deleted successfully" },
+        404: { description: "user not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "delete user",
@@ -49,6 +50,7 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
       parameters: [idParameter],
       responses: {
         200: { description: "user retrieved successfully" },
+        404: { description: "user not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "get user by ID",
@@ -79,6 +81,7 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
       },
       responses: {
         200: { description: "user updated successfully" },
+        404: { description: "user not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "update user",

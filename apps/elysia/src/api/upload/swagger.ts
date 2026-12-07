@@ -14,6 +14,7 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
       parameters: [idParameter],
       responses: {
         200: { description: "file deleted successfully" },
+        404: { description: "file not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "delete file",
@@ -49,6 +50,7 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
       parameters: [idParameter],
       responses: {
         200: { description: "file retrieved successfully" },
+        404: { description: "file not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "get file by ID",

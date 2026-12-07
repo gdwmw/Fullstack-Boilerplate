@@ -2,64 +2,96 @@ import Elysia from "elysia";
 
 import { responseMessage } from "@/src/constants/responseMessage";
 import { SUCCESS_RESPONSE } from "@/src/constants/responseTemplate";
+import { errorHandler } from "@/src/utils/errorHandler";
 import { protectedRoutePlugin } from "@/src/utils/plugins/protectedRoutePlugin";
 
 import { createPayloadSchema, paramSchema, querySchema, updatePayloadSchema } from "./schema";
-import { service } from "./service";
+import { service, TError } from "./service";
 import { docs } from "./swagger";
 
 const LABEL = "examples";
+
+const ERROR_MAP: Record<TError, { message: string; status: number }> = {
+  exampleNotFound: { message: responseMessage(LABEL).notFound, status: 404 },
+};
+
+const error = errorHandler(ERROR_MAP);
 
 export const exampleRoutes = new Elysia({ prefix: "/examples" })
   .use(protectedRoutePlugin)
 
   .post(
     "/",
-    async ({ body }) => {
+    async ({ body, set }) => {
       const payload = createPayloadSchema.parse(body);
       const res = await service.create({ payload });
-      return SUCCESS_RESPONSE({ data: res, message: responseMessage(LABEL).created });
+
+      if ("error" in res) {
+        return error(res.error, set);
+      }
+
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).created });
     },
     { detail: docs(LABEL).create },
   )
 
   .get(
     "/",
-    async ({ query: rawQuery }) => {
+    async ({ query: rawQuery, set }) => {
       const query = querySchema.parse(rawQuery);
       const res = await service.getAll({ query });
-      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).retrieved, meta: res.meta });
+
+      if ("error" in res) {
+        return error(res.error, set);
+      }
+
+      return SUCCESS_RESPONSE({ data: res.data.data, message: responseMessage(LABEL).retrieved, meta: res.data.meta });
     },
     { detail: docs(LABEL).getAll },
   )
 
   .get(
     "/:id",
-    async ({ params }) => {
+    async ({ params, set }) => {
       const param = paramSchema.parse(params);
       const res = await service.getById({ param });
-      return SUCCESS_RESPONSE({ data: res, message: responseMessage(LABEL).retrieved });
+
+      if ("error" in res) {
+        return error(res.error, set);
+      }
+
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).retrieved });
     },
     { detail: docs(LABEL).getById },
   )
 
   .put(
     "/:id",
-    async ({ body, params }) => {
+    async ({ body, params, set }) => {
       const param = paramSchema.parse(params);
       const payload = updatePayloadSchema.parse(body);
       const res = await service.update({ param, payload });
-      return SUCCESS_RESPONSE({ data: res, message: responseMessage(LABEL).updated });
+
+      if ("error" in res) {
+        return error(res.error, set);
+      }
+
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).updated });
     },
     { detail: docs(LABEL).update },
   )
 
   .delete(
     "/:id",
-    async ({ params }) => {
+    async ({ params, set }) => {
       const param = paramSchema.parse(params);
       const res = await service.delete({ param });
-      return SUCCESS_RESPONSE({ data: res, message: responseMessage(LABEL).deleted });
+
+      if ("error" in res) {
+        return error(res.error, set);
+      }
+
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).deleted });
     },
     { detail: docs(LABEL).delete },
   );

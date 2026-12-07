@@ -29,6 +29,7 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
       },
       responses: {
         200: { description: "password changed successfully" },
+        401: { description: "current password is invalid" },
       },
       security: bearerSecurity,
       summary: "change password",
@@ -55,6 +56,7 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
       },
       responses: {
         200: { description: "login successful" },
+        401: { description: "email/username or password is invalid" },
       },
       summary: "login",
       tags: [label.toLowerCase()],
@@ -74,6 +76,8 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
       description: "get the profile of the currently authenticated user",
       responses: {
         200: { description: "user profile retrieved successfully" },
+        401: { description: "access token is invalid or missing" },
+        404: { description: "user not found" },
       },
       security: bearerSecurity,
       summary: "get current user",
@@ -98,6 +102,8 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
       },
       responses: {
         200: { description: "tokens refreshed successfully" },
+        401: { description: "refresh token is invalid, missing, or blocked" },
+        404: { description: "user not found" },
       },
       summary: "refresh tokens",
       tags: [label.toLowerCase()],
@@ -132,6 +138,7 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
       },
       responses: {
         200: { description: "registration successful" },
+        409: { description: "email or username already exists" },
       },
       summary: "register",
       tags: [label.toLowerCase()],

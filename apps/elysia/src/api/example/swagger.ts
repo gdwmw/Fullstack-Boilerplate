@@ -41,6 +41,7 @@ export const docs = (label: string): Record<"create" | "delete" | "getAll" | "ge
       parameters: [idParameter],
       responses: {
         200: { description: "example deleted successfully" },
+        404: { description: "example not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "delete example",
@@ -76,6 +77,7 @@ export const docs = (label: string): Record<"create" | "delete" | "getAll" | "ge
       parameters: [idParameter],
       responses: {
         200: { description: "example retrieved successfully" },
+        404: { description: "example not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "get example by ID",
@@ -95,6 +97,7 @@ export const docs = (label: string): Record<"create" | "delete" | "getAll" | "ge
       },
       responses: {
         200: { description: "example updated successfully" },
+        404: { description: "example not found" },
       },
       security: [{ bearerAuth: [] }],
       summary: "update example",

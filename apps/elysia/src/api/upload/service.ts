@@ -1,5 +1,5 @@
 import { ALLOWED_TYPES, IMAGE_FORMATS } from "@repo/constants";
-import { IFilesModel, TFormats } from "@repo/types";
+import { IFilesModel, IMeta, TFormats } from "@repo/types";
 import { randomUUID } from "crypto";
 import { mkdir, unlink, writeFile } from "fs/promises";
 import { extname, join } from "path";
@@ -7,11 +7,23 @@ import { getPlaiceholder } from "plaiceholder";
 import sharp from "sharp";
 
 import { Prisma } from "@/src/generated/prisma/client";
+import { FilesModel } from "@/src/generated/prisma/models";
 import { logger } from "@/src/libs/pino";
 import { prisma } from "@/src/libs/prisma";
 import { createPaginationMeta } from "@/src/utils/pagination";
 
 import { TParamSchema, TQuerySchema, TUploadPayloadSchema } from "./type";
+
+export type TError = "fileNotFound";
+
+type TResult<T> = { data: T } | { error: TError };
+
+interface IData extends IFilesModel {}
+
+const toIData = (record: FilesModel): IData => ({
+  ...record,
+  formats: (record.formats as null | TFormats) ?? null,
+});
 
 const UPLOAD_DIR = join(process.cwd(), "uploads");
 
@@ -67,7 +79,13 @@ const deleteUploadedFile = async (filename: string) => {
 };
 
 export const service = {
-  async delete({ param }: { param: TParamSchema }) {
+  async delete({ param }: { param: TParamSchema }): Promise<TResult<IData>> {
+    const existing = await prisma.files.findUnique({ select: { id: true }, where: { id: param.id } });
+
+    if (!existing) {
+      return { error: "fileNotFound" };
+    }
+
     const fileRecord = await prisma.files.delete({ where: { id: param.id } });
 
     await deleteUploadedFile(fileRecord.filename);
@@ -79,10 +97,10 @@ export const service = {
       await Promise.all(generatedFiles.map(({ filename }) => deleteUploadedFile(filename)));
     }
 
-    return fileRecord;
+    return { data: toIData(fileRecord) };
   },
 
-  async getAll({ query }: { query: TQuerySchema }) {
+  async getAll({ query }: { query: TQuerySchema }): Promise<TResult<{ data: IData[]; meta: IMeta }>> {
     const recordsToSkip = (query.page - 1) * query.pageSize;
 
     const [files, totalFiles] = await prisma.$transaction([
@@ -95,16 +113,24 @@ export const service = {
     ]);
 
     return {
-      data: files,
-      meta: createPaginationMeta({ page: query.page, pageSize: query.pageSize, totalData: totalFiles }),
+      data: {
+        data: files.map(toIData),
+        meta: createPaginationMeta({ page: query.page, pageSize: query.pageSize, totalData: totalFiles }),
+      },
     };
   },
 
-  async getById({ param }: { param: TParamSchema }) {
-    return await prisma.files.findUnique({ where: { id: param.id } });
+  async getById({ param }: { param: TParamSchema }): Promise<TResult<IData>> {
+    const file = await prisma.files.findUnique({ where: { id: param.id } });
+
+    if (!file) {
+      return { error: "fileNotFound" };
+    }
+
+    return { data: toIData(file) };
   },
 
-  async upload({ payload }: { payload: TUploadPayloadSchema }): Promise<IFilesModel> {
+  async upload({ payload }: { payload: TUploadPayloadSchema }): Promise<TResult<IData>> {
     await mkdir(UPLOAD_DIR, { recursive: true });
 
     const originalFilename = payload.file.name;
@@ -154,8 +180,10 @@ export const service = {
     });
 
     return {
-      ...fileRecord,
-      formats: (fileRecord.formats as null | TFormats) ?? null,
+      data: {
+        ...fileRecord,
+        formats: (fileRecord.formats as null | TFormats) ?? null,
+      },
     };
   },
 };
