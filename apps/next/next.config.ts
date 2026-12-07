@@ -2,6 +2,8 @@ import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   images: {
+    dangerouslyAllowLocalIP: true,
+    qualities: [25, 50, 75],
     remotePatterns: [
       {
         hostname: "localhost",

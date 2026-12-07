@@ -46,6 +46,7 @@ export const Avatar: FC<IAvatar> = (props): ReactElement => {
         fill
         placeholder={props.placeholder ? "blur" : "empty"}
         quality={50}
+        sizes="120"
         src={props.src}
       />
     </div>
