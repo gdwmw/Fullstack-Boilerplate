@@ -49,6 +49,9 @@ CREATE TABLE "users" (
 );
 
 -- CreateIndex
+CREATE INDEX "files_created_at_idx" ON "files"("created_at");
+
+-- CreateIndex
 CREATE UNIQUE INDEX "users_image_id_key" ON "users"("image_id");
 
 -- CreateIndex
