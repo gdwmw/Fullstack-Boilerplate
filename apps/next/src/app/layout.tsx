@@ -23,8 +23,8 @@ export const metadata: Metadata = {
   publisher: "Gede Dewo Wahyu M.W",
   referrer: "strict-origin-when-cross-origin",
   title: {
-    default: "Next.js | Home",
-    template: "Next.js | %s",
+    default: "Fullstack Boilerplate",
+    template: "%s | Fullstack Boilerplate",
   },
 };
 
@@ -33,7 +33,13 @@ type T = Readonly<PropsWithChildren>;
 const HomeLayout: FC<T> = (props): ReactElement => (
   <html lang="en" suppressHydrationWarning>
     <body
-      className={twm(geistSans.variable, geistMono.variable, inter.variable, roboto.variable, "font-inter bg-gray-100 antialiased dark:bg-gray-900")}
+      className={twm(
+        geistSans.variable,
+        geistMono.variable,
+        inter.variable,
+        roboto.variable,
+        "font-inter min-h-dvh bg-gray-100 antialiased dark:bg-gray-900",
+      )}
     >
       <NextThemesProvider>
         <ReactQueryProvider>

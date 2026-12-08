@@ -1,8 +1,8 @@
 import { serverEnv } from "../environments/env.server";
 
 export const SITE_URL = serverEnv.NEXTAUTH_URL;
-export const SITE_NAME = "Next.js";
-export const SITE_DESCRIPTION = "Boilerplate by Gede Dewo Wahyu M.W";
+export const SITE_NAME = "Fullstack Boilerplate";
+export const SITE_DESCRIPTION = "Production-ready fullstack monorepo powered by Next.js, Elysia, and TypeScript.";
 export const SITE_IMAGE = `${SITE_URL}/assets/images/logos/Vercel.png`;
 export const SITE_CREATOR = "@gdwmw";
 

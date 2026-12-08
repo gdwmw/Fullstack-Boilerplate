@@ -21,7 +21,7 @@ const FieldsetTWM = ({ className, color, disabled, errorMessage }: Omit<IExample
   const isError = errorMessage && !disabled;
 
   return twm(
-    "group overflow-hidden rounded-md border px-1 pb-2 dark:text-white",
+    "group overflow-hidden rounded-lg border px-2.5 pb-2 dark:text-white",
     isActive && color === "blue" && "focus-within:border-blue-500",
     isActive && color === "red" && "focus-within:border-red-500",
     isActive && color === "green" && "focus-within:border-green-500",
@@ -37,7 +37,7 @@ const LegendTWM = ({ className, color, disabled, errorMessage }: Omit<IExampleLa
   const isError = errorMessage && !disabled;
 
   return twm(
-    "ml-3 flex items-center gap-1 px-1 text-xs font-semibold whitespace-nowrap select-none",
+    "ml-2 flex items-center gap-1 px-1 text-xs font-semibold whitespace-nowrap select-none",
     isActive && color === "blue" && "group-focus-within:text-blue-500",
     isActive && color === "red" && "group-focus-within:text-red-500",
     isActive && color === "green" && "group-focus-within:text-green-500",
@@ -55,6 +55,6 @@ export const ExampleLabel: FC<IExampleLabel> = ({ className, color, disabled, er
       {errorMessage && !disabled && <CircleAlert className="text-red-600" data-testid="example-label-icon" size={12} />}
     </legend>
 
-    <div className="flex items-center justify-center">{props.children}</div>
+    <div className="flex items-center gap-1.5">{props.children}</div>
   </fieldset>
 );

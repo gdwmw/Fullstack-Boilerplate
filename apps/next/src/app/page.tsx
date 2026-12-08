@@ -7,13 +7,13 @@ import { HomeModules } from "./(example)/home-example/_modules";
 
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,
-  keywords: ["Boilerplate"],
+  keywords: ["Fullstack Boilerplate", "Boilerplate", "Monorepo", "Next.js", "Elysia", "TypeScript"],
   openGraph: {
     description: SITE_DESCRIPTION,
     images: [{ alt: SITE_NAME, height: 800, url: SITE_IMAGE, width: 800 }],
     locale: "en_US",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} | Home`,
+    title: SITE_NAME,
     type: "website",
     url: SITE_URL,
   },
@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     creator: SITE_CREATOR,
     description: SITE_DESCRIPTION,
     images: [SITE_IMAGE],
-    title: `${SITE_NAME} | Home`,
+    title: SITE_NAME,
   },
 };
 

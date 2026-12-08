@@ -55,15 +55,15 @@ const DISABLED_MAP: Record<TExampleAVariant, string> = {
 
 // ⭐ SIZE MAP
 const SIZE_MAP: Record<TExampleAVariant, Record<TExampleASize, string>> = {
-  ghost: { lg: "text-xl", md: "text-lg", sm: "text-base" },
-  outline: { lg: "h-12 min-h-12 min-w-36 px-5 text-xl", md: "h-11 min-h-11 min-w-32 px-4 text-lg", sm: "h-10 min-h-10 min-w-28 px-3 text-base" },
-  solid: { lg: "h-12 min-h-12 min-w-36 px-5 text-xl", md: "h-11 min-h-11 min-w-32 px-4 text-lg", sm: "h-10 min-h-10 min-w-28 px-3 text-base" },
+  ghost: { lg: "rounded-lg px-3 py-2 text-sm sm:text-base", md: "rounded-lg px-2.5 py-1.5 text-sm", sm: "rounded-md px-2 py-1 text-xs sm:text-sm" },
+  outline: { lg: "h-12 min-h-12 px-5 text-sm sm:text-base", md: "h-11 min-h-11 px-4 text-sm", sm: "h-10 min-h-10 px-3.5 text-xs sm:text-sm" },
+  solid: { lg: "h-12 min-h-12 px-5 text-sm sm:text-base", md: "h-11 min-h-11 px-4 text-sm", sm: "h-10 min-h-10 px-3.5 text-xs sm:text-sm" },
 };
 
 export const ExampleATWM = ({ className, color, disabled, size, variant }: IExampleA) =>
   twm(
-    "flex items-center gap-2 font-semibold",
-    variant !== "ghost" && "justify-center rounded-md",
+    "inline-flex items-center justify-center gap-2 font-semibold",
+    variant !== "ghost" && "rounded-lg",
     disabled ? "cursor-not-allowed" : "cursor-pointer active:scale-95",
     !disabled && COLOR_MAP[variant]?.[color],
     disabled && DISABLED_MAP[variant],

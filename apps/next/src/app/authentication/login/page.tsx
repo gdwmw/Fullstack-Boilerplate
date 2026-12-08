@@ -4,7 +4,7 @@ import { FC, ReactElement } from "react";
 import { LoginModules } from "./_src/modules";
 
 export const metadata: Metadata = {
-  title: "Login",
+  title: "Sign In",
 };
 
 const LoginPage: FC = (): ReactElement => <LoginModules />;

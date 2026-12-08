@@ -1,14 +1,29 @@
 import { Metadata } from "next";
+import Link from "next/link";
 import { FC, ReactElement } from "react";
 
+import { ExampleATWM } from "@/src/components/elements/example/A/ExampleA";
+import { Container } from "@/src/components/templates/Container";
+import { Header } from "@/src/components/templates/Header";
+
 export const metadata: Metadata = {
-  title: "Denied",
+  title: "Access Denied",
 };
 
 const DeniedPage: FC = (): ReactElement => (
-  <main className="flex h-dvh flex-col items-center justify-center px-5">
-    <h1 className="text-center text-2xl font-semibold dark:text-white">You are not allowed to access this page.</h1>
-  </main>
+  <Container className={{ innerContainer: "max-w-md items-center text-center" }} href="" label="">
+    <span className="font-mono text-xs font-bold tracking-widest text-red-600 uppercase">403 · Forbidden</span>
+
+    <Header
+      className={{ description: "text-center", label: "text-center" }}
+      description="Your current role does not have permission to view this page."
+      label="Access Denied"
+    />
+
+    <Link className={ExampleATWM({ className: "w-full sm:w-auto", color: "black", size: "md", variant: "solid" })} href="/">
+      Back to Home
+    </Link>
+  </Container>
 );
 
 export default DeniedPage;

@@ -4,7 +4,7 @@ import { FC, ReactElement } from "react";
 import { ChangePasswordModules } from "./_modules";
 
 export const metadata: Metadata = {
-  title: "Change Password",
+  title: "Update Password",
 };
 
 const ChangePasswordPage: FC = (): ReactElement => <ChangePasswordModules />;

@@ -19,7 +19,7 @@ interface I
 
 const ExampleTextareaTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
   twm(
-    "max-h-50 min-h-30 w-full rounded-xs bg-transparent px-1 outline-hidden disabled:cursor-not-allowed",
+    "max-h-56 min-h-28 w-full resize-y rounded-xs bg-transparent p-1 text-sm leading-relaxed outline-hidden disabled:cursor-not-allowed",
     disabled && "text-gray-400",
     className?.textarea,
   );

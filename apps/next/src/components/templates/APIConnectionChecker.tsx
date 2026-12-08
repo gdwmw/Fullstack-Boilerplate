@@ -18,6 +18,9 @@ const ENVIRONMENT_DATA_VALUES = [clientEnv.NEXT_PUBLIC_BASE_API_URL];
 export const APIConnectionChecker: FC = (): ReactElement => {
   const { close, isOpen, open } = useModal();
   const [connection, setConnection] = useState<boolean[]>(() => ENVIRONMENT_DATA_VALUES.map(() => false));
+  const [lastChecked, setLastChecked] = useState<Date | null>(null);
+
+  const allConnected = ENVIRONMENT_DATA_VALUES.length > 0 && connection.every(Boolean);
 
   useEffect(() => {
     const setConnectionStatus = (isConnected: boolean, connectionIndex: number) => {
@@ -51,7 +54,7 @@ export const APIConnectionChecker: FC = (): ReactElement => {
         return checkConnection(url, connectionIndex);
       });
 
-      Promise.allSettled(connectionChecks);
+      Promise.allSettled(connectionChecks).then(() => setLastChecked(new Date()));
     };
 
     checkConfiguredConnections();
@@ -61,44 +64,65 @@ export const APIConnectionChecker: FC = (): ReactElement => {
   }, [isOpen]);
 
   return (
-    <section className="fixed right-5 bottom-5 z-50 w-[calc(100%-40px)] max-w-full sm:w-auto sm:max-w-sm">
-      <div className="flex flex-col items-end">
+    <section className="fixed right-4 bottom-4 z-50 sm:right-5 sm:bottom-5">
+      <div className="flex flex-col items-end gap-2">
         {isOpen && (
-          <div className="flex max-h-[70vh] w-full flex-col gap-2 overflow-y-auto rounded-lg border border-gray-200 bg-white p-4 shadow-xs shadow-black/50 sm:w-auto sm:p-5 dark:border-gray-600 dark:bg-gray-800 dark:shadow-white/70">
-            <div className="flex items-center justify-between gap-3 sm:gap-5">
-              <h1 className="truncate text-base font-semibold sm:text-lg dark:text-white">API Connection Checker</h1>
-              <ExampleA className="-mb-0.5" color="blue" onClick={close} size="sm" variant="ghost">
-                <X size={20} />
+          <div className="flex max-h-[75dvh] w-[calc(100vw-2rem)] max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xs shadow-black/50 sm:w-80 sm:p-5 dark:border-gray-600 dark:bg-gray-800 dark:shadow-white/70">
+            <div className="flex items-start justify-between gap-3 border-b border-gray-200 pb-3 dark:border-gray-600">
+              <div className="min-w-0">
+                <h1 className="truncate text-sm font-bold sm:text-base dark:text-white">API Health</h1>
+                <p className="text-xs text-gray-400">Configured endpoints</p>
+              </div>
+              <ExampleA className="shrink-0 p-1" color="blue" onClick={close} size="sm" variant="ghost">
+                <X size={18} />
               </ExampleA>
             </div>
 
-            {ENVIRONMENT_DATA_VARIABLES.map((dt, i) => (
-              <div
-                className="flex items-center gap-3 rounded-md border border-gray-200 bg-gray-100 p-2 dark:border-gray-600 dark:bg-gray-700"
-                key={dt}
-              >
+            <div className="flex flex-col gap-2">
+              {ENVIRONMENT_DATA_VARIABLES.map((dt, i) => (
                 <div
-                  className={twm(
-                    "flex min-h-8 min-w-8 items-center justify-center rounded-full text-white",
-                    connection[i] ? "bg-green-500" : "bg-red-500",
-                  )}
+                  className="flex items-center gap-3 rounded-lg border border-gray-200 bg-gray-100 p-2.5 dark:border-gray-600 dark:bg-gray-700"
+                  key={dt}
                 >
-                  {connection[i] ? <Check size={18} /> : <X size={18} />}
+                  <div
+                    className={twm(
+                      "flex size-8 shrink-0 items-center justify-center rounded-full text-white",
+                      connection[i] ? "bg-green-500" : "bg-red-500",
+                    )}
+                  >
+                    {connection[i] ? <Check size={16} /> : <X size={16} />}
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center justify-between gap-2">
+                      <h2 className="truncate text-xs font-semibold sm:text-sm dark:text-white">{dt}</h2>
+                      <span className={twm("shrink-0 text-[11px] font-semibold", connection[i] ? "text-green-500" : "text-red-500")}>
+                        {connection[i] ? "Online" : "Offline"}
+                      </span>
+                    </div>
+                    <span className="block truncate text-xs text-gray-600 dark:text-gray-300">{ENVIRONMENT_DATA_VALUES[i] || "Not configured"}</span>
+                  </div>
                 </div>
-                <div className="overflow-hidden">
-                  <h2 className="text-sm font-semibold sm:text-base dark:text-white">{connection[i] ? "Connected" : "Disconnected"}</h2>
-                  <span className="block max-w-50 truncate text-xs text-gray-600 sm:max-w-xs dark:text-gray-300">{dt}</span>
-                </div>
-              </div>
-            ))}
+              ))}
+            </div>
 
-            <p className="mt-1 text-xs text-gray-400">Last checked: {new Date().toLocaleTimeString()}</p>
+            <div className="flex items-center justify-between border-t border-gray-200 pt-2.5 text-xs text-gray-400 dark:border-gray-600">
+              <span>{lastChecked ? `Checked ${lastChecked.toLocaleTimeString()}` : "Checking..."}</span>
+              <span className={twm("font-semibold", allConnected ? "text-green-500" : "text-red-500")}>
+                {allConnected ? "Operational" : "Degraded"}
+              </span>
+            </div>
           </div>
         )}
 
         {!isOpen && (
-          <ExampleA className="min-w-10" color="blue" onClick={open} size="sm" variant="solid">
+          <ExampleA className="relative size-10 p-0" color="blue" onClick={open} size="sm" variant="solid">
             <Server size={18} />
+            <span
+              className={twm(
+                "absolute -top-0.5 -right-0.5 size-2.5 rounded-full border border-white dark:border-gray-800",
+                allConnected ? "bg-green-500" : "bg-red-500",
+              )}
+            />
           </ExampleA>
         )}
       </div>

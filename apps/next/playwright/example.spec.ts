@@ -30,7 +30,7 @@ const register = async (page: Page): Promise<void> => {
   await page.locator('input[name="phone"]').fill(CREDENTIALS.phone);
   await page.locator('input[name="password"]').fill(CREDENTIALS.password);
   await page.locator('input[name="confirmPassword"]').fill(CREDENTIALS.confirmPassword);
-  await page.getByRole("button", { name: "REGISTER" }).click();
+  await page.getByRole("button", { name: "Create Account" }).click();
 
   await Promise.race([
     page.waitForURL((url) => url.pathname === "/authentication/login"),
@@ -46,7 +46,7 @@ const login = async (page: Page, password: string = CREDENTIALS.password, identi
   await page.goto("/authentication/login");
   await page.locator('input[name="identifier"]').fill(identifier);
   await page.locator('input[name="password"]').fill(password);
-  await page.getByRole("button", { name: "LOGIN" }).click();
+  await page.getByRole("button", { name: "Sign In" }).click();
 
   await expect(page).toHaveURL("/");
 };
@@ -60,7 +60,7 @@ const updateProfile = async (page: Page, data: typeof CREDENTIALS | typeof PROFI
 
   await Promise.all([
     page.waitForResponse((res) => res.url().includes("/users/") && res.request().method() === "PUT"),
-    page.getByRole("button", { name: "UPDATE" }).click(),
+    page.getByRole("button", { name: "Save Changes" }).click(),
   ]);
 };
 
@@ -72,7 +72,7 @@ const changePassword = async (page: Page, oldPassword: string, newPassword: stri
 
   await Promise.all([
     page.waitForResponse((res) => res.url().includes("/auth/change-password") && res.request().method() === "POST"),
-    page.getByRole("button", { name: "UPDATE" }).click(),
+    page.getByRole("button", { name: "Update Password" }).click(),
   ]);
 
   await page.waitForURL((url) => !url.pathname.startsWith("/password"));
@@ -95,7 +95,7 @@ test.describe("authentication", () => {
 
   test("login", async ({ page }) => {
     await login(page);
-    await expect(page.getByRole("link", { name: "USER" })).toBeVisible();
+    await expect(page.getByRole("link", { name: "User Session" })).toBeVisible();
     await page.context().storageState({ path: STORAGE_STATE_PATH });
   });
 
@@ -104,19 +104,19 @@ test.describe("authentication", () => {
 
     test("user can access user page", async ({ page }) => {
       await page.goto("/user-example");
-      await expect(page.getByRole("heading", { name: "User Page" })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "User Session" })).toBeVisible();
     });
 
     test("user role cannot access admin page", async ({ page }) => {
       await page.goto("/admin-example");
-      await expect(page.getByRole("heading", { name: "You are not allowed to access this page." })).toBeVisible();
+      await expect(page.getByRole("heading", { name: "Access Denied" })).toBeVisible();
     });
 
     test("user can update password", async ({ page }) => {
       await changePassword(page, CREDENTIALS.password, TEMP_PASSWORD);
 
       await login(page, TEMP_PASSWORD);
-      await expect(page.getByRole("link", { name: "USER" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "User Session" })).toBeVisible();
       await page.context().storageState({ path: STORAGE_STATE_PATH });
     });
 
@@ -135,7 +135,7 @@ test.describe("authentication", () => {
       await changePassword(page, TEMP_PASSWORD, CREDENTIALS.password);
 
       await login(page);
-      await expect(page.getByRole("link", { name: "USER" })).toBeVisible();
+      await expect(page.getByRole("link", { name: "User Session" })).toBeVisible();
       await page.context().storageState({ path: STORAGE_STATE_PATH });
 
       await Promise.all([

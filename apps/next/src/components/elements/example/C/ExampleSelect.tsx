@@ -18,7 +18,7 @@ interface I
 
 const ExampleSelectTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
   twm(
-    "h-6 w-full cursor-pointer rounded-xs bg-transparent px-1 outline-hidden disabled:cursor-not-allowed",
+    "min-h-8 w-full cursor-pointer rounded-xs bg-transparent px-1 py-0.5 text-sm outline-hidden disabled:cursor-not-allowed sm:min-h-9 dark:[color-scheme:dark]",
     disabled && "text-gray-400",
     className?.select,
   );

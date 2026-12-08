@@ -19,9 +19,13 @@ interface I extends Omit<DatePickerProps, "className">, Omit<IExampleLabel, "chi
 }
 
 const ExampleDatePickerTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
-  twm("w-full rounded-xs bg-transparent px-1 outline-hidden disabled:cursor-not-allowed", disabled && "text-gray-400", className?.datepicker);
+  twm(
+    "min-h-8 w-full rounded-xs bg-transparent px-1 py-0.5 text-sm outline-hidden disabled:cursor-not-allowed sm:min-h-9",
+    disabled && "text-gray-400",
+    className?.datepicker,
+  );
 
-export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMessage, label, ...props }): ReactElement => (
+export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMessage, label, wrapperClassName, ...props }): ReactElement => (
   <ExampleInputsContainer className={className?.container}>
     <ExampleLabel
       className={{ fieldset: className?.fieldset, legend: className?.legend }}
@@ -30,7 +34,12 @@ export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMess
       errorMessage={errorMessage}
       label={label}
     >
-      <DatePicker className={ExampleDatePickerTWM({ className, disabled })} disabled={disabled} {...(props as DatePickerProps)} />
+      <DatePicker
+        className={ExampleDatePickerTWM({ className, disabled })}
+        disabled={disabled}
+        wrapperClassName={twm("w-full", wrapperClassName)}
+        {...(props as DatePickerProps)}
+      />
     </ExampleLabel>
 
     {errorMessage && !disabled && <ExampleErrorMessage errorMessage={errorMessage} />}

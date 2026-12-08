@@ -17,18 +17,17 @@ interface I extends Omit<LinkProps, "href"> {
 }
 
 export const Container: FC<I> = ({ children, className, href, label, ...props }): ReactElement => (
-  <section className={twm("container mx-auto flex h-dvh items-center justify-center p-5", className?.container)}>
-    <div
+  <main className={twm("flex min-h-dvh w-full items-center justify-center px-4 py-6 sm:px-6 sm:py-10", className?.container)}>
+    <section
       className={twm(
-        "relative flex max-h-full w-full flex-col rounded-xl border border-gray-200 bg-white px-5 pt-15 pb-5 shadow-xs shadow-black/50 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:shadow-white/70",
-        !href && "p-5",
+        "relative flex w-full flex-col gap-5 rounded-2xl border border-gray-200 bg-white p-5 shadow-xs shadow-black/50 sm:p-7 dark:border-gray-600 dark:bg-gray-800 dark:text-white dark:shadow-white/70",
         className?.innerContainer,
       )}
     >
       {href && (
         <Link
           className={ExampleATWM({
-            className: twm("absolute top-5 left-5 font-semibold", className?.link),
+            className: twm("w-fit self-start p-0 text-xs sm:text-sm", className?.link),
             color: "black",
             size: "sm",
             variant: "ghost",
@@ -36,11 +35,11 @@ export const Container: FC<I> = ({ children, className, href, label, ...props })
           href={href}
           {...props}
         >
-          <ChevronLeft className="ml-1" size={12} /> {label}
+          <ChevronLeft size={15} /> {label}
         </Link>
       )}
 
       {children}
-    </div>
-  </section>
+    </section>
+  </main>
 );

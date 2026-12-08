@@ -11,9 +11,10 @@ import { useRouter } from "next/navigation";
 import { FC, ReactElement, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 
-import { ExampleATWM } from "@/src/components/elements/example/A/ExampleA";
+import { ExampleA, ExampleATWM } from "@/src/components/elements/example/A/ExampleA";
 import { ExampleInput } from "@/src/components/elements/example/C/ExampleInput";
 import { Container } from "@/src/components/templates/Container";
+import { Header } from "@/src/components/templates/Header";
 import { SubmitButton } from "@/src/components/templates/SubmitButton";
 
 export const Main: FC = (): ReactElement => {
@@ -43,13 +44,13 @@ export const Main: FC = (): ReactElement => {
       });
 
       if (!res?.ok) {
-        throw new Error(res?.error ?? "login failed. please try again.");
+        throw new Error(res?.error ?? "Sign-in failed. Double-check your credentials and try again.");
       }
 
       return true;
     },
     onError: (error) => {
-      setErrorMessage(error instanceof Error ? error.message : "login failed. please try again.");
+      setErrorMessage(error instanceof Error ? error.message : "Sign-in failed. Double-check your credentials and try again.");
       logTemplate.WARN("failed to log in!", "auth/login");
     },
     onSuccess: () => {
@@ -66,66 +67,92 @@ export const Main: FC = (): ReactElement => {
   };
 
   return (
-    <main>
-      <Container className={{ innerContainer: "max-w-75" }} href={"/"} label={"Home"}>
-        <form className="flex flex-1 flex-col gap-3 overflow-y-auto" onSubmit={handleSubmit(onSubmit)}>
+    <Container className={{ innerContainer: "max-w-md" }} href="/" label="Back to Home">
+      <Header description="Enter your credentials to access your account." label="Welcome Back" />
+
+      <form className="flex flex-col gap-3.5" noValidate onSubmit={handleSubmit(onSubmit)}>
+        <div className="space-y-1.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <span className="text-xs font-semibold text-gray-500 dark:text-gray-300">Sign in with</span>
+            <ExampleA
+              className="px-2 py-1 text-xs"
+              color="blue"
+              disabled={loginMutation.isPending}
+              onClick={() => {
+                setPasswordVisibility(false);
+                setErrorMessage("");
+                setLoginWithEmail((prev) => !prev);
+                reset();
+              }}
+              size="sm"
+              variant="ghost"
+            >
+              <ArrowLeftRight size={14} />
+              {loginWithEmail ? "Use username instead" : "Use email instead"}
+            </ExampleA>
+          </div>
+
           <ExampleInput
+            autoComplete={loginWithEmail ? "email" : "username"}
             color="default"
             disabled={loginMutation.isPending}
             errorMessage={errors.identifier?.message}
-            icon={<ArrowLeftRight size={18} />}
-            iconOnClick={() => {
-              setPasswordVisibility(false);
-              setErrorMessage("");
-              setLoginWithEmail((prev) => !prev);
-              reset();
-            }}
             label={loginWithEmail ? "Email" : "Username"}
-            type="text"
+            placeholder={loginWithEmail ? "alex@example.com" : "alexriv"}
+            type={loginWithEmail ? "email" : "text"}
             {...register("identifier")}
           />
+        </div>
 
-          <ExampleInput
-            color="default"
-            disabled={loginMutation.isPending}
-            errorMessage={errors.password?.message}
-            icon={passwordVisibility ? <Eye size={18} /> : <EyeOff size={18} />}
-            iconOnClick={() => setPasswordVisibility((prev) => !prev)}
-            label="Password"
-            type={passwordVisibility ? "text" : "password"}
-            {...register("password")}
-          />
+        <ExampleInput
+          autoComplete="current-password"
+          color="default"
+          disabled={loginMutation.isPending}
+          errorMessage={errors.password?.message}
+          icon={passwordVisibility ? <Eye size={17} /> : <EyeOff size={17} />}
+          iconOnClick={() => setPasswordVisibility((prev) => !prev)}
+          label="Password"
+          placeholder="Enter your password"
+          type={passwordVisibility ? "text" : "password"}
+          {...register("password")}
+        />
 
-          <span className="text-center text-xs text-red-600">{errorMessage}</span>
+        {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
 
-          <SubmitButton color="black" disabled={loginMutation.isPending} label="LOGIN" size="sm" variant="solid" />
+        <SubmitButton
+          className="w-full"
+          color="black"
+          disabled={loginMutation.isPending}
+          label={loginMutation.isPending ? "Signing in..." : "Sign In"}
+          size="md"
+          variant="solid"
+        />
 
-          <div className="mx-auto text-center">
-            <span className="text-xs">Don&apos;t have an account yet? </span>
-            <Link
-              className={ExampleATWM({
-                className: "inline text-xs",
-                color: "blue",
-                disabled: loginMutation.isPending,
-                size: "sm",
-                variant: "ghost",
-              })}
-              href={"/authentication/register"}
-              onClick={(e) => {
-                if (loginMutation.isPending) {
-                  e.preventDefault();
-                } else {
-                  setPasswordVisibility(false);
-                  setErrorMessage("");
-                  reset();
-                }
-              }}
-            >
-              Register!
-            </Link>
-          </div>
-        </form>
-      </Container>
-    </main>
+        <div className="border-t border-gray-200 pt-3 text-center text-xs dark:border-gray-600">
+          <span className="text-gray-500 dark:text-gray-300">New here? </span>
+          <Link
+            className={ExampleATWM({
+              className: "inline px-1 py-0.5 text-xs",
+              color: "blue",
+              disabled: loginMutation.isPending,
+              size: "sm",
+              variant: "ghost",
+            })}
+            href="/authentication/register"
+            onClick={(e) => {
+              if (loginMutation.isPending) {
+                e.preventDefault();
+              } else {
+                setPasswordVisibility(false);
+                setErrorMessage("");
+                reset();
+              }
+            }}
+          >
+            Create an account
+          </Link>
+        </div>
+      </form>
+    </Container>
   );
 };

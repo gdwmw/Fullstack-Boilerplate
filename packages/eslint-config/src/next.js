@@ -84,7 +84,7 @@ export const nextConfig = defineConfig([
     settings: {
       "better-tailwindcss": {
         callees: ["twm"],
-        entryPoint: "src/app/global.css",
+        entryPoint: "src/app/globals.css",
         variables: [".*TWM"],
       },
     },

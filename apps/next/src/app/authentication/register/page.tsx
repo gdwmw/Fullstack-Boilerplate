@@ -4,7 +4,7 @@ import { FC, ReactElement } from "react";
 import { RegisterModules } from "./_src/modules";
 
 export const metadata: Metadata = {
-  title: "Register",
+  title: "Create Account",
 };
 
 const RegisterPage: FC = (): ReactElement => <RegisterModules />;

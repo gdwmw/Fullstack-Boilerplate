@@ -6,27 +6,22 @@ import { Header } from "@/src/components/templates/Header";
 import { getAllSession } from "@/src/utils/server/session";
 
 export const metadata: Metadata = {
-  title: "Admin (Example)",
+  title: "Admin Session",
 };
 
 const AdminPage: FC = async (): Promise<ReactElement> => {
   const session = await getAllSession();
 
   return (
-    <main>
-      <Container className={{ innerContainer: "h-159.75 w-full max-w-108.75 items-center gap-3" }} href="/" label="Home">
-        <Header
-          className={{ description: "text-center", label: "text-center" }}
-          description="This is the admin page of the application"
-          label="Admin Page"
-        />
-        <div className="w-full flex-1 overflow-hidden rounded-lg border border-blue-500">
-          <pre className="size-full flex-1 overflow-auto rounded-md border border-black/10 bg-black/5 p-3 font-mono text-xs leading-relaxed text-black/90 dark:border-white/10 dark:bg-white/5 dark:text-white/90">
-            {JSON.stringify(session, null, 2)}
-          </pre>
-        </div>
-      </Container>
-    </main>
+    <Container className={{ innerContainer: "max-w-3xl" }} href="/" label="Back to Home">
+      <Header description="Server-side session payload for an admin route." label="Admin Session" />
+
+      <div className="max-h-[60dvh] w-full overflow-hidden rounded-lg border border-blue-500">
+        <pre className="size-full max-h-[60dvh] overflow-auto rounded-md border border-black/10 bg-black/5 p-3 font-mono text-xs leading-relaxed text-black/90 sm:p-4 dark:border-white/10 dark:bg-white/5 dark:text-white/90">
+          {JSON.stringify(session, null, 2)}
+        </pre>
+      </div>
+    </Container>
   );
 };
 

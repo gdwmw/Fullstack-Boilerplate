@@ -14,6 +14,7 @@ import { ExampleATWM } from "@/src/components/elements/example/A/ExampleA";
 import { ExampleInput } from "@/src/components/elements/example/C/ExampleInput";
 import { Avatar } from "@/src/components/templates/Avatar";
 import { Container } from "@/src/components/templates/Container";
+import { Header } from "@/src/components/templates/Header";
 import { SubmitButton } from "@/src/components/templates/SubmitButton";
 import { clientEnv } from "@/src/environments/env.client";
 import { GETMe } from "@/src/utils/api/authentication/me";
@@ -27,42 +28,52 @@ import { profileSchema, TProfileSchema } from "../../schemas";
 const API_URL = clientEnv.NEXT_PUBLIC_BASE_API_URL;
 
 interface IFormField {
+  autoComplete?: string;
   label: string;
   maxLength?: number;
   name: keyof TProfileSchema;
   onKeyDown?: (e: KeyboardEvent) => void;
+  placeholder?: string;
   type: HTMLInputTypeAttribute;
 }
 
 const FORM_FIELDS_DATA: IFormField[] = [
   {
+    autoComplete: "name",
     label: "Name",
     maxLength: 50,
     name: "name",
     onKeyDown: (e) => inputValidations.name(e),
+    placeholder: "Alex Rivera",
     type: "text",
   },
   {
+    autoComplete: "username",
     label: "Username",
     maxLength: 8,
     name: "username",
     onKeyDown: (e) => inputValidations.username(e),
+    placeholder: "alexriv",
     type: "text",
   },
   {
+    autoComplete: "email",
     label: "Email",
     name: "email",
+    placeholder: "alex@example.com",
     type: "email",
   },
   {
+    autoComplete: "tel",
     label: "Phone",
     maxLength: 15,
     name: "phone",
     onKeyDown: (e) => inputValidations.phoneNumber(e),
+    placeholder: "081234567890",
     type: "tel",
   },
   {
-    label: "Image",
+    label: "Profile Image",
     name: "image",
     type: "file",
   },
@@ -168,14 +179,14 @@ export const Main: FC = (): ReactElement => {
       });
 
       if (!userResponse.data) {
-        throw new Error("failed to update profile");
+        throw new Error("Could not update your profile. Please try again.");
       }
 
       return userResponse.data;
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "failed to update profile");
+      setErrorMessage(axiosError.response?.data?.message ?? "Could not update your profile. Please try again.");
       logTemplate.WARN("failed to update profile!", "auth/profile");
     },
     onSuccess: async (res) => {
@@ -203,56 +214,73 @@ export const Main: FC = (): ReactElement => {
   };
 
   return (
-    <main>
-      <Container className={{ innerContainer: "max-w-112.5" }} href={"/"} label={"Home"}>
-        <form className="flex w-full flex-col gap-3 overflow-y-auto" onSubmit={handleSubmit(onSubmit)}>
+    <Container className={{ innerContainer: "max-w-2xl" }} href="/" label="Back to Home">
+      <Header description="Manage your personal information and profile photo." label="Account Profile" />
+
+      <form className="flex w-full flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
+        <section className="flex flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center sm:flex-row sm:text-left dark:border-gray-600 dark:bg-gray-700">
           <Avatar
-            className="mx-auto min-h-32 min-w-32"
-            iconSize={64}
             placeholder={previewImage ? null : meQuery.data?.image?.placeholder}
+            size="xl"
             src={previewImage || (meQuery.data?.image ? `${API_URL}${meQuery.data?.image?.formats?.thumbnail?.url}` : "")}
           />
 
-          {FORM_FIELDS_DATA.map((dt) => (
-            <ExampleInput
-              color="default"
-              disabled={updateProfileMutation.isPending}
-              errorMessage={errors[dt.name]?.message as string | undefined}
-              key={dt.name}
-              label={dt.label}
-              maxLength={dt.maxLength}
-              onKeyDown={dt.onKeyDown}
-              type={dt.type}
-              {...register(dt.name)}
-            />
-          ))}
-
-          <span className="text-center text-xs text-red-600">{errorMessage}</span>
-
-          <div className="mx-auto text-center">
-            <span className="text-xs">Do you want to change your password? </span>
-            <Link
-              className={ExampleATWM({
-                className: "inline text-xs",
-                color: "blue",
-                disabled: updateProfileMutation.isPending,
-                size: "sm",
-                variant: "ghost",
-              })}
-              href={"/password/change"}
-              onClick={(e) => {
-                if (updateProfileMutation.isPending) {
-                  e.preventDefault();
-                }
-              }}
-            >
-              Click Here!
-            </Link>
+          <div className="min-w-0 flex-1 space-y-1">
+            <p className="truncate text-sm font-bold sm:text-base">{meQuery.data?.name || "Your Account"}</p>
+            <p className="text-xs text-gray-500 dark:text-gray-300">Displayed across your session and profile views.</p>
           </div>
+        </section>
 
-          <SubmitButton color="black" disabled={updateProfileMutation.isPending} label="UPDATE" size="sm" variant="solid" />
-        </form>
-      </Container>
-    </main>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {FORM_FIELDS_DATA.map((dt) => (
+            <div className={dt.name === "image" ? "sm:col-span-2" : ""} key={dt.name}>
+              <ExampleInput
+                autoComplete={dt.autoComplete}
+                color="default"
+                disabled={updateProfileMutation.isPending}
+                errorMessage={errors[dt.name]?.message as string | undefined}
+                label={dt.label}
+                maxLength={dt.maxLength}
+                onKeyDown={dt.onKeyDown}
+                placeholder={dt.placeholder}
+                type={dt.type}
+                {...register(dt.name)}
+              />
+            </div>
+          ))}
+        </div>
+
+        {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
+
+        <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-600">
+          <Link
+            className={ExampleATWM({
+              className: "w-full sm:w-fit",
+              color: "blue",
+              disabled: updateProfileMutation.isPending,
+              size: "md",
+              variant: "ghost",
+            })}
+            href="/password/change"
+            onClick={(e) => {
+              if (updateProfileMutation.isPending) {
+                e.preventDefault();
+              }
+            }}
+          >
+            Change Password
+          </Link>
+
+          <SubmitButton
+            className="w-full sm:w-auto"
+            color="black"
+            disabled={updateProfileMutation.isPending}
+            label={updateProfileMutation.isPending ? "Saving..." : "Save Changes"}
+            size="md"
+            variant="solid"
+          />
+        </div>
+      </form>
+    </Container>
   );
 };
