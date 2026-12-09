@@ -1,5 +1,5 @@
 {
-  "$schema": "https://v2-9-15.turborepo.dev/schema.json",
+  "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
   "globalEnv": [
     "NODE_ENV",
@@ -28,6 +28,7 @@
       "persistent": true
     },
     "build": {
+      "dependsOn": ["^build"],
       "inputs": ["$TURBO_DEFAULT$", ".env*"],
       "outputs": [".next/**", "!.next/cache/**", "dist/**"]
     },
