@@ -235,4 +235,4 @@ Include:
 
 ## ⚖️ License
 
-MIT License
+MIT License © [Gede Dewo Wahyu M.W](https://github.com/gdwmw)
