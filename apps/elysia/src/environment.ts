@@ -11,11 +11,11 @@ const parseOriginList = (value: string): string[] => {
     throw new Error('CORS_ORIGINS must be a valid JSON array, e.g., ["http://a","http://b"]');
   }
 
-  if (!Array.isArray(parsedValue) || !parsedValue.every((item) => typeof item === "string")) {
+  if (!Array.isArray(parsedValue) || !parsedValue.every((dt) => typeof dt === "string")) {
     throw new Error("CORS_ORIGINS must be an array of strings");
   }
 
-  return parsedValue.map((origin) => origin.trim()).filter(Boolean);
+  return parsedValue.map((dt) => dt.trim()).filter(Boolean);
 };
 
 const envSchema = z.object({
@@ -46,7 +46,7 @@ const envSchema = z.object({
 const parsed = envSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  const validationIssues = parsed.error.issues.map((issue) => `  - ${issue.path.join(".") || "(root)"}: ${issue.message}`).join("\n");
+  const validationIssues = parsed.error.issues.map((dt) => `  - ${dt.path.join(".") || "(root)"}: ${dt.message}`).join("\n");
 
   throw new Error(`invalid environment variables:\n${validationIssues}`);
 }

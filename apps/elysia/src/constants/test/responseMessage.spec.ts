@@ -118,14 +118,14 @@ describe("responseMessage", () => {
     });
 
     it("all messages should be strings", () => {
-      Object.values(msg).forEach((message) => {
-        expect(typeof message).toBe("string");
+      Object.values(msg).forEach((dt) => {
+        expect(typeof dt).toBe("string");
       });
     });
 
     it("all messages should contain the label", () => {
-      Object.values(msg).forEach((message) => {
-        expect(message).toContain("email");
+      Object.values(msg).forEach((dt) => {
+        expect(dt).toContain("email");
       });
     });
   });

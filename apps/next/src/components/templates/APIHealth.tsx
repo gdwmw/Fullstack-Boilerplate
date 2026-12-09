@@ -45,13 +45,13 @@ export const APIHealth: FC = (): ReactElement => {
         return;
       }
 
-      const connectionChecks = ENVIRONMENT_DATA_VALUES.map((url, connectionIndex) => {
-        if (!url) {
-          setConnectionStatus(false, connectionIndex);
+      const connectionChecks = ENVIRONMENT_DATA_VALUES.map((dt, i) => {
+        if (!dt) {
+          setConnectionStatus(false, i);
           return Promise.resolve();
         }
 
-        return checkConnection(url, connectionIndex);
+        return checkConnection(dt, i);
       });
 
       Promise.allSettled(connectionChecks).then(() => setLastChecked(new Date()));

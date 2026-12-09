@@ -11,7 +11,7 @@ const serverEnvSchema = z.object({
 const parsed = serverEnvSchema.safeParse(process.env);
 
 if (!parsed.success) {
-  const validationIssues = parsed.error.issues.map((issue) => `  - ${issue.path.join(".") || "(root)"}: ${issue.message}`).join("\n");
+  const validationIssues = parsed.error.issues.map((dt) => `  - ${dt.path.join(".") || "(root)"}: ${dt.message}`).join("\n");
   throw new Error(`invalid server environment variables:\n${validationIssues}`);
 }
 

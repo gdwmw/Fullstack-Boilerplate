@@ -28,22 +28,22 @@ const toIData = (record: FilesModel): IData => ({
 const UPLOAD_DIR = join(process.cwd(), "uploads");
 
 const processImage = async (buffer: Buffer, originalWidth: number): Promise<TFormats> => {
-  const formatsToGenerate = IMAGE_FORMATS.filter((format) => originalWidth > format.width);
+  const formatsToGenerate = IMAGE_FORMATS.filter((dt) => originalWidth > dt.width);
 
   const processedFormats = await Promise.all(
-    formatsToGenerate.map(async ({ name, width: targetWidth }) => {
+    formatsToGenerate.map(async (dt) => {
       const filename = `${randomUUID()}.webp`;
       const relativePath = `uploads/${filename}`;
       const filePath = join(UPLOAD_DIR, filename);
       const { data, info } = await sharp(buffer)
-        .resize({ width: targetWidth, withoutEnlargement: true })
+        .resize({ width: dt.width, withoutEnlargement: true })
         .webp({ quality: 80 })
         .toBuffer({ resolveWithObject: true });
 
       await writeFile(filePath, data);
 
       return [
-        name,
+        dt.name,
         {
           filename,
           height: info.height,

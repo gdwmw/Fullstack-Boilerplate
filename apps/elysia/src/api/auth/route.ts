@@ -77,7 +77,7 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
                 field
                   ?.replaceAll("_", " ")
                   .split(" ")
-                  .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+                  .map((dt) => dt.charAt(0).toUpperCase() + dt.slice(1))
                   .join(" ") || "[failed to extract field name from error message]"
               );
             };

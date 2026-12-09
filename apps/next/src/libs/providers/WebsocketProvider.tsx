@@ -75,8 +75,8 @@ export const WebsocketProvider: FC<T> = (props): ReactElement => {
         setWs(connection);
 
         if (subscriptionsRef.current.size > 0 && connection?.readyState === WebSocket.OPEN) {
-          subscriptionsRef.current.forEach((channel) => {
-            connection?.send(JSON.stringify({ action: "subscribe", channel }));
+          subscriptionsRef.current.forEach((dt) => {
+            connection?.send(JSON.stringify({ action: "subscribe", channel: dt }));
           });
         }
       };
