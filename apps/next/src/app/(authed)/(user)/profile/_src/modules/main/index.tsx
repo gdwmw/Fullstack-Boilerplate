@@ -41,11 +41,11 @@ interface IFormField {
 const FORM_FIELDS_DATA: IFormField[] = [
   {
     autoComplete: "name",
-    label: "Name",
+    label: "Full Name",
     maxLength: 50,
     name: "name",
     onKeyDown: (e) => inputValidations.name(e),
-    placeholder: "Gede Dewo Wahyu Mustika Wiwaha",
+    placeholder: "John Doe",
     type: "text",
   },
   {
@@ -54,19 +54,19 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 8,
     name: "username",
     onKeyDown: (e) => inputValidations.username(e),
-    placeholder: "gdwmw",
+    placeholder: "johndoe",
     type: "text",
   },
   {
     autoComplete: "email",
     label: "Email",
     name: "email",
-    placeholder: "gededewowahyumw@example.com",
+    placeholder: "john.doe@example.com",
     type: "email",
   },
   {
     autoComplete: "tel",
-    label: "Phone",
+    label: "Phone Number",
     maxLength: 15,
     name: "phone",
     onKeyDown: (e) => inputValidations.phoneNumber(e),
@@ -280,7 +280,7 @@ export const Main: FC = (): ReactElement => {
             className="w-full sm:w-auto"
             color="black"
             disabled={updateProfileMutation.isPending}
-            label={updateProfileMutation.isPending ? "Saving..." : "Save Changes"}
+            label={updateProfileMutation.isPending ? "Saving…" : "Save Changes"}
             size="md"
             variant="solid"
           />

@@ -33,7 +33,7 @@ export const HomeModules: FC = async (): Promise<ReactElement> => {
             </Link>
 
             <div className="space-y-2 border-t border-gray-200 pt-4 dark:border-gray-600">
-              <p className="text-xs font-semibold text-gray-500 dark:text-gray-300">Session Routes</p>
+              <p className="text-xs font-semibold text-gray-500 dark:text-gray-300">Session Pages</p>
               <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
                 <Link className={ExampleATWM({ className: "w-full", color: "black", size: "md", variant: "solid" })} href="/user-example">
                   <User size={16} />

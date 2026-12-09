@@ -98,7 +98,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
 
   return (
     <Container className={{ innerContainer: "max-w-md" }} href="/profile" label="Back to Profile">
-      <Header description="Choose a strong password that you do not use elsewhere." label="Update Password" />
+      <Header description="Choose a strong password you don't use elsewhere." label="Update Password" />
 
       <p className="rounded-lg border border-gray-200 bg-gray-100 px-3.5 py-2.5 text-xs leading-relaxed text-gray-600 dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300">
         Use at least 8 characters with uppercase, lowercase, numbers, and symbols. You will be signed out after updating.
@@ -128,7 +128,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
           className="w-full"
           color="black"
           disabled={changePasswordMutation.isPending}
-          label={changePasswordMutation.isPending ? "Updating..." : "Update Password"}
+          label={changePasswordMutation.isPending ? "Updating…" : "Update Password"}
           size="md"
           variant="solid"
         />

@@ -16,7 +16,7 @@ const DeniedPage: FC = (): ReactElement => (
 
     <Header
       className={{ description: "text-center", label: "text-center" }}
-      description="Your current role does not have permission to view this page."
+      description="You don't have permission to view this page."
       label="Access Denied"
     />
 

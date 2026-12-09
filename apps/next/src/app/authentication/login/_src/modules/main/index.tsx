@@ -98,7 +98,7 @@ export const Main: FC = (): ReactElement => {
             disabled={loginMutation.isPending}
             errorMessage={errors.identifier?.message}
             label={loginWithEmail ? "Email" : "Username"}
-            placeholder={loginWithEmail ? "gededewowahyumw@example.com" : "gdwmw"}
+            placeholder={loginWithEmail ? "john.doe@example.com" : "johndoe"}
             type={loginWithEmail ? "email" : "text"}
             {...register("identifier")}
           />
@@ -123,7 +123,7 @@ export const Main: FC = (): ReactElement => {
           className="w-full"
           color="black"
           disabled={loginMutation.isPending}
-          label={loginMutation.isPending ? "Signing in..." : "Sign In"}
+          label={loginMutation.isPending ? "Signing in…" : "Sign In"}
           size="md"
           variant="solid"
         />

@@ -38,7 +38,7 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 50,
     name: "name",
     onKeyDown: (e) => inputValidations.name(e),
-    placeholder: "Gede Dewo Wahyu Mustika Wiwaha",
+    placeholder: "John Doe",
     type: "text",
   },
   {
@@ -47,14 +47,14 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 8,
     name: "username",
     onKeyDown: (e) => inputValidations.username(e),
-    placeholder: "gdwmw",
+    placeholder: "johndoe",
     type: "text",
   },
   {
     autoComplete: "email",
     label: "Email",
     name: "email",
-    placeholder: "gededewowahyumw@example.com",
+    placeholder: "john.doe@example.com",
     type: "email",
   },
   {
@@ -145,7 +145,7 @@ export const Main: FC = (): ReactElement => {
 
   return (
     <Container className={{ innerContainer: "max-w-2xl" }} href="/" label="Back to Home">
-      <Header description="Set up your profile to access authenticated routes." label="Create Account" />
+      <Header description="Create your account to get started." label="Create Account" />
 
       <form className="flex flex-col gap-3.5" noValidate onSubmit={handleSubmit(onSubmit)}>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -174,7 +174,7 @@ export const Main: FC = (): ReactElement => {
           className="w-full"
           color="black"
           disabled={registerMutation.isPending}
-          label={registerMutation.isPending ? "Creating account..." : "Create Account"}
+          label={registerMutation.isPending ? "Creating account…" : "Create Account"}
           size="md"
           variant="solid"
         />

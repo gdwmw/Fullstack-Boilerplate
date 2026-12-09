@@ -16,7 +16,7 @@ const NotFoundPage: FC = (): ReactElement => (
 
     <Header
       className={{ description: "text-center", label: "text-center" }}
-      description="The route you requested does not exist or has been moved."
+      description="The page you requested doesn't exist or may have moved."
       label="Page Not Found"
     />
 
