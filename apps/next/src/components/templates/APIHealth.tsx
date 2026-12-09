@@ -15,7 +15,7 @@ const ENVIRONMENT_DATA_VARIABLES = ["NEXT_PUBLIC_BASE_API_URL"];
 const ENVIRONMENT_DATA_VALUES = [clientEnv.NEXT_PUBLIC_BASE_API_URL];
 // ------------------------------------------------------------------
 
-export const APIConnectionChecker: FC = (): ReactElement => {
+export const APIHealth: FC = (): ReactElement => {
   const { close, isOpen, open } = useModal();
   const [connection, setConnection] = useState<boolean[]>(() => ENVIRONMENT_DATA_VALUES.map(() => false));
   const [lastChecked, setLastChecked] = useState<Date | null>(null);
@@ -67,11 +67,11 @@ export const APIConnectionChecker: FC = (): ReactElement => {
     <section className="fixed right-4 bottom-4 z-50 sm:right-5 sm:bottom-5">
       <div className="flex flex-col items-end gap-2">
         {isOpen && (
-          <div className="flex max-h-[75dvh] w-[calc(100vw-2rem)] max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xs shadow-black/50 sm:w-80 sm:p-5 dark:border-gray-600 dark:bg-gray-800 dark:shadow-white/70">
+          <div className="flex max-h-[75dvh] w-[calc(100vw-2rem)] max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xs shadow-black/50 sm:w-96 sm:p-5 dark:border-gray-600 dark:bg-gray-800 dark:shadow-white/70">
             <div className="flex items-start justify-between gap-3 border-b border-gray-200 pb-3 dark:border-gray-600">
               <div className="min-w-0">
                 <h1 className="truncate text-sm font-bold sm:text-base dark:text-white">API Health</h1>
-                <p className="text-xs text-gray-400">Configured endpoints</p>
+                <p className="text-xs text-gray-400">Configured Endpoints</p>
               </div>
               <ExampleA className="shrink-0 p-1" color="blue" onClick={close} size="sm" variant="ghost">
                 <X size={18} />

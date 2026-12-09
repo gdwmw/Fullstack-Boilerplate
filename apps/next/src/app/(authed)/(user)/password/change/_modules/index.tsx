@@ -76,7 +76,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "Could not update your password. Please try again.");
+      setErrorMessage(axiosError.response?.data?.message ?? "could not update your password. please try again.");
       logTemplate.WARN("failed to change password!", "auth/change-password");
     },
     onSuccess: () => {
@@ -89,7 +89,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
     setErrorMessage("");
 
     if (getValues("newPassword") !== getValues("confirmPassword")) {
-      setErrorMessage("New passwords do not match. Please verify both fields.");
+      setErrorMessage("new passwords do not match. please verify both fields.");
       return;
     }
 

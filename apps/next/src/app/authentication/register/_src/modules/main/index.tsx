@@ -38,7 +38,7 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 50,
     name: "name",
     onKeyDown: (e) => inputValidations.name(e),
-    placeholder: "Alex Rivera",
+    placeholder: "Gede Dewo Wahyu Mustika Wiwaha",
     type: "text",
   },
   {
@@ -47,14 +47,14 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 8,
     name: "username",
     onKeyDown: (e) => inputValidations.username(e),
-    placeholder: "alexriv",
+    placeholder: "gdwmw",
     type: "text",
   },
   {
     autoComplete: "email",
     label: "Email",
     name: "email",
-    placeholder: "alex@example.com",
+    placeholder: "gededewowahyumw@example.com",
     type: "email",
   },
   {
@@ -108,7 +108,7 @@ export const Main: FC = (): ReactElement => {
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "Could not create your account. Please try again.");
+      setErrorMessage(axiosError.response?.data?.message ?? "could not create your account. please try again.");
       logTemplate.WARN("failed to register!", "auth/register");
     },
     onSuccess: () => {
@@ -122,7 +122,7 @@ export const Main: FC = (): ReactElement => {
     setErrorMessage("");
 
     if (getValues("password") !== getValues("confirmPassword")) {
-      setErrorMessage("Passwords do not match. Please verify both fields.");
+      setErrorMessage("passwords do not match. please verify both fields.");
       return;
     }
 
@@ -144,7 +144,7 @@ export const Main: FC = (): ReactElement => {
   };
 
   return (
-    <Container className={{ innerContainer: "max-w-lg" }} href="/" label="Back to Home">
+    <Container className={{ innerContainer: "max-w-2xl" }} href="/" label="Back to Home">
       <Header description="Set up your profile to access authenticated routes." label="Create Account" />
 
       <form className="flex flex-col gap-3.5" noValidate onSubmit={handleSubmit(onSubmit)}>
@@ -183,7 +183,7 @@ export const Main: FC = (): ReactElement => {
           <span className="text-gray-500 dark:text-gray-300">Already have an account? </span>
           <Link
             className={ExampleATWM({
-              className: "inline px-1 py-0.5 text-xs",
+              className: "inline text-xs sm:text-xs",
               color: "blue",
               disabled: registerMutation.isPending,
               size: "sm",

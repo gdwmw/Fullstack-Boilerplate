@@ -17,7 +17,7 @@ export interface IExampleA extends DetailedHTMLProps<ButtonHTMLAttributes<HTMLBu
 }
 
 // ⭐ COLOR MAP
-const COLOR_MAP: Record<TExampleAVariant, Partial<Record<TExampleAColor, string>>> = {
+const COLOR_MAP_CLASSNAME: Record<TExampleAVariant, Partial<Record<TExampleAColor, string>>> = {
   ghost: {
     black: "text-black dark:text-white",
     blue: "text-blue-500",
@@ -47,15 +47,15 @@ const COLOR_MAP: Record<TExampleAVariant, Partial<Record<TExampleAColor, string>
 };
 
 // ⭐ DISABLED MAP
-const DISABLED_MAP: Record<TExampleAVariant, string> = {
+const DISABLED_MAP_CLASSNAME: Record<TExampleAVariant, string> = {
   ghost: "text-gray-400",
   outline: "bg-transparent text-gray-400 ring-1 ring-gray-400 ring-inset",
   solid: "bg-gray-400 text-white",
 };
 
 // ⭐ SIZE MAP
-const SIZE_MAP: Record<TExampleAVariant, Record<TExampleASize, string>> = {
-  ghost: { lg: "rounded-lg px-3 py-2 text-sm sm:text-base", md: "rounded-lg px-2.5 py-1.5 text-sm", sm: "rounded-md px-2 py-1 text-xs sm:text-sm" },
+const SIZE_MAP_CLASSNAME: Record<TExampleAVariant, Record<TExampleASize, string>> = {
+  ghost: { lg: "text-sm sm:text-base", md: "text-sm", sm: "text-xs sm:text-sm" },
   outline: { lg: "h-12 min-h-12 px-5 text-sm sm:text-base", md: "h-11 min-h-11 px-4 text-sm", sm: "h-10 min-h-10 px-3.5 text-xs sm:text-sm" },
   solid: { lg: "h-12 min-h-12 px-5 text-sm sm:text-base", md: "h-11 min-h-11 px-4 text-sm", sm: "h-10 min-h-10 px-3.5 text-xs sm:text-sm" },
 };
@@ -65,9 +65,9 @@ export const ExampleATWM = ({ className, color, disabled, size, variant }: IExam
     "inline-flex items-center justify-center gap-2 font-semibold",
     variant !== "ghost" && "rounded-lg",
     disabled ? "cursor-not-allowed" : "cursor-pointer active:scale-95",
-    !disabled && COLOR_MAP[variant]?.[color],
-    disabled && DISABLED_MAP[variant],
-    SIZE_MAP[variant]?.[size],
+    !disabled && COLOR_MAP_CLASSNAME[variant]?.[color],
+    disabled && DISABLED_MAP_CLASSNAME[variant],
+    SIZE_MAP_CLASSNAME[variant]?.[size],
     className,
   );
 

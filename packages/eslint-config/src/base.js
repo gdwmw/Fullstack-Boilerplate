@@ -40,7 +40,6 @@ export const baseConfig = [
       "@typescript-eslint/no-unused-vars": "off",
       "@typescript-eslint/prefer-function-type": "warn",
       "arrow-body-style": ["warn", "as-needed"],
-      complexity: ["warn", 25],
       eqeqeq: ["warn", "always"],
       "func-style": ["warn", "expression"],
       "key-spacing": [

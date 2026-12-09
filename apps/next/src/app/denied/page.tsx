@@ -11,8 +11,8 @@ export const metadata: Metadata = {
 };
 
 const DeniedPage: FC = (): ReactElement => (
-  <Container className={{ innerContainer: "max-w-md items-center text-center" }} href="" label="">
-    <span className="font-mono text-xs font-bold tracking-widest text-red-600 uppercase">403 · Forbidden</span>
+  <Container className={{ innerContainer: "max-w-lg items-center text-center" }} href="" label="">
+    <span className="font-mono text-xs font-bold tracking-widest text-gray-400 uppercase">403 · Forbidden</span>
 
     <Header
       className={{ description: "text-center", label: "text-center" }}

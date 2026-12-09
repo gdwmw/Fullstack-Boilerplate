@@ -51,11 +51,11 @@ const meta: Meta<typeof StoriesLayout> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof StoriesLayout>;
+type TStory = StoryObj<typeof StoriesLayout>;
 
 /* eslint-disable perfectionist/sort-objects */
 
-export const Input: Story = {
+export const Input: TStory = {
   args: {
     componentType: "input",
     color: "default",
@@ -65,7 +65,7 @@ export const Input: Story = {
   },
 };
 
-export const Select: Story = {
+export const Select: TStory = {
   args: {
     componentType: "select",
     color: "default",
@@ -73,7 +73,7 @@ export const Select: Story = {
   },
 };
 
-export const DatePicker: Story = {
+export const DatePicker: TStory = {
   args: {
     componentType: "datepicker",
     color: "default",
@@ -81,7 +81,7 @@ export const DatePicker: Story = {
   },
 };
 
-export const Textarea: Story = {
+export const Textarea: TStory = {
   args: {
     componentType: "textarea",
     color: "default",

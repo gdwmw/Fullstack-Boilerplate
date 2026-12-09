@@ -70,6 +70,30 @@ export const nextConfig = defineConfig([
           message: 'avoid .join(" ") for className; use twm(...)',
           selector: 'Property[key.name="className"] > CallExpression[callee.property.name="join"]',
         },
+        {
+          message: "avoid conditional expression in className; use twm(...)",
+          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > ConditionalExpression',
+        },
+        {
+          message: "avoid conditional expression in className; use twm(...)",
+          selector: 'Property[key.name="className"] > ConditionalExpression',
+        },
+        {
+          message: "avoid conditional expression in className; use twm(...)",
+          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > ObjectExpression > Property > ConditionalExpression',
+        },
+        {
+          message: "avoid logical expression in className; use twm(...)",
+          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > LogicalExpression',
+        },
+        {
+          message: "avoid logical expression in className; use twm(...)",
+          selector: 'Property[key.name="className"] > LogicalExpression',
+        },
+        {
+          message: "avoid logical expression in className; use twm(...)",
+          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > ObjectExpression > Property > LogicalExpression',
+        },
       ],
       "react/display-name": "warn",
       "react/jsx-fragments": "warn",
@@ -85,7 +109,11 @@ export const nextConfig = defineConfig([
       "better-tailwindcss": {
         callees: ["twm"],
         entryPoint: "src/app/globals.css",
-        variables: [".*TWM"],
+        variables: [
+          [".*TWM", [{ match: "strings" }, { match: "objectValues" }]],
+          [".*CLASSNAME", [{ match: "strings" }, { match: "objectValues" }]],
+          [".*ClassName", [{ match: "strings" }, { match: "objectValues" }]],
+        ],
       },
     },
   },

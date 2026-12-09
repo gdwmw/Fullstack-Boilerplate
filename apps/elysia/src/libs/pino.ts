@@ -1,12 +1,12 @@
-import pino, { type LoggerOptions } from "pino";
+import pino, { LoggerOptions } from "pino";
 
 import { env } from "@/src/environment";
 
-const loggerOptions: LoggerOptions = {
+const LOGGER_OPTIONS: LoggerOptions = {
   level: env.LOG_LEVEL,
 };
 
-loggerOptions.transport = {
+LOGGER_OPTIONS.transport = {
   options: {
     colorize: true,
     ignore: "pid,hostname",
@@ -16,4 +16,4 @@ loggerOptions.transport = {
   target: "pino-pretty",
 };
 
-export const logger = pino(loggerOptions);
+export const logger = pino(LOGGER_OPTIONS);

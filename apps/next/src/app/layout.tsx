@@ -1,7 +1,7 @@
 import { Metadata, Viewport } from "next";
 import { FC, PropsWithChildren, ReactElement } from "react";
 
-import { APIConnectionChecker } from "../components/templates/APIConnectionChecker";
+import { APIHealth } from "../components/templates/APIHealth";
 import { clientEnv } from "../environments/env.client";
 import "../environments/env.server";
 import { NextAuthProvider } from "../libs/providers/NextAuthProvider";
@@ -45,7 +45,7 @@ const HomeLayout: FC<T> = (props): ReactElement => (
         <ReactQueryProvider>
           <NextAuthProvider>
             {props.children}
-            {(process.env.NODE_ENV === "development" || clientEnv.NEXT_PUBLIC_DEBUG_MODE) && <APIConnectionChecker />}
+            {(process.env.NODE_ENV === "development" || clientEnv.NEXT_PUBLIC_DEBUG_MODE) && <APIHealth />}
           </NextAuthProvider>
         </ReactQueryProvider>
       </NextThemesProvider>

@@ -22,11 +22,11 @@ const meta: Meta<typeof StoriesLayout> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof StoriesLayout>;
+type TStory = StoryObj<typeof StoriesLayout>;
 
 /* eslint-disable perfectionist/sort-objects */
 
-export const Primary: Story = {
+export const Primary: TStory = {
   args: {
     text: "This is example text",
     iconColor: "",

@@ -32,11 +32,11 @@ const meta: Meta<typeof ExampleA> = {
 };
 
 export default meta;
-type Story = StoryObj<typeof ExampleA>;
+type TStory = StoryObj<typeof ExampleA>;
 
 /* eslint-disable perfectionist/sort-objects */
 
-export const Solid: Story = {
+export const Solid: TStory = {
   args: {
     variant: "solid",
     color: "blue",
@@ -50,7 +50,7 @@ export const Solid: Story = {
   },
 };
 
-export const Outline: Story = {
+export const Outline: TStory = {
   args: {
     variant: "outline",
     color: "blue",
@@ -64,7 +64,7 @@ export const Outline: Story = {
   },
 };
 
-export const Ghost: Story = {
+export const Ghost: TStory = {
   args: {
     variant: "ghost",
     color: "blue",

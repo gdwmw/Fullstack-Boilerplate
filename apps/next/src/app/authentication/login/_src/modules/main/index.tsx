@@ -44,13 +44,13 @@ export const Main: FC = (): ReactElement => {
       });
 
       if (!res?.ok) {
-        throw new Error(res?.error ?? "Sign-in failed. Double-check your credentials and try again.");
+        throw new Error(res?.error ?? "sign-in failed. double-check your credentials and try again.");
       }
 
       return true;
     },
     onError: (error) => {
-      setErrorMessage(error instanceof Error ? error.message : "Sign-in failed. Double-check your credentials and try again.");
+      setErrorMessage(error instanceof Error ? error.message : "sign-in failed. double-check your credentials and try again.");
       logTemplate.WARN("failed to log in!", "auth/login");
     },
     onSuccess: () => {
@@ -75,7 +75,7 @@ export const Main: FC = (): ReactElement => {
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="text-xs font-semibold text-gray-500 dark:text-gray-300">Sign in with</span>
             <ExampleA
-              className="px-2 py-1 text-xs"
+              className="px-2 py-1 text-xs sm:text-xs"
               color="blue"
               disabled={loginMutation.isPending}
               onClick={() => {
@@ -98,7 +98,7 @@ export const Main: FC = (): ReactElement => {
             disabled={loginMutation.isPending}
             errorMessage={errors.identifier?.message}
             label={loginWithEmail ? "Email" : "Username"}
-            placeholder={loginWithEmail ? "alex@example.com" : "alexriv"}
+            placeholder={loginWithEmail ? "gededewowahyumw@example.com" : "gdwmw"}
             type={loginWithEmail ? "email" : "text"}
             {...register("identifier")}
           />
@@ -132,7 +132,7 @@ export const Main: FC = (): ReactElement => {
           <span className="text-gray-500 dark:text-gray-300">New here? </span>
           <Link
             className={ExampleATWM({
-              className: "inline px-1 py-0.5 text-xs",
+              className: "inline text-xs sm:text-xs",
               color: "blue",
               disabled: loginMutation.isPending,
               size: "sm",

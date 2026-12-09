@@ -17,6 +17,7 @@ import { Container } from "@/src/components/templates/Container";
 import { Header } from "@/src/components/templates/Header";
 import { SubmitButton } from "@/src/components/templates/SubmitButton";
 import { clientEnv } from "@/src/environments/env.client";
+import { twm } from "@/src/libs/twm";
 import { GETMe } from "@/src/utils/api/authentication/me";
 import { DELETEUpload, POSTUpload } from "@/src/utils/api/upload";
 import { PUTUsers } from "@/src/utils/api/users";
@@ -44,7 +45,7 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 50,
     name: "name",
     onKeyDown: (e) => inputValidations.name(e),
-    placeholder: "Alex Rivera",
+    placeholder: "Gede Dewo Wahyu Mustika Wiwaha",
     type: "text",
   },
   {
@@ -53,14 +54,14 @@ const FORM_FIELDS_DATA: IFormField[] = [
     maxLength: 8,
     name: "username",
     onKeyDown: (e) => inputValidations.username(e),
-    placeholder: "alexriv",
+    placeholder: "gdwmw",
     type: "text",
   },
   {
     autoComplete: "email",
     label: "Email",
     name: "email",
-    placeholder: "alex@example.com",
+    placeholder: "gededewowahyumw@example.com",
     type: "email",
   },
   {
@@ -179,14 +180,14 @@ export const Main: FC = (): ReactElement => {
       });
 
       if (!userResponse.data) {
-        throw new Error("Could not update your profile. Please try again.");
+        throw new Error("could not update your profile. please try again.");
       }
 
       return userResponse.data;
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "Could not update your profile. Please try again.");
+      setErrorMessage(axiosError.response?.data?.message ?? "could not update your profile. please try again.");
       logTemplate.WARN("failed to update profile!", "auth/profile");
     },
     onSuccess: async (res) => {
@@ -217,25 +218,29 @@ export const Main: FC = (): ReactElement => {
     <Container className={{ innerContainer: "max-w-2xl" }} href="/" label="Back to Home">
       <Header description="Manage your personal information and profile photo." label="Account Profile" />
 
-      <form className="flex w-full flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
-        <section className="flex flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center sm:flex-row sm:text-left dark:border-gray-600 dark:bg-gray-700">
+      <form className="flex w-full min-w-0 flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
+        <section className="flex w-full min-w-0 flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center sm:flex-row sm:text-left dark:border-gray-600 dark:bg-gray-700">
           <Avatar
+            className="min-h-20 min-w-20 sm:min-h-24 sm:min-w-24"
             placeholder={previewImage ? null : meQuery.data?.image?.placeholder}
-            size="xl"
+            size="lg"
             src={previewImage || (meQuery.data?.image ? `${API_URL}${meQuery.data?.image?.formats?.thumbnail?.url}` : "")}
           />
 
-          <div className="min-w-0 flex-1 space-y-1">
+          <div className="w-full min-w-0 flex-1 space-y-1">
             <p className="truncate text-sm font-bold sm:text-base">{meQuery.data?.name || "Your Account"}</p>
-            <p className="text-xs text-gray-500 dark:text-gray-300">Displayed across your session and profile views.</p>
+            <p className="truncate text-xs text-gray-500 dark:text-gray-300">
+              {session.data?.user?.username} • {session.data?.user?.email}{" "}
+            </p>
           </div>
         </section>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {FORM_FIELDS_DATA.map((dt) => (
-            <div className={dt.name === "image" ? "sm:col-span-2" : ""} key={dt.name}>
+            <div className={twm(dt.name === "image" && "sm:col-span-2")} key={dt.name}>
               <ExampleInput
                 autoComplete={dt.autoComplete}
+                className={{ input: twm(dt.name === "image" && "min-h-fit sm:min-h-fit") }}
                 color="default"
                 disabled={updateProfileMutation.isPending}
                 errorMessage={errors[dt.name]?.message as string | undefined}

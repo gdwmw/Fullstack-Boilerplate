@@ -7,7 +7,7 @@ const COLORS = {
   yellow: "\x1b[33m",
 } as const;
 
-type LogLevel = "DEBUG" | "ERROR" | "INFO" | "SUCCESS" | "WARN";
+type TLogLevel = "DEBUG" | "ERROR" | "INFO" | "SUCCESS" | "WARN";
 
 const BROWSER_COLORS = {
   DEBUG: "#0ea5e9",
@@ -17,7 +17,7 @@ const BROWSER_COLORS = {
   WARN: "#d97706",
 } as const;
 
-const levelToColor: Record<LogLevel, (typeof COLORS)[keyof typeof COLORS]> = {
+const LEVEL_TO_COLOR: Record<TLogLevel, (typeof COLORS)[keyof typeof COLORS]> = {
   DEBUG: COLORS.cyan,
   ERROR: COLORS.red,
   INFO: COLORS.blue,
@@ -27,18 +27,18 @@ const levelToColor: Record<LogLevel, (typeof COLORS)[keyof typeof COLORS]> = {
 
 const isBrowser = typeof globalThis !== "undefined" && "window" in globalThis;
 
-const formatLog = ({ label, level, message }: { label?: string; level: LogLevel; message: string }) => {
-  const color = levelToColor[level];
+const formatLog = ({ label, level, message }: { label?: string; level: TLogLevel; message: string }) => {
+  const color = LEVEL_TO_COLOR[level];
   const prefix = label ? `(${label}) - ` : "";
   return `${color}${level} : ${prefix}${message}${COLORS.reset}`;
 };
 
-const formatPlainLog = ({ label, level, message }: { label?: string; level: LogLevel; message: string }) => {
+const formatPlainLog = ({ label, level, message }: { label?: string; level: TLogLevel; message: string }) => {
   const prefix = label ? `(${label}) - ` : "";
   return `${level} : ${prefix}${message}`;
 };
 
-const emitLog = (level: LogLevel, message: string, label?: string) => {
+const emitLog = (level: TLogLevel, message: string, label?: string) => {
   const text = formatPlainLog({ label, level, message });
 
   if (isBrowser) {

@@ -136,7 +136,7 @@
   ```
 
 - In event handlers such as `onClick`, `onChange`, and `onKeyDown`, name the event parameter `e` when it is used. Omit it when it is not used.
-- Name local static data constants (arrays, lookup records, and configuration objects) in `UPPER_SNAKE_CASE`, with a descriptive suffix such as `_DATA`, `_COLOR`, or `_ORDER`. This does not apply to components, functions, hooks, or values derived from props, state, or hooks.
+- Name local static data constants (arrays, lookup records, and configuration objects) in `UPPER_SNAKE_CASE`, with a descriptive suffix such as `_DATA`, `_COLOR`, `_ORDER`, or `_CLASSNAME` (use `_CLASSNAME` for static Tailwind className strings or lookup maps so `better-tailwindcss` lints them). This does not apply to components, functions, hooks, or values derived from props, state, or hooks.
 
   ```tsx
   const ROLE_DATA = [{ label: "Admin", value: "admin" }] as const;
@@ -177,7 +177,7 @@
 
 - Text written directly as a JSX `title` attribute value must be in Title Case: the first letter of every word is uppercase (`title="Delete Item"`, not `title="Delete item"` or `title="delete item"`).
 - When creating or modifying UI with Tailwind CSS, style only the base appearance. Do not add `transition*` utilities or responsive variants such as `sm:`, `md:`, or `lg:`. Leave existing ones untouched unless asked.
-- When a `className` is composed from multiple parts or dynamic values, use `twm(...)` from `@/src/libs/twm` (clsx + tailwind-merge). Pass conditional classes with `&&` or ternaries; falsy values are dropped automatically and conflicting Tailwind classes are resolved by `twMerge`. Do not use template literals with `${}` or `[...].join(" ")` for `className`. A fully static class string stays a plain string.
+- When a `className` is composed from multiple parts, uses any condition (`&&`, `||`, `??`, or ternaries `? :`), or contains dynamic values, you MUST use `twm(...)` from `@/src/libs/twm` (clsx + tailwind-merge). Never write a raw conditional or logical expression directly in `className` (or inside a `className` object property) without wrapping it in `twm(...)`. Pass conditional classes with `&&` or ternaries inside `twm(...)`; falsy values are dropped automatically and conflicting Tailwind classes are resolved by `twMerge`. Do not use template literals with `${}` or `[...].join(" ")` for `className`. A fully static class string stays a plain string.
 
   ```tsx
   // Correct
@@ -187,8 +187,11 @@
       MEMBER_ROLE_COLOR[dt.role.toLocaleLowerCase()],
     )}
   />
+  <div className={twm(isFullWidth && "sm:col-span-2")} />
 
   // Incorrect
+  <div className={isFullWidth ? "sm:col-span-2" : ""} />
+  <div className={isFullWidth && "sm:col-span-2"} />
   <div className={`flex w-16 shrink-0 ${MEMBER_ROLE_COLOR[dt.role.toLocaleLowerCase()]}`} />
   <div className={["flex w-16 shrink-0", MEMBER_ROLE_COLOR[dt.role]].join(" ")} />
   ```

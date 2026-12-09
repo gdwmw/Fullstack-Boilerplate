@@ -16,7 +16,7 @@ export const HomeModules: FC = async (): Promise<ReactElement> => {
   return (
     <Container className={{ innerContainer: "max-w-lg" }} href="" label="">
       <div className="flex items-start justify-between gap-4">
-        <Header description="Production-ready fullstack starter powered by Next.js, Elysia, and TypeScript." label="Fullstack Boilerplate" />
+        <Header description="One foundation. Fullstack velocity with Next.js and Elysia.js." label="Fullstack Boilerplate" />
 
         <div className="flex shrink-0 items-center gap-2">
           <ChangeThemeButton className="size-10 p-0" color="blue" cookie={themeCookie?.value ?? ""} size="sm" variant="outline" />

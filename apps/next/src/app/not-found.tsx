@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 };
 
 const NotFoundPage: FC = (): ReactElement => (
-  <Container className={{ innerContainer: "max-w-md items-center text-center" }} href="" label="">
+  <Container className={{ innerContainer: "max-w-lg items-center text-center" }} href="" label="">
     <span className="font-mono text-xs font-bold tracking-widest text-gray-400 uppercase">404 · Not Found</span>
 
     <Header

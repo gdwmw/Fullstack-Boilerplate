@@ -24,8 +24,6 @@ export const Avatar: FC<IAvatar> = (props): ReactElement => {
         return { container: "min-h-14 min-w-14", icon: 28 };
       case "sm":
         return { container: "min-h-12 min-w-12", icon: 24 };
-      case "xl":
-        return { container: "min-h-20 min-w-20 sm:min-h-24 sm:min-w-24", icon: 36 };
       default:
         return { container: "min-h-12 min-w-12", icon: 24 };
     }
