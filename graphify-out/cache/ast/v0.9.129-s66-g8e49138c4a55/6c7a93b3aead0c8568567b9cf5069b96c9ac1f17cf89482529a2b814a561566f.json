@@ -1,0 +1,327 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_json",
+      "label": "tsconfig.json",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_extends",
+      "label": "extends",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L2"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "label": "compilerOptions",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L3"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_lib",
+      "label": "lib",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L4"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_allowjs",
+      "label": "allowJs",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L5"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_jsx",
+      "label": "jsx",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L6"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_incremental",
+      "label": "incremental",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L7"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_types",
+      "label": "types",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L8"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_plugins",
+      "label": "plugins",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L9"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "label": "paths",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L14"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_paths_repo_constants",
+      "label": "@repo/constants",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L16"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_paths_repo_eslint_config",
+      "label": "@repo/eslint-config",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L17"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_paths_repo_schemas",
+      "label": "@repo/schemas",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L18"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_paths_repo_types",
+      "label": "@repo/types",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L19"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_paths_repo_utils",
+      "label": "@repo/utils",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L20"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_include",
+      "label": "include",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L23"
+    },
+    {
+      "id": "$graphify-root$_apps_next_tsconfig_exclude",
+      "label": "exclude",
+      "file_type": "code",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L24"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_apps_next_tsconfig_extends",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_tsconfig_base_json",
+      "relation": "extends",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L2",
+      "weight": 1.0,
+      "context": "import",
+      "target_file": "$graphify-root$/tsconfig.base.json"
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_lib",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_allowjs",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_jsx",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_incremental",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_types",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_plugins",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions",
+      "target": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "target": "$graphify-root$_apps_next_tsconfig_paths_repo_constants",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L16",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_packages_constants_src_index_ts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L16",
+      "weight": 1.0,
+      "target_file": "$graphify-root$/packages/constants/src/index.ts"
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "target": "$graphify-root$_apps_next_tsconfig_paths_repo_eslint_config",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "target": "$graphify-root$_apps_next_tsconfig_paths_repo_schemas",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_packages_schemas_src_index_ts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "target_file": "$graphify-root$/packages/schemas/src/index.ts"
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "target": "$graphify-root$_apps_next_tsconfig_paths_repo_types",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_packages_types_src_index_ts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "target_file": "$graphify-root$/packages/types/src/index.ts"
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_compileroptions_paths",
+      "target": "$graphify-root$_apps_next_tsconfig_paths_repo_utils",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_packages_utils_src_index_ts",
+      "relation": "references",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "target_file": "$graphify-root$/packages/utils/src/index.ts"
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_apps_next_tsconfig_include",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_apps_next_tsconfig_json",
+      "target": "$graphify-root$_apps_next_tsconfig_exclude",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "apps/next/tsconfig.json",
+      "source_location": "L24",
+      "weight": 1.0
+    }
+  ],
+  "_cached_target_files": [
+    "$graphify-root$/packages/constants/src/index.ts",
+    "$graphify-root$/packages/schemas/src/index.ts",
+    "$graphify-root$/packages/types/src/index.ts",
+    "$graphify-root$/packages/utils/src/index.ts",
+    "$graphify-root$/tsconfig.base.json"
+  ]
+}

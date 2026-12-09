@@ -1,0 +1,867 @@
+{
+  "nodes": [
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_json",
+      "label": "package.json",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L1"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_name",
+      "label": "name",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L2"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_version",
+      "label": "version",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L3"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_type",
+      "label": "type",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L4"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_private",
+      "label": "private",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L5"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_scripts",
+      "label": "scripts",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L6"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_scripts_lint",
+      "label": "lint",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L7"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_scripts_lint_fix",
+      "label": "lint:fix",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L8"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_scripts_prettier",
+      "label": "prettier",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L9"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_exports",
+      "label": "exports",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L11"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_exports_base",
+      "label": "./base",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L12"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_exports_elysia",
+      "label": "./elysia",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L13"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_exports_next",
+      "label": "./next",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L14"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_exports_utils",
+      "label": "./utils",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L15"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "label": "devDependencies",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L17"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_js",
+      "label": "@eslint/js@^9.39.5",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L18"
+    },
+    {
+      "id": "ref_eslint_js",
+      "label": "@eslint/js",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L18"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_next_eslint_plugin_next",
+      "label": "@next/eslint-plugin-next@^16.5.1",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L19"
+    },
+    {
+      "id": "ref_next_eslint_plugin_next",
+      "label": "@next/eslint-plugin-next",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L19"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_tanstack_eslint_plugin_query",
+      "label": "@tanstack/eslint-plugin-query@^5.108.7",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L20"
+    },
+    {
+      "id": "ref_tanstack_eslint_plugin_query",
+      "label": "@tanstack/eslint-plugin-query",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L20"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_config_next",
+      "label": "eslint-config-next@^16.5.1",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L21"
+    },
+    {
+      "id": "ref_eslint_config_next",
+      "label": "eslint-config-next",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L21"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_config_prettier",
+      "label": "eslint-config-prettier@^10.2.0",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L22"
+    },
+    {
+      "id": "ref_eslint_config_prettier",
+      "label": "eslint-config-prettier",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L22"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_better_tailwindcss",
+      "label": "eslint-plugin-better-tailwindcss@^4.12.0",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L23"
+    },
+    {
+      "id": "ref_eslint_plugin_better_tailwindcss",
+      "label": "eslint-plugin-better-tailwindcss",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L23"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_only_warn",
+      "label": "eslint-plugin-only-warn@^1.2.1",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L24"
+    },
+    {
+      "id": "ref_eslint_plugin_only_warn",
+      "label": "eslint-plugin-only-warn",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L24"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_perfectionist",
+      "label": "eslint-plugin-perfectionist@^5.14.0",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L25"
+    },
+    {
+      "id": "ref_eslint_plugin_perfectionist",
+      "label": "eslint-plugin-perfectionist",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L25"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_prettier",
+      "label": "eslint-plugin-prettier@^5.5.7",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L26"
+    },
+    {
+      "id": "ref_eslint_plugin_prettier",
+      "label": "eslint-plugin-prettier",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L26"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_react",
+      "label": "eslint-plugin-react@^7.37.5",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L27"
+    },
+    {
+      "id": "ref_eslint_plugin_react",
+      "label": "eslint-plugin-react",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L27"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_storybook",
+      "label": "eslint-plugin-storybook@^11.0.3",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L28"
+    },
+    {
+      "id": "ref_eslint_plugin_storybook",
+      "label": "eslint-plugin-storybook",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L28"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_turbo",
+      "label": "eslint-plugin-turbo@^2.11.14",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L29"
+    },
+    {
+      "id": "ref_eslint_plugin_turbo",
+      "label": "eslint-plugin-turbo",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L29"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_unused_imports",
+      "label": "eslint-plugin-unused-imports@^4.4.1",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L30"
+    },
+    {
+      "id": "ref_eslint_plugin_unused_imports",
+      "label": "eslint-plugin-unused-imports",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L30"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_globals",
+      "label": "globals@^16.5.0",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L31"
+    },
+    {
+      "id": "ref_globals",
+      "label": "globals",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L31"
+    },
+    {
+      "id": "$graphify-root$_packages_eslint_config_package_devdependencies_typescript_eslint",
+      "label": "typescript-eslint@^8.75.0",
+      "file_type": "code",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L32"
+    },
+    {
+      "id": "ref_typescript_eslint",
+      "label": "typescript-eslint",
+      "file_type": "concept",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L32"
+    }
+  ],
+  "edges": [
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_name",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L2",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_version",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L3",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_type",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L4",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_private",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L5",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_scripts",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L6",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_scripts",
+      "target": "$graphify-root$_packages_eslint_config_package_scripts_lint",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L7",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_scripts",
+      "target": "$graphify-root$_packages_eslint_config_package_scripts_lint_fix",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L8",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_scripts",
+      "target": "$graphify-root$_packages_eslint_config_package_scripts_prettier",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L9",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_exports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L11",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_exports",
+      "target": "$graphify-root$_packages_eslint_config_package_exports_base",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L12",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_exports",
+      "target": "$graphify-root$_packages_eslint_config_package_exports_elysia",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L13",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_exports",
+      "target": "$graphify-root$_packages_eslint_config_package_exports_next",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L14",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_exports",
+      "target": "$graphify-root$_packages_eslint_config_package_exports_utils",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L15",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L17",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_js",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_js",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L18",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_js",
+      "target": "ref_eslint_js",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L18",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_next_eslint_plugin_next",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_next_eslint_plugin_next",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L19",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_next_eslint_plugin_next",
+      "target": "ref_next_eslint_plugin_next",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L19",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_tanstack_eslint_plugin_query",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_tanstack_eslint_plugin_query",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L20",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_tanstack_eslint_plugin_query",
+      "target": "ref_tanstack_eslint_plugin_query",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L20",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_config_next",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_config_next",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L21",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_config_next",
+      "target": "ref_eslint_config_next",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L21",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_config_prettier",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_config_prettier",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L22",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_config_prettier",
+      "target": "ref_eslint_config_prettier",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L22",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_better_tailwindcss",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_better_tailwindcss",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L23",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_better_tailwindcss",
+      "target": "ref_eslint_plugin_better_tailwindcss",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L23",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_only_warn",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_only_warn",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L24",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_only_warn",
+      "target": "ref_eslint_plugin_only_warn",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L24",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_perfectionist",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_perfectionist",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L25",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_perfectionist",
+      "target": "ref_eslint_plugin_perfectionist",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L25",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_prettier",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_prettier",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L26",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_prettier",
+      "target": "ref_eslint_plugin_prettier",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L26",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_react",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_react",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L27",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_react",
+      "target": "ref_eslint_plugin_react",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L27",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_storybook",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_storybook",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L28",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_storybook",
+      "target": "ref_eslint_plugin_storybook",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L28",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_turbo",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_turbo",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L29",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_turbo",
+      "target": "ref_eslint_plugin_turbo",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L29",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_unused_imports",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_eslint_plugin_unused_imports",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L30",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_eslint_plugin_unused_imports",
+      "target": "ref_eslint_plugin_unused_imports",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L30",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_globals",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_globals",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L31",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_globals",
+      "target": "ref_globals",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L31",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies",
+      "target": "$graphify-root$_packages_eslint_config_package_devdependencies_typescript_eslint",
+      "relation": "contains",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L32",
+      "weight": 1.0
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_json",
+      "target": "ref_typescript_eslint",
+      "relation": "imports",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L32",
+      "weight": 1.0,
+      "context": "import"
+    },
+    {
+      "source": "$graphify-root$_packages_eslint_config_package_devdependencies_typescript_eslint",
+      "target": "ref_typescript_eslint",
+      "relation": "declares",
+      "confidence": "EXTRACTED",
+      "source_file": "packages/eslint-config/package.json",
+      "source_location": "L32",
+      "weight": 1.0
+    }
+  ]
+}
