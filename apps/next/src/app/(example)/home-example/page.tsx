@@ -4,7 +4,7 @@ import { FC, ReactElement } from "react";
 import { HomeModules } from "./_modules";
 
 export const metadata: Metadata = {
-  title: "Workspace",
+  title: "Home",
 };
 
 const HomePage: FC = (): ReactElement => <HomeModules />;

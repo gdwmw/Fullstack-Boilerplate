@@ -1,8 +1,9 @@
 ![Next.js - Home](public/project/1.png)
-![Next.js - Login](public/project/2.png)
-![Next.js - Register](public/project/3.png)
-![Elysia.js - Login](public/project/4.png)
-![Elysia.js - Response](public/project/5.png)
+![Next.js - Account Profile](public/project/2.png)
+![Next.js - Update Password](public/project/3.png)
+![Next.js - User Session](public/project/4.png)
+![Elysia.js - Introduction](public/project/5.png)
+![Elysia.js - Register](public/project/6.png)
 
 # 🚀 Fullstack Boilerplate (Turborepo + Next.js + Elysia.js)
 

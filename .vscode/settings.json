@@ -7,7 +7,7 @@
     "source.addMissingImports.ts": "explicit",
     "source.organizeImports": "never"
   },
-  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.enabled": false,
   "workbench.iconTheme": "material-icon-theme",
   "material-icon-theme.activeIconPack": "react",
   "material-icon-theme.hidesExplorerArrows": true,
