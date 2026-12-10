@@ -1,7 +1,5 @@
 import swagger from "@elysiajs/swagger";
 
-import { env } from "@/src/environment";
-
 export const swaggerPlugin = swagger({
   documentation: {
     components: {
@@ -18,12 +16,6 @@ export const swaggerPlugin = swagger({
       title: "Fullstack Boilerplate API",
       version: "1.0.0",
     },
-    servers: [
-      {
-        description: `${env.NODE_ENV} server`,
-        url: `http://localhost:${env.ELYSIA_PORT}`,
-      },
-    ],
     tags: [
       { description: "register, login, refresh, logout, and password management", name: "authentication" },
       { description: "user profile and account management", name: "users" },
