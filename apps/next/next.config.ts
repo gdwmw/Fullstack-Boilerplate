@@ -13,7 +13,7 @@ const nextConfig: NextConfig = {
         search: "",
       },
       {
-        hostname: "elysia.zettara.com",
+        hostname: "api.zettara.com",
         pathname: "/**",
         port: "",
         protocol: "https",
