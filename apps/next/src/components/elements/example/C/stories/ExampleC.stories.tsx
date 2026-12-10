@@ -88,3 +88,11 @@ export const Textarea: TStory = {
     label: "Example Text Area",
   },
 };
+
+export const TextareaAutoSize: TStory = {
+  args: {
+    componentType: "textarea-autosize",
+    color: "default",
+    label: "Example Text Area Auto Size",
+  },
+};

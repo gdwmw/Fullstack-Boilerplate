@@ -4,11 +4,12 @@ import { ExampleDatePicker } from "../ExampleDatePicker";
 import { ExampleInput } from "../ExampleInput";
 import { ExampleSelect } from "../ExampleSelect";
 import { ExampleTextarea } from "../ExampleTextarea";
+import { ExampleTextareaAutoSize } from "../ExampleTextareaAutoSize";
 import { TExampleCColor } from "../type";
 
 interface I {
   color: TExampleCColor;
-  componentType: "datepicker" | "input" | "select" | "textarea";
+  componentType: "datepicker" | "input" | "select" | "textarea-autosize" | "textarea";
   disabled?: boolean;
   errorMessage?: string;
   icon?: ReactNode;
@@ -56,6 +57,12 @@ export const StoriesLayout: FC<I> = (props): null | ReactElement => {
       return (
         <div className="w-60">
           <ExampleTextarea color={props.color} disabled={props.disabled} errorMessage={props.errorMessage} label={props.label} />
+        </div>
+      );
+    case "textarea-autosize":
+      return (
+        <div className="w-60">
+          <ExampleTextareaAutoSize color={props.color} disabled={props.disabled} errorMessage={props.errorMessage} label={props.label} />
         </div>
       );
 
