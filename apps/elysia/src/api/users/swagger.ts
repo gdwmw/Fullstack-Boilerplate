@@ -65,12 +65,12 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
           "application/json": {
             schema: {
               properties: {
-                email: { example: "jane@example.com", format: "email", type: "string" },
+                email: { example: "john.doe@example.com", format: "email", type: "string" },
                 imageId: { example: "550e8400-e29b-41d4-a716-446655440001", format: "uuid", nullable: true, type: "string" },
-                name: { example: "Jane Doe", minLength: 3, type: "string" },
+                name: { example: "John Doe", minLength: 3, type: "string" },
                 phone: { example: "08123456789", minLength: 10, type: "string" },
                 role: { enum: ["user", "admin"], example: "user", type: "string" },
-                username: { example: "janedoe", minLength: 4, type: "string" },
+                username: { example: "johndoe", minLength: 4, type: "string" },
               },
               required: ["name", "email", "phone", "username"],
               type: "object",

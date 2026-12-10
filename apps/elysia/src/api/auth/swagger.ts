@@ -18,7 +18,7 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
                   minLength: 8,
                   type: "string",
                 },
-                oldPassword: { example: "Secret123!", minLength: 1, type: "string" },
+                oldPassword: { example: "John*123", minLength: 1, type: "string" },
               },
               required: ["oldPassword", "newPassword"],
               type: "object",
@@ -43,9 +43,9 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
           "application/json": {
             schema: {
               properties: {
-                identifier: { example: "jane@example.com", type: "string" },
+                identifier: { example: "john.doe@example.com", type: "string" },
                 method: { enum: ["email", "username"], example: "email", type: "string" },
-                password: { example: "Secret123!", minLength: 1, type: "string" },
+                password: { example: "John*123", minLength: 1, type: "string" },
               },
               required: ["identifier", "method", "password"],
               type: "object",
@@ -116,18 +116,18 @@ export const docs = (label: string): Record<"changePassword" | "login" | "logout
           "application/json": {
             schema: {
               properties: {
-                email: { example: "jane@example.com", format: "email", type: "string" },
-                name: { example: "Jane Doe", minLength: 3, type: "string" },
+                email: { example: "john.doe@example.com", format: "email", type: "string" },
+                name: { example: "John Doe", minLength: 3, type: "string" },
                 password: {
                   description: "At least 8 characters, including an uppercase letter, a number, and a symbol (!@#$%^&*).",
-                  example: "Secret123!",
+                  example: "John*123",
                   maxLength: 72,
                   minLength: 8,
                   type: "string",
                 },
                 phone: { example: "08123456789", minLength: 10, type: "string" },
                 role: { default: "user", enum: ["user", "admin"], example: "user", type: "string" },
-                username: { example: "janedoe", minLength: 4, type: "string" },
+                username: { example: "johndoe", minLength: 4, type: "string" },
               },
               required: ["name", "email", "password", "phone", "username"],
               type: "object",
