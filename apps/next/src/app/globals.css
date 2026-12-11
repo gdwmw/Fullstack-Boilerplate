@@ -26,19 +26,3 @@
     border-color: var(--color-gray-200, currentcolor);
   }
 }
-
-.simplebar-track.simplebar-horizontal {
-  @apply h-3;
-}
-
-.simplebar-track.simplebar-vertical {
-  @apply w-2;
-}
-
-.simplebar-scrollbar::before {
-  @apply rounded-full bg-gray-400 opacity-100;
-}
-
-[data-theme="dark"] .simplebar-scrollbar::before {
-  @apply bg-gray-500;
-}
