@@ -10,6 +10,7 @@ import { ReactQueryProvider } from "../libs/providers/ReactQueryProvider";
 import { twm } from "../libs/twm";
 import { geistMono, geistSans, inter, roboto } from "./fonts";
 import "./globals.css";
+import "simplebar-react/dist/simplebar.min.css";
 
 export const viewport: Viewport = {
   initialScale: 1,
