@@ -16,7 +16,6 @@ export interface IExampleA extends DetailedHTMLProps<ButtonHTMLAttributes<HTMLBu
   variant: TExampleAVariant;
 }
 
-// ⭐ COLOR MAP
 const COLOR_MAP_CLASSNAME: Record<TExampleAVariant, Partial<Record<TExampleAColor, string>>> = {
   ghost: {
     black: "text-black dark:text-white",
@@ -46,14 +45,12 @@ const COLOR_MAP_CLASSNAME: Record<TExampleAVariant, Partial<Record<TExampleAColo
   },
 };
 
-// ⭐ DISABLED MAP
 const DISABLED_MAP_CLASSNAME: Record<TExampleAVariant, string> = {
   ghost: "text-gray-400",
   outline: "bg-transparent text-gray-400 ring-1 ring-gray-400 ring-inset",
   solid: "bg-gray-400 text-white",
 };
 
-// ⭐ SIZE MAP
 const SIZE_MAP_CLASSNAME: Record<TExampleAVariant, Record<TExampleASize, string>> = {
   ghost: { lg: "text-sm sm:text-base", md: "text-sm", sm: "text-xs sm:text-sm" },
   outline: { lg: "h-12 min-h-12 px-5 text-sm sm:text-base", md: "h-11 min-h-11 px-4 text-sm", sm: "h-10 min-h-10 px-3.5 text-xs sm:text-sm" },
