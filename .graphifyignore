@@ -10,8 +10,12 @@
 .*
 **/*.config.*
 **/package.json
+**/*.json
+**/*.yml
+**/*.yaml
 **/tsconfig*.json
 **/vitest.setup.*
+**/*.sql
 packages/eslint-config/
 .storybook/
 
@@ -19,6 +23,9 @@ packages/eslint-config/
 **/*.test.*
 **/*.spec.*
 **/*.stories.*
+**/stories/
+**/__tests__/
+**/__mocks__/
 apps/next/playwright/
 
 # Assets
