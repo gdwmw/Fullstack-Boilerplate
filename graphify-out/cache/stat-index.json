@@ -1,0 +1,1003 @@
+{
+  "apps/elysia/src/api/auth/route.ts": {
+    "size": 6795,
+    "mtime_ns": 1797086712085438565,
+    "indexed_at_ns": 1797089393827456915,
+    "hashes": { "apps/elysia/src/api/auth/route.ts": "2b29bcb38bb1ce642e465afeea17e8e00a67a13d74243627f9b5825bfc2d1bab" },
+    "word_count": 661
+  },
+  "apps/elysia/src/api/auth/service.ts": {
+    "size": 3315,
+    "mtime_ns": 1797086712085528375,
+    "indexed_at_ns": 1797089393827934472,
+    "hashes": { "apps/elysia/src/api/auth/service.ts": "191bae4e87b0d78eba434db988a99edf9ccf0df12494711c170a5f8c89cf190e" },
+    "word_count": 354
+  },
+  "apps/elysia/src/api/auth/swagger.ts": {
+    "size": 5073,
+    "mtime_ns": 1797086712085528375,
+    "indexed_at_ns": 1797089393828389529,
+    "hashes": { "apps/elysia/src/api/auth/swagger.ts": "5335bd52f5ac0f51800267959ddd2423f99c85d0ac13e8e9fb53f084745e695e" },
+    "word_count": 519
+  },
+  "apps/elysia/src/api/auth/type.ts": {
+    "size": 313,
+    "mtime_ns": 1797086712085528375,
+    "indexed_at_ns": 1797089393828771064,
+    "hashes": { "apps/elysia/src/api/auth/type.ts": "1b99772315dcb263d2ac8ada1251bb3b7e0342ac247d1d6f3ea4ed606b7c38b4" },
+    "word_count": 32
+  },
+  "apps/elysia/src/api/example/route.ts": {
+    "size": 2751,
+    "mtime_ns": 1797086712085528375,
+    "indexed_at_ns": 1797089393829149570,
+    "hashes": { "apps/elysia/src/api/example/route.ts": "b59caead62df0c6f1d70b2abacf31ac2d05e88d6630f4eb4993da14be088893c" },
+    "word_count": 306
+  },
+  "apps/elysia/src/api/example/schema.ts": {
+    "size": 687,
+    "mtime_ns": 1797086712085740475,
+    "indexed_at_ns": 1797089393829494195,
+    "hashes": { "apps/elysia/src/api/example/schema.ts": "091732928b1314083dcda8c674a61ed501973d339d3ef7cfc4e8574a822342d6" },
+    "word_count": 73
+  },
+  "apps/elysia/src/api/example/service.ts": {
+    "size": 2231,
+    "mtime_ns": 1797086712085740475,
+    "indexed_at_ns": 1797089393829845390,
+    "hashes": { "apps/elysia/src/api/example/service.ts": "1f528d273f74ad66e194381770abded4dc2302181fd7b982c5dd9aaaf2f13f58" },
+    "word_count": 278
+  },
+  "apps/elysia/src/api/example/swagger.ts": {
+    "size": 3076,
+    "mtime_ns": 1797086712085740475,
+    "indexed_at_ns": 1797089393830239196,
+    "hashes": { "apps/elysia/src/api/example/swagger.ts": "28b209c230368cd582ceb02f6fe4bcbd47d4e2cba7586fd149e7b18def848976" },
+    "word_count": 343
+  },
+  "apps/elysia/src/api/example/type.ts": {
+    "size": 378,
+    "mtime_ns": 1797086712085740475,
+    "indexed_at_ns": 1797089393830796625,
+    "hashes": { "apps/elysia/src/api/example/type.ts": "cf61c9c15a01aa3b2ca7fd115e90795c930b9f40499704132b3ce1cfa931cfd9" },
+    "word_count": 39
+  },
+  "apps/elysia/src/api/upload/route.ts": {
+    "size": 2273,
+    "mtime_ns": 1797086712085740475,
+    "indexed_at_ns": 1797089393831191090,
+    "hashes": { "apps/elysia/src/api/upload/route.ts": "8efc0db666481db4e6239ec4f4bbc42070853002c147d62a03a995978f95dbc4" },
+    "word_count": 257
+  },
+  "apps/elysia/src/api/upload/schema.ts": {
+    "size": 722,
+    "mtime_ns": 1797086712085938486,
+    "indexed_at_ns": 1797089393831548116,
+    "hashes": { "apps/elysia/src/api/upload/schema.ts": "a10ff8daf4025729b0a4f2d3fdb17aa2fe2411bd05da87581f87254f8146ebe4" },
+    "word_count": 77
+  },
+  "apps/elysia/src/api/upload/service.ts": {
+    "size": 5820,
+    "mtime_ns": 1797086712085938486,
+    "indexed_at_ns": 1797089393831883371,
+    "hashes": { "apps/elysia/src/api/upload/service.ts": "6f7c02cd8a8b50b060b9084393aa02e4b1bf864dcc5cbb6bddb37e26cac21b66" },
+    "word_count": 624
+  },
+  "apps/elysia/src/api/upload/swagger.ts": {
+    "size": 2581,
+    "mtime_ns": 1797086712085938486,
+    "indexed_at_ns": 1797089393832245946,
+    "hashes": { "apps/elysia/src/api/upload/swagger.ts": "26e55b1683541fb978c3dbe6453a152716e3ab3ba793ef299b02bb905a83aa5c" },
+    "word_count": 285
+  },
+  "apps/elysia/src/api/upload/type.ts": {
+    "size": 271,
+    "mtime_ns": 1797086712085938486,
+    "indexed_at_ns": 1797089393832593901,
+    "hashes": { "apps/elysia/src/api/upload/type.ts": "8bb67e4b97982082f91864f954455c8fd6e78637bfe953b2eecf13fd28ce7a85" },
+    "word_count": 32
+  },
+  "apps/elysia/src/api/users/route.ts": {
+    "size": 2346,
+    "mtime_ns": 1797086712085938486,
+    "indexed_at_ns": 1797089393832973647,
+    "hashes": { "apps/elysia/src/api/users/route.ts": "29598f64d6dd1c05b67fb7ee0f251a79dffb8070d5b65d2363e705fc2b5830fc" },
+    "word_count": 263
+  },
+  "apps/elysia/src/api/users/schema.ts": {
+    "size": 1001,
+    "mtime_ns": 1797086712086144386,
+    "indexed_at_ns": 1797089393833309901,
+    "hashes": { "apps/elysia/src/api/users/schema.ts": "3d8199de6d7e3b877f4a1dc86980296e238ded4c05e16e9244399f24b3e99b66" },
+    "word_count": 101
+  },
+  "apps/elysia/src/api/users/service.ts": {
+    "size": 2280,
+    "mtime_ns": 1797086712086144386,
+    "indexed_at_ns": 1797089393833645846,
+    "hashes": { "apps/elysia/src/api/users/service.ts": "700b1cdec03f4e7342457d569a77687890bf2f37f1002dd8fe9c23a83a415268" },
+    "word_count": 282
+  },
+  "apps/elysia/src/api/users/swagger.ts": {
+    "size": 2932,
+    "mtime_ns": 1797086712086144386,
+    "indexed_at_ns": 1797089393833979801,
+    "hashes": { "apps/elysia/src/api/users/swagger.ts": "58a31ce40536ade977e15e48859af8d089c29ece1a38e63810e82752e6cb0a5a" },
+    "word_count": 327
+  },
+  "apps/elysia/src/api/users/type.ts": {
+    "size": 285,
+    "mtime_ns": 1797086712086144386,
+    "indexed_at_ns": 1797089393834391867,
+    "hashes": { "apps/elysia/src/api/users/type.ts": "7d841cc29427adc9f18443cbdcfa85eee1e16b10c6099f8d9e46e1de8d3595c5" },
+    "word_count": 32
+  },
+  "apps/elysia/src/api/websocket/publisher.ts": {
+    "size": 1479,
+    "mtime_ns": 1797086712086144386,
+    "indexed_at_ns": 1797089393834925435,
+    "hashes": { "apps/elysia/src/api/websocket/publisher.ts": "3d40f9f5f44909f7bca33e1b0b9eca2e97ff58087dd1a1432432a49ed508509e" },
+    "word_count": 143
+  },
+  "apps/elysia/src/api/websocket/route.ts": {
+    "size": 649,
+    "mtime_ns": 1797086712086282866,
+    "indexed_at_ns": 1797089393835279391,
+    "hashes": { "apps/elysia/src/api/websocket/route.ts": "2d30c1f6ac9c8f11c477fbd8884ecc48a608ac4851dc8fdd884d0dd8267130d2" },
+    "word_count": 75
+  },
+  "apps/elysia/src/constants/responseMessage.ts": {
+    "size": 647,
+    "mtime_ns": 1797086712086282866,
+    "indexed_at_ns": 1797089393835614726,
+    "hashes": { "apps/elysia/src/constants/responseMessage.ts": "12b2227edb6828c80b92a6381694e37995ca702316daa4a739faad1c9dc60b30" },
+    "word_count": 67
+  },
+  "apps/elysia/src/constants/responseTemplate.ts": {
+    "size": 461,
+    "mtime_ns": 1797086712086353316,
+    "indexed_at_ns": 1797089393835924930,
+    "hashes": { "apps/elysia/src/constants/responseTemplate.ts": "9c49655abcfc64e71548cbcf52b325de6685defd0efb3a9eb414e2d89fba1caa" },
+    "word_count": 55
+  },
+  "apps/elysia/src/environment.ts": {
+    "size": 1980,
+    "mtime_ns": 1797086712086430666,
+    "indexed_at_ns": 1797089393837031497,
+    "hashes": { "apps/elysia/src/environment.ts": "6ea947bbd3f0cc202fe989a3a029c206835ad7cd5e5542837fa5c49553a07c5a" },
+    "word_count": 198
+  },
+  "apps/elysia/src/index.ts": {
+    "size": 2192,
+    "mtime_ns": 1797086712086430666,
+    "indexed_at_ns": 1797089393837330161,
+    "hashes": { "apps/elysia/src/index.ts": "3dbfd6c96a5d7cd8e8472e63f528e30b399e02a57c556dcc3376782e48c09130" },
+    "word_count": 205
+  },
+  "apps/elysia/src/libs/pino.ts": {
+    "size": 387,
+    "mtime_ns": 1797086712086430666,
+    "indexed_at_ns": 1797089393837694276,
+    "hashes": { "apps/elysia/src/libs/pino.ts": "967269c6cf0c183843cf5fb648f270fdb03f0013eba1806bdeb68c7b0059f5be" },
+    "word_count": 44
+  },
+  "apps/elysia/src/libs/prisma.ts": {
+    "size": 288,
+    "mtime_ns": 1797086712086635996,
+    "indexed_at_ns": 1797089393838006241,
+    "hashes": { "apps/elysia/src/libs/prisma.ts": "abeda09f8d0da93732743e09cbf8074d147ab9563b2eb2b8d71fda71d64e7c97" },
+    "word_count": 37
+  },
+  "apps/elysia/src/libs/redis.ts": {
+    "size": 402,
+    "mtime_ns": 1797086712086635996,
+    "indexed_at_ns": 1797089393838345906,
+    "hashes": { "apps/elysia/src/libs/redis.ts": "a958302c50aaccbd69b46f9ae518880aab0110765ff2bdcc20e35a38571868a0" },
+    "word_count": 49
+  },
+  "apps/elysia/src/utils/auth.ts": {
+    "size": 3586,
+    "mtime_ns": 1797086712086635996,
+    "indexed_at_ns": 1797089393838656091,
+    "hashes": { "apps/elysia/src/utils/auth.ts": "a20c5dc7129af89c6bb4af03fd420f4910cfb4d91a557eb2d318e8d37702a242" },
+    "word_count": 348
+  },
+  "apps/elysia/src/utils/errorHandler.ts": {
+    "size": 412,
+    "mtime_ns": 1797086712086736907,
+    "indexed_at_ns": 1797089393839117018,
+    "hashes": { "apps/elysia/src/utils/errorHandler.ts": "dbd3bed1a772857e0dcb0efa24a6c8752abc3da03eef668d1630f784921eaee4" },
+    "word_count": 52
+  },
+  "apps/elysia/src/utils/pagination.ts": {
+    "size": 1185,
+    "mtime_ns": 1797086712086736907,
+    "indexed_at_ns": 1797089393839439772,
+    "hashes": { "apps/elysia/src/utils/pagination.ts": "149c9ed29d408cebe76f9a3d1a71684d74588755aef90b7b5ae209b72717c1a9" },
+    "word_count": 131
+  },
+  "apps/elysia/src/utils/plugins/corsPlugin.ts": {
+    "size": 497,
+    "mtime_ns": 1797086712086736907,
+    "indexed_at_ns": 1797089393839847448,
+    "hashes": { "apps/elysia/src/utils/plugins/corsPlugin.ts": "4b9ffe838e64b6785fd9e3b40db728d94b442e4e83cb9e3f5006ab57033cab13" },
+    "word_count": 52
+  },
+  "apps/elysia/src/utils/plugins/jwtPlugin.ts": {
+    "size": 343,
+    "mtime_ns": 1797086712086831087,
+    "indexed_at_ns": 1797089393840191483,
+    "hashes": { "apps/elysia/src/utils/plugins/jwtPlugin.ts": "308220a40acedfdb069d5e66315741122ecacf838a23770e0d93b522f96fdfc9" },
+    "word_count": 36
+  },
+  "apps/elysia/src/utils/plugins/protectedRoutePlugin.ts": {
+    "size": 616,
+    "mtime_ns": 1797086712086831087,
+    "indexed_at_ns": 1797089393840531368,
+    "hashes": { "apps/elysia/src/utils/plugins/protectedRoutePlugin.ts": "3042fad022a17ba17cef603b2933daac741007fa9a60aa2f69e7c61b68a1fb4a" },
+    "word_count": 63
+  },
+  "apps/elysia/src/utils/plugins/requestLoggerPlugin.ts": {
+    "size": 1640,
+    "mtime_ns": 1797086712086831087,
+    "indexed_at_ns": 1797089393840867833,
+    "hashes": { "apps/elysia/src/utils/plugins/requestLoggerPlugin.ts": "f1c08a2e22265eaf962d03ee6c8ce8e52bb89383c6cb39d98e978fd5fc436f46" },
+    "word_count": 203
+  },
+  "apps/elysia/src/utils/plugins/swaggerPlugin.ts": {
+    "size": 876,
+    "mtime_ns": 1797086712086831087,
+    "indexed_at_ns": 1797089393841215908,
+    "hashes": { "apps/elysia/src/utils/plugins/swaggerPlugin.ts": "466bc5aeec23f5bb4095ed1ccc1b99a5809783e49041f3792913f7ea72c8b198" },
+    "word_count": 96
+  },
+  "apps/next/configs/authentication.ts": {
+    "size": 3112,
+    "mtime_ns": 1797086712087148257,
+    "indexed_at_ns": 1797089393842889363,
+    "hashes": { "apps/next/configs/authentication.ts": "34428be94a7e714d276161099e67633230593b4ec4680c5436fec1d05b94db19" },
+    "word_count": 307
+  },
+  "apps/next/src/app/(authed)/(user)/password/change/_modules/index.tsx": {
+    "size": 4945,
+    "mtime_ns": 1797086712087898428,
+    "indexed_at_ns": 1797089393844968654,
+    "hashes": {
+      "apps/next/src/app/(authed)/(user)/password/change/_modules/index.tsx": "4669980012dbbcc45715b109cb3d61291e556be31da4d1eb496b9bc8364a5090"
+    },
+    "word_count": 428
+  },
+  "apps/next/src/app/(authed)/(user)/password/change/page.tsx": {
+    "size": 311,
+    "mtime_ns": 1797086712087898428,
+    "indexed_at_ns": 1797089393845466301,
+    "hashes": { "apps/next/src/app/(authed)/(user)/password/change/page.tsx": "2f92ebc1fe38666898afcf6b45ebeb473ba2cb0371a72f0d5195387076eb6559" },
+    "word_count": 41
+  },
+  "apps/next/src/app/(authed)/(user)/profile/_src/modules/index.tsx": {
+    "size": 850,
+    "mtime_ns": 1797086712088018508,
+    "indexed_at_ns": 1797089393845929658,
+    "hashes": {
+      "apps/next/src/app/(authed)/(user)/profile/_src/modules/index.tsx": "6fdc699209ae0434aa5e58a4fae1ff1e4f4cac5432a7d40d36868f7647442b39"
+    },
+    "word_count": 92
+  },
+  "apps/next/src/app/(authed)/(user)/profile/_src/modules/main/index.tsx": {
+    "size": 9402,
+    "mtime_ns": 1797086712088092138,
+    "indexed_at_ns": 1797089393846421716,
+    "hashes": {
+      "apps/next/src/app/(authed)/(user)/profile/_src/modules/main/index.tsx": "879128d17601bf6dd5e535abc546dc9828f3da53fdeb873abbc49b78ab326b9c"
+    },
+    "word_count": 809
+  },
+  "apps/next/src/app/(authed)/(user)/profile/_src/schemas.ts": {
+    "size": 818,
+    "mtime_ns": 1797086712088092138,
+    "indexed_at_ns": 1797089393846945723,
+    "hashes": { "apps/next/src/app/(authed)/(user)/profile/_src/schemas.ts": "88d8b02f16589f34835e178fff5adf555acebe320830a5a8560a4ce5c2f49f80" },
+    "word_count": 92
+  },
+  "apps/next/src/app/(authed)/(user)/profile/page.tsx": {
+    "size": 287,
+    "mtime_ns": 1797086712088092138,
+    "indexed_at_ns": 1797089393847359229,
+    "hashes": { "apps/next/src/app/(authed)/(user)/profile/page.tsx": "c766141edc255705a72a28c065b8c823b385979843ed88dd03d69dd20e260e5c" },
+    "word_count": 41
+  },
+  "apps/next/src/app/(example)/admin-example/page.tsx": {
+    "size": 830,
+    "mtime_ns": 1797086712088233838,
+    "indexed_at_ns": 1797089393847776485,
+    "hashes": { "apps/next/src/app/(example)/admin-example/page.tsx": "785a93cb6299efe8410c1feb12a737bde6f1d9cffae72cf13230f7e4decb8325" },
+    "word_count": 92
+  },
+  "apps/next/src/app/(example)/home-example/_modules/index.tsx": {
+    "size": 3019,
+    "mtime_ns": 1797086712088303088,
+    "indexed_at_ns": 1797089393848192471,
+    "hashes": { "apps/next/src/app/(example)/home-example/_modules/index.tsx": "f8addfbd8cfe639c7f186c685ab57fdeec0984aabe37ebbee550e023feabf071" },
+    "word_count": 259
+  },
+  "apps/next/src/app/(example)/home-example/page.tsx": {
+    "size": 260,
+    "mtime_ns": 1797086712088303088,
+    "indexed_at_ns": 1797089393848626088,
+    "hashes": { "apps/next/src/app/(example)/home-example/page.tsx": "a242b938235d7fdd8fc7666473e65ff49f54152cbdff1fd88a6c80d3ce72ba72" },
+    "word_count": 40
+  },
+  "apps/next/src/app/(example)/user-example/page.tsx": {
+    "size": 834,
+    "mtime_ns": 1797086712088303088,
+    "indexed_at_ns": 1797089393849023924,
+    "hashes": { "apps/next/src/app/(example)/user-example/page.tsx": "9ab02b0ac04b549928623a03f32fd7bdae445c40319e6ca2b5e81a1fcf16b725" },
+    "word_count": 92
+  },
+  "apps/next/src/app/_src.example/modules/aside/index.tsx": {
+    "size": 130,
+    "mtime_ns": 1797086712088500169,
+    "indexed_at_ns": 1797089393850393274,
+    "hashes": { "apps/next/src/app/_src.example/modules/aside/index.tsx": "6fee9fa0370841de7dd4e270af7de63ea68fd9be57fe2e8409eb016812b3b02f" },
+    "word_count": 20
+  },
+  "apps/next/src/app/_src.example/modules/footer/index.tsx": {
+    "size": 108,
+    "mtime_ns": 1797086712088607729,
+    "indexed_at_ns": 1797089393851301648,
+    "hashes": { "apps/next/src/app/_src.example/modules/footer/index.tsx": "6ebf3204315a5ba00fa845dae520029bc7ea968e1263474d36118187d4201e79" },
+    "word_count": 16
+  },
+  "apps/next/src/app/_src.example/modules/header/index.tsx": {
+    "size": 190,
+    "mtime_ns": 1797086712088691839,
+    "indexed_at_ns": 1797089393852202571,
+    "hashes": { "apps/next/src/app/_src.example/modules/header/index.tsx": "c5f793abca1ba0ff9f2b0ab7d1f495bdf2464289136afb2b79d61afd9c94ce8a" },
+    "word_count": 21
+  },
+  "apps/next/src/app/_src.example/modules/index.tsx": {
+    "size": 372,
+    "mtime_ns": 1797086712088691839,
+    "indexed_at_ns": 1797089393852590937,
+    "hashes": { "apps/next/src/app/_src.example/modules/index.tsx": "0efe3aeb9fa2d8954d8be93ab56e30842a84ee88f4cea9b8694f4fc81b75d897" },
+    "word_count": 59
+  },
+  "apps/next/src/app/_src.example/modules/main/index.tsx": {
+    "size": 184,
+    "mtime_ns": 1797086712088797559,
+    "indexed_at_ns": 1797089393853485980,
+    "hashes": { "apps/next/src/app/_src.example/modules/main/index.tsx": "5b2b30419f6f12e8c515cfc880243d1442d24652111f9d62976029ec2e6cafd1" },
+    "word_count": 21
+  },
+  "apps/next/src/app/_src.example/modules/nav/index.tsx": {
+    "size": 99,
+    "mtime_ns": 1797086712088879909,
+    "indexed_at_ns": 1797089393854401113,
+    "hashes": { "apps/next/src/app/_src.example/modules/nav/index.tsx": "dbdb3da2e6a67dc75fcee68f0237850adf5f0f28907f5b8c7aad766c7a0c7512" },
+    "word_count": 16
+  },
+  "apps/next/src/app/_src.example/schemas.ts": {
+    "size": 752,
+    "mtime_ns": 1797086712089736583,
+    "indexed_at_ns": 1797089393854778959,
+    "hashes": { "apps/next/src/app/_src.example/schemas.ts": "c4c51ee50b412332687c497c8e1e78baa73c19355b96ade4a9c9c281c7d1dfe5" },
+    "word_count": 68
+  },
+  "apps/next/src/app/_src.example/useLocalContext.ts": {
+    "size": 1719,
+    "mtime_ns": 1797086712089736583,
+    "indexed_at_ns": 1797089393855110134,
+    "hashes": { "apps/next/src/app/_src.example/useLocalContext.ts": "cfd5a1682ef0ca1bc96e72efb56456aae407ea0d2a6dff410b7363d42d5296aa" },
+    "word_count": 184
+  },
+  "apps/next/src/app/api/auth/[...nextauth]/route.ts": {
+    "size": 168,
+    "mtime_ns": 1797086712090805911,
+    "indexed_at_ns": 1797089393855900845,
+    "hashes": { "apps/next/src/app/api/auth/[...nextauth]/route.ts": "a66be04c7bccdacd441fcf478740af040986fec46d959f4357f5b122b049d5b8" },
+    "word_count": 23
+  },
+  "apps/next/src/app/api/auth/decrypt/route.ts": {
+    "size": 1197,
+    "mtime_ns": 1797086712090805911,
+    "indexed_at_ns": 1797089393856322112,
+    "hashes": { "apps/next/src/app/api/auth/decrypt/route.ts": "6120c3edaf0fecafaf5ca103e95e0ad581abab9915c18be206460e59c95d15ae" },
+    "word_count": 133
+  },
+  "apps/next/src/app/authentication/login/_src/modules/index.tsx": {
+    "size": 368,
+    "mtime_ns": 1797086712091021641,
+    "indexed_at_ns": 1797089393856802819,
+    "hashes": { "apps/next/src/app/authentication/login/_src/modules/index.tsx": "07e85b42b5bd8959b99e3b7f61dd89f15832449d9937ff5868aff96910895df9" },
+    "word_count": 49
+  },
+  "apps/next/src/app/authentication/login/_src/modules/main/index.tsx": {
+    "size": 5700,
+    "mtime_ns": 1797086712091091351,
+    "indexed_at_ns": 1797089393857265256,
+    "hashes": {
+      "apps/next/src/app/authentication/login/_src/modules/main/index.tsx": "245b994bc722790250f7cd6377e0f0298b7909ce6b523ab5a15ab367aa3148dc"
+    },
+    "word_count": 451
+  },
+  "apps/next/src/app/authentication/login/page.tsx": {
+    "size": 271,
+    "mtime_ns": 1797086712091091351,
+    "indexed_at_ns": 1797089393857709632,
+    "hashes": { "apps/next/src/app/authentication/login/page.tsx": "1f280cc39d81c664bde42bf627bde3cf2782b48ce54ef9b8fe26790e79acdc97" },
+    "word_count": 41
+  },
+  "apps/next/src/app/authentication/register/_src/modules/index.tsx": {
+    "size": 371,
+    "mtime_ns": 1797086712091221341,
+    "indexed_at_ns": 1797089393858130768,
+    "hashes": {
+      "apps/next/src/app/authentication/register/_src/modules/index.tsx": "22bcc8f1da2359b9c4aff55456cf11063947a8cac5d12abcc7d9592f68ded44a"
+    },
+    "word_count": 49
+  },
+  "apps/next/src/app/authentication/register/_src/modules/main/index.tsx": {
+    "size": 6726,
+    "mtime_ns": 1797086712091286941,
+    "indexed_at_ns": 1797089393858607366,
+    "hashes": {
+      "apps/next/src/app/authentication/register/_src/modules/main/index.tsx": "0318baca99305f63238a15c3a63da29da5fc14e7f2de1a62e45ce18337d301b8"
+    },
+    "word_count": 574
+  },
+  "apps/next/src/app/authentication/register/page.tsx": {
+    "size": 290,
+    "mtime_ns": 1797086712091286941,
+    "indexed_at_ns": 1797089393859056462,
+    "hashes": { "apps/next/src/app/authentication/register/page.tsx": "7cf14e8760487365f909068aa84e40f11974589ada10f33b77c33347efe7c72e" },
+    "word_count": 41
+  },
+  "apps/next/src/app/denied/page.tsx": {
+    "size": 1020,
+    "mtime_ns": 1797086712091286941,
+    "indexed_at_ns": 1797089393859434988,
+    "hashes": { "apps/next/src/app/denied/page.tsx": "127387678e851fd5d7e4560644508276c28d948f29b55c7f0f0376b91a54883b" },
+    "word_count": 111
+  },
+  "apps/next/src/app/fonts/index.ts": {
+    "size": 424,
+    "mtime_ns": 1797086712094736578,
+    "indexed_at_ns": 1797089393860582855,
+    "hashes": { "apps/next/src/app/fonts/index.ts": "b1031ca07adc3963338f8f59dd20e9e49bf078b324713e6bb2d1d69e89a52ff8" },
+    "word_count": 44
+  },
+  "apps/next/src/app/globals.css": {
+    "size": 763,
+    "mtime_ns": 1797086712094736578,
+    "indexed_at_ns": 1797089393860894859,
+    "hashes": { "apps/next/src/app/globals.css": "62e9f5ac493adc50bcc88124bf20c8137be1641e390e870038354fcbd25e41a5" },
+    "word_count": 92
+  },
+  "apps/next/src/app/layout.tsx": {
+    "size": 1774,
+    "mtime_ns": 1797086712094736578,
+    "indexed_at_ns": 1797089393861200794,
+    "hashes": { "apps/next/src/app/layout.tsx": "31cb82000dff2ede63f8117b3bb3a5d8ba8ddc0c223af4a011485e483df1a93e" },
+    "word_count": 166
+  },
+  "apps/next/src/app/not-found.tsx": {
+    "size": 1037,
+    "mtime_ns": 1797086712095736577,
+    "indexed_at_ns": 1797089393861519838,
+    "hashes": { "apps/next/src/app/not-found.tsx": "5736d3c377ebc6d1966d672113e48e60a494355455270657feaad6681854350d" },
+    "word_count": 116
+  },
+  "apps/next/src/app/page.tsx": {
+    "size": 1209,
+    "mtime_ns": 1797086712095736577,
+    "indexed_at_ns": 1797089393861825933,
+    "hashes": { "apps/next/src/app/page.tsx": "3fde00fbbd5e742e19533554a0f44d028bd9de43741a056906b50faeb35a74c3" },
+    "word_count": 120
+  },
+  "apps/next/src/components/elements/example/A/ExampleA.tsx": {
+    "size": 3747,
+    "mtime_ns": 1797086712096682908,
+    "indexed_at_ns": 1797089393862764977,
+    "hashes": { "apps/next/src/components/elements/example/A/ExampleA.tsx": "a4cd4159a5e04c13b833d1bc05c3ac93f71ef9e6b3f9eafa65c2b80a03796bdc" },
+    "word_count": 343
+  },
+  "apps/next/src/components/elements/example/B/ExampleB.tsx": {
+    "size": 1205,
+    "mtime_ns": 1797086712096682908,
+    "indexed_at_ns": 1797089393863199333,
+    "hashes": { "apps/next/src/components/elements/example/B/ExampleB.tsx": "03f351ddf063dfd9649e7a22d448a6f719e257a55daeba9a4aa4801b33e9f91c" },
+    "word_count": 104
+  },
+  "apps/next/src/components/elements/example/B/stories/StoriesLayout.tsx": {
+    "size": 499,
+    "mtime_ns": 1797086712096821128,
+    "indexed_at_ns": 1797089393864109917,
+    "hashes": {
+      "apps/next/src/components/elements/example/B/stories/StoriesLayout.tsx": "0b4d69a7f69fa3c52acee032e7dc48285eef6fc165dc0d3831ea626745493cbf"
+    },
+    "word_count": 50
+  },
+  "apps/next/src/components/elements/example/C/ExampleDatePicker.tsx": {
+    "size": 1722,
+    "mtime_ns": 1797086712096821128,
+    "indexed_at_ns": 1797089393864531553,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/ExampleDatePicker.tsx": "ca9f8b600a0c95c41b92046c5c5191da165ef1ed5232c1a245bb76637c7a485e"
+    },
+    "word_count": 147
+  },
+  "apps/next/src/components/elements/example/C/ExampleInput.tsx": {
+    "size": 2461,
+    "mtime_ns": 1797086712096907488,
+    "indexed_at_ns": 1797089393864914759,
+    "hashes": { "apps/next/src/components/elements/example/C/ExampleInput.tsx": "7ad0ae5fb2cd431e6e3e1a9123e39f50f95b14e1b22e41b3deb4980d13667ca7" },
+    "word_count": 198
+  },
+  "apps/next/src/components/elements/example/C/ExampleSelect.tsx": {
+    "size": 1763,
+    "mtime_ns": 1797086712096907488,
+    "indexed_at_ns": 1797089393865292724,
+    "hashes": { "apps/next/src/components/elements/example/C/ExampleSelect.tsx": "391e5ccb504c183176a9775796116c506f78211d83cbc55804b75a1a6a707aa0" },
+    "word_count": 146
+  },
+  "apps/next/src/components/elements/example/C/ExampleTextarea.tsx": {
+    "size": 1840,
+    "mtime_ns": 1797086712096907488,
+    "indexed_at_ns": 1797089393865677530,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/ExampleTextarea.tsx": "48a493b22cdb7e8445d04ed014776ac7bd216b1a56bb115282644794f1955cb3"
+    },
+    "word_count": 150
+  },
+  "apps/next/src/components/elements/example/C/ExampleTextareaAutoSize.tsx": {
+    "size": 1815,
+    "mtime_ns": 1797086712096907488,
+    "indexed_at_ns": 1797089393866051466,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/ExampleTextareaAutoSize.tsx": "f6d6d5e93e14db0fdf9ad4d1d6af28354e0942a02e601480cc62fd2b49f11e7b"
+    },
+    "word_count": 148
+  },
+  "apps/next/src/components/elements/example/C/elements/ExampleErrorMessage.tsx": {
+    "size": 294,
+    "mtime_ns": 1797086712096907488,
+    "indexed_at_ns": 1797089393866492532,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/elements/ExampleErrorMessage.tsx": "9060ce2cccb1cafd5a1d543fe32ea80d4829aa4249a1f80dcaa4f74016ef4daf"
+    },
+    "word_count": 32
+  },
+  "apps/next/src/components/elements/example/C/elements/ExampleInputsContainer.tsx": {
+    "size": 323,
+    "mtime_ns": 1797086712097066148,
+    "indexed_at_ns": 1797089393866895398,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/elements/ExampleInputsContainer.tsx": "9edf85c1cdf31b4b2a49c0d83be9a1190ee01bbc231f01883bdd217b7b287857"
+    },
+    "word_count": 33
+  },
+  "apps/next/src/components/elements/example/C/elements/ExampleLabel.tsx": {
+    "size": 2421,
+    "mtime_ns": 1797086712097066148,
+    "indexed_at_ns": 1797089393867293684,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/elements/ExampleLabel.tsx": "20e303129e76d7074175eb63cb362c64ae4e3a9cdf6714fc9573e033b46f4492"
+    },
+    "word_count": 253
+  },
+  "apps/next/src/components/elements/example/C/stories/StoriesLayout.tsx": {
+    "size": 2312,
+    "mtime_ns": 1797086712097161538,
+    "indexed_at_ns": 1797089393868209777,
+    "hashes": {
+      "apps/next/src/components/elements/example/C/stories/StoriesLayout.tsx": "6b75486c011a40e46d1ebb60bf9582bac6f22550dab3b89e15eb5d76f5cf8053"
+    },
+    "word_count": 180
+  },
+  "apps/next/src/components/elements/example/C/type.ts": {
+    "size": 154,
+    "mtime_ns": 1797086712097161538,
+    "indexed_at_ns": 1797089393868600183,
+    "hashes": { "apps/next/src/components/elements/example/C/type.ts": "aa9bf173aabf428b27ce334ed0ad35b010de6dfbaa544a94964e556aecca13df" },
+    "word_count": 16
+  },
+  "apps/next/src/components/templates/APIHealth.tsx": {
+    "size": 5605,
+    "mtime_ns": 1797086712097161538,
+    "indexed_at_ns": 1797089393868984229,
+    "hashes": { "apps/next/src/components/templates/APIHealth.tsx": "8b4e46362b96c4345cd26a246bc4e796f91ff5b60a7d14c7c626c1f51193cc57" },
+    "word_count": 440
+  },
+  "apps/next/src/components/templates/Avatar.tsx": {
+    "size": 3215,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393869338804,
+    "hashes": { "apps/next/src/components/templates/Avatar.tsx": "a12006b1e3e150f935d8af6d0995090468597e3413c41cd77355379e58887ee5" },
+    "word_count": 314
+  },
+  "apps/next/src/components/templates/ChangeThemeButton.tsx": {
+    "size": 1143,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393869693649,
+    "hashes": { "apps/next/src/components/templates/ChangeThemeButton.tsx": "2b5e4568b18e31f25547345b2282991c60ad151acb6695fca1c48fc8b965c073" },
+    "word_count": 147
+  },
+  "apps/next/src/components/templates/Container.tsx": {
+    "size": 2408,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393870054765,
+    "hashes": { "apps/next/src/components/templates/Container.tsx": "309ae3fe111894189bceaeea092f73697ed3db3fdaf05bba6f9c10460076a9d6" },
+    "word_count": 207
+  },
+  "apps/next/src/components/templates/Header.tsx": {
+    "size": 570,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393870396570,
+    "hashes": { "apps/next/src/components/templates/Header.tsx": "781e342a24942876b0085477060ab60374af5c7012bd3454f8275acb59c9502e" },
+    "word_count": 54
+  },
+  "apps/next/src/components/templates/LogoutButton.tsx": {
+    "size": 741,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393870732735,
+    "hashes": { "apps/next/src/components/templates/LogoutButton.tsx": "42dd62e2e3f89e769db257bd390be28d4ab92e45cfe7ba2ed4c877dbf871d63b" },
+    "word_count": 83
+  },
+  "apps/next/src/components/templates/ScrollablePre.tsx": {
+    "size": 1597,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393871061619,
+    "hashes": { "apps/next/src/components/templates/ScrollablePre.tsx": "9ca0e18a87eee96daea628b0cc9e32805cd2551d2b7c85b6fb5ebdb1dd701753" },
+    "word_count": 130
+  },
+  "apps/next/src/components/templates/SubmitButton.tsx": {
+    "size": 452,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393871392454,
+    "hashes": { "apps/next/src/components/templates/SubmitButton.tsx": "d58d22fc571ea45670d56d5e92ce0fd4848f278f26a462864717193da69f10c3" },
+    "word_count": 54
+  },
+  "apps/next/src/constants/metadata.ts": {
+    "size": 623,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393871757630,
+    "hashes": { "apps/next/src/constants/metadata.ts": "02a671430712fc879c59ffe8be0f59612cb8c15abca0dcea992e8c137038e021" },
+    "word_count": 68
+  },
+  "apps/next/src/context/type.ts": {
+    "size": 186,
+    "mtime_ns": 1797086712097272808,
+    "indexed_at_ns": 1797089393872107475,
+    "hashes": { "apps/next/src/context/type.ts": "4c337814570e76d82659eea818117a9bffc44c7ac7f922a1e6e5cc4c6f3ea8ca" },
+    "word_count": 24
+  },
+  "apps/next/src/context/useGlobalContext.ts": {
+    "size": 217,
+    "mtime_ns": 1797086712097566759,
+    "indexed_at_ns": 1797089393872413640,
+    "hashes": { "apps/next/src/context/useGlobalContext.ts": "df5a8379b0633bcdef45e570326cf45e19045be1e055297abb32ebda98fb3fe1" },
+    "word_count": 31
+  },
+  "apps/next/src/environments/env.client.ts": {
+    "size": 1212,
+    "mtime_ns": 1797086712097566759,
+    "indexed_at_ns": 1797089393872774955,
+    "hashes": { "apps/next/src/environments/env.client.ts": "e7b817d6d67cbc645227f8f718478f75a9945961c1e47b5bbfce965ec1c3c2d8" },
+    "word_count": 90
+  },
+  "apps/next/src/environments/env.server.ts": {
+    "size": 735,
+    "mtime_ns": 1797086712097634399,
+    "indexed_at_ns": 1797089393873087010,
+    "hashes": { "apps/next/src/environments/env.server.ts": "d8a6712dd26f59b9e119bd9016aab82773d8a098a669584143a7e876f1930d99" },
+    "word_count": 71
+  },
+  "apps/next/src/hooks/useModal.ts": {
+    "size": 565,
+    "mtime_ns": 1797086712097737799,
+    "indexed_at_ns": 1797089393874026413,
+    "hashes": { "apps/next/src/hooks/useModal.ts": "a632626888b24069c99a673c6fccf7c8391b1aabe57ebeb978e1db0d55df2626" },
+    "word_count": 77
+  },
+  "apps/next/src/hooks/useToggle.ts": {
+    "size": 748,
+    "mtime_ns": 1797086712097737799,
+    "indexed_at_ns": 1797089393874330888,
+    "hashes": { "apps/next/src/hooks/useToggle.ts": "06f7646a23de603b962fc9ecbd99cd445270a8c997e90e01b42272b8802acba6" },
+    "word_count": 94
+  },
+  "apps/next/src/libs/providers/NextAuthProvider.tsx": {
+    "size": 3675,
+    "mtime_ns": 1797086712097833409,
+    "indexed_at_ns": 1797089393874713584,
+    "hashes": { "apps/next/src/libs/providers/NextAuthProvider.tsx": "8b9a9338caad8c484a7673855b1925f0b7b7ad4b292fb514ddc12683a51c5cf3" },
+    "word_count": 318
+  },
+  "apps/next/src/libs/providers/NextThemesProvider.tsx": {
+    "size": 329,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393875061219,
+    "hashes": { "apps/next/src/libs/providers/NextThemesProvider.tsx": "a93d58b99d93284cc9bc4d365dd332553bd158fda9dbf69d9a22eab644ef9755" },
+    "word_count": 35
+  },
+  "apps/next/src/libs/providers/ReactQueryProvider.tsx": {
+    "size": 940,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393875382864,
+    "hashes": { "apps/next/src/libs/providers/ReactQueryProvider.tsx": "eb3fafbc12fc5c72bb36e5a6bd04b2ad1ee5675cf21ada5982b4adbf028bfe36" },
+    "word_count": 92
+  },
+  "apps/next/src/libs/providers/WebsocketProvider.tsx": {
+    "size": 3591,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393875715648,
+    "hashes": { "apps/next/src/libs/providers/WebsocketProvider.tsx": "44d928910aa892ea2343ab1916da92ef486530e3804dbb5f4fdb9c3da7b880aa" },
+    "word_count": 340
+  },
+  "apps/next/src/libs/twm.ts": {
+    "size": 163,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393876072874,
+    "hashes": { "apps/next/src/libs/twm.ts": "fc6179d17de41e5e25e78ca6722e04c749f1bfb22255f6e8b7a092267b5faa3f" },
+    "word_count": 22
+  },
+  "apps/next/src/proxy.ts": {
+    "size": 751,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393876386838,
+    "hashes": { "apps/next/src/proxy.ts": "774d6fb7bece792062bb09562cb96d66e9ba205777c662e1301c22f248ebb629" },
+    "word_count": 61
+  },
+  "apps/next/src/styles/datepicker.css": {
+    "size": 24671,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393876748803,
+    "hashes": { "apps/next/src/styles/datepicker.css": "7ccbc41badbf883b1258b93d1a4cb6b97a21ce6ac4ab86698e03c83104d04fcb" },
+    "word_count": 1422
+  },
+  "apps/next/src/types/assets.d.ts": {
+    "size": 78,
+    "mtime_ns": 1797086712097881479,
+    "indexed_at_ns": 1797089393877260251,
+    "hashes": { "apps/next/src/types/assets.d.ts": "5ae4bdbb35c21007c882e14494d1e9725010ed4fb5a0c262bb5468ae8a087708" },
+    "word_count": 11
+  },
+  "apps/next/src/types/next-auth.d.ts": {
+    "size": 332,
+    "mtime_ns": 1797086712098135559,
+    "indexed_at_ns": 1797089393877574276,
+    "hashes": { "apps/next/src/types/next-auth.d.ts": "1165b94affd72ab3c109aae1b65379f747868d325e0b08c41c32c52e481d5daf" },
+    "word_count": 36
+  },
+  "apps/next/src/utils/api/authentication/login.ts": {
+    "size": 652,
+    "mtime_ns": 1797086712098183399,
+    "indexed_at_ns": 1797089393877961791,
+    "hashes": { "apps/next/src/utils/api/authentication/login.ts": "92f69d2cc1430aa76d0e66c48abffd991e784dfce57fccff65e89293527f80a5" },
+    "word_count": 78
+  },
+  "apps/next/src/utils/api/authentication/logout.ts": {
+    "size": 246,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393878316357,
+    "hashes": { "apps/next/src/utils/api/authentication/logout.ts": "a3d26d509f37e718bc4671622410d50693a92078124eaad54d1cf4cbf131daf9" },
+    "word_count": 29
+  },
+  "apps/next/src/utils/api/authentication/me.ts": {
+    "size": 284,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393878669412,
+    "hashes": { "apps/next/src/utils/api/authentication/me.ts": "ef19e72da68a3e0492d6d71c097ca1345840b66e82c00bac1c5c4dd8298de996" },
+    "word_count": 35
+  },
+  "apps/next/src/utils/api/authentication/password.ts": {
+    "size": 458,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393879021987,
+    "hashes": { "apps/next/src/utils/api/authentication/password.ts": "04acd055c44b9c180a67929ac7fa4d00a91015c6563244f883cfc21a3c439ba1" },
+    "word_count": 51
+  },
+  "apps/next/src/utils/api/authentication/refresh.ts": {
+    "size": 708,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393879370032,
+    "hashes": { "apps/next/src/utils/api/authentication/refresh.ts": "870d71ea495620e366db053ee7ef9d6a7f03bda9391112ce584202ea8f9830a1" },
+    "word_count": 79
+  },
+  "apps/next/src/utils/api/authentication/register.ts": {
+    "size": 683,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393879761598,
+    "hashes": { "apps/next/src/utils/api/authentication/register.ts": "02a1839bc7a94c30632573b51d6455b9d8c9ddfbaf3125dccf5c65c49411b194" },
+    "word_count": 80
+  },
+  "apps/next/src/utils/api/authentication/types.ts": {
+    "size": 774,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393880114563,
+    "hashes": { "apps/next/src/utils/api/authentication/types.ts": "2c97d8a93a4a7a16929acf0a088a5f1f8048a4ad0755172626bec14bfbe4edc9" },
+    "word_count": 90
+  },
+  "apps/next/src/utils/api/base.ts": {
+    "size": 2655,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393880477549,
+    "hashes": { "apps/next/src/utils/api/base.ts": "798699ba961975ef618255fa6c67b1bbf968a3fcfea326b631d380cf75f519f4" },
+    "word_count": 276
+  },
+  "apps/next/src/utils/api/example.ts": {
+    "size": 1896,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393880823724,
+    "hashes": { "apps/next/src/utils/api/example.ts": "4290d2f4595e36bf1263d3e60359e7b4d42aeaaadb9d9f1bcf3ec557de549d2f" },
+    "word_count": 191
+  },
+  "apps/next/src/utils/api/upload.ts": {
+    "size": 1091,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393881153039,
+    "hashes": { "apps/next/src/utils/api/upload.ts": "569b4ab68ba2f8668d2b344fe99307e90104f23d96c97d7ea0c168e0ad033c20" },
+    "word_count": 122
+  },
+  "apps/next/src/utils/api/users.ts": {
+    "size": 1214,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393881483054,
+    "hashes": { "apps/next/src/utils/api/users.ts": "b82fbd5064ff416cc5d2ce812fe9f8a01fddff0b6f5ba0ade50e692c06c0361a" },
+    "word_count": 137
+  },
+  "apps/next/src/utils/inputValidations.ts": {
+    "size": 650,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393881836019,
+    "hashes": { "apps/next/src/utils/inputValidations.ts": "64bb34ef2be92aaf50071c649845072ef02981d0e3d51ab47e0edb90d2f4aea4" },
+    "word_count": 58
+  },
+  "apps/next/src/utils/isAccessTokenFresh.ts": {
+    "size": 258,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393882137173,
+    "hashes": { "apps/next/src/utils/isAccessTokenFresh.ts": "efb3a0ea4f6240b3a621ac4a227db928b5502c7f5815e5722fd464aab16bf822" },
+    "word_count": 25
+  },
+  "apps/next/src/utils/server/cookies.ts": {
+    "size": 561,
+    "mtime_ns": 1797086712098252860,
+    "indexed_at_ns": 1797089393882510949,
+    "hashes": { "apps/next/src/utils/server/cookies.ts": "b67356f0d736639865a530e2ff48103f987f6b4a7af5cf5c3f6c1d05d9b0d70b" },
+    "word_count": 67
+  },
+  "apps/next/src/utils/server/session.ts": {
+    "size": 496,
+    "mtime_ns": 1797086712098586870,
+    "indexed_at_ns": 1797089393882837794,
+    "hashes": { "apps/next/src/utils/server/session.ts": "754d104b009fbfb160f14c358b73019b480ab93c8a8766c535ff18e13f3a3c3a" },
+    "word_count": 67
+  },
+  "apps/next/src/utils/server/websocket.ts": {
+    "size": 253,
+    "mtime_ns": 1797086712098586870,
+    "indexed_at_ns": 1797089393883162028,
+    "hashes": { "apps/next/src/utils/server/websocket.ts": "5e35466c720b683e2dcf68801198d7b9b2c1b706c4255793584518251aef6b63" },
+    "word_count": 28
+  },
+  "packages/constants/src/files.ts": {
+    "size": 429,
+    "mtime_ns": 1797086712102514574,
+    "indexed_at_ns": 1797089393884822713,
+    "hashes": { "packages/constants/src/files.ts": "e2fb186c0d4bab32d5731039653698b882f3bf8ea58854ad9f9f5608c7e3defb" },
+    "word_count": 63
+  },
+  "packages/constants/src/index.ts": {
+    "size": 87,
+    "mtime_ns": 1797086712102625004,
+    "indexed_at_ns": 1797089393885104897,
+    "hashes": { "packages/constants/src/index.ts": "e23c71ec304e400d0cfd9590f6f549566e8382ac45b198f2b930f82dad704fc9" },
+    "word_count": 12
+  },
+  "packages/constants/src/schemaMessage.ts": {
+    "size": 1691,
+    "mtime_ns": 1797086712102625004,
+    "indexed_at_ns": 1797089393885380021,
+    "hashes": { "packages/constants/src/schemaMessage.ts": "330020a562fed57a380106a192c91c81b1bf789b86bba44d6e1425c5af83df83" },
+    "word_count": 217
+  },
+  "packages/constants/src/websocket.ts": {
+    "size": 173,
+    "mtime_ns": 1797086712102625004,
+    "indexed_at_ns": 1797089393885683166,
+    "hashes": { "packages/constants/src/websocket.ts": "856b672f610c02acf4cbdf34540677f44e71f3812cc33a54e7ba3a030d7d6882" },
+    "word_count": 21
+  },
+  "packages/schemas/src/auth.ts": {
+    "size": 3363,
+    "mtime_ns": 1797086712103049575,
+    "indexed_at_ns": 1797089393886481417,
+    "hashes": { "packages/schemas/src/auth.ts": "c6f81c8adcc7c031ab632110b860ec748e6fc60691aa66e907a23dd8a7435fa0" },
+    "word_count": 302
+  },
+  "packages/schemas/src/index.ts": {
+    "size": 24,
+    "mtime_ns": 1797086712103141835,
+    "indexed_at_ns": 1797089393886782092,
+    "hashes": { "packages/schemas/src/index.ts": "15b24680b547c7820d220fd760c567c1f038f59d1e1fc47f897330b472c87369" },
+    "word_count": 4
+  },
+  "packages/types/src/files.ts": {
+    "size": 697,
+    "mtime_ns": 1797086712103221375,
+    "indexed_at_ns": 1797089393887586744,
+    "hashes": { "packages/types/src/files.ts": "0e6a87a97ad705559edf0dea301bfe26eabfbd70365fdfef8acb7ce082bb43b8" },
+    "word_count": 84
+  },
+  "packages/types/src/index.ts": {
+    "size": 138,
+    "mtime_ns": 1797086712103292265,
+    "indexed_at_ns": 1797089393887867108,
+    "hashes": { "packages/types/src/index.ts": "5486b67430ee9c7d2c853e8734f646966fb0fd773ac1d5511b51cc8ff6a61906" },
+    "word_count": 20
+  },
+  "packages/types/src/queryParams.ts": {
+    "size": 70,
+    "mtime_ns": 1797086712103292265,
+    "indexed_at_ns": 1797089393888140332,
+    "hashes": { "packages/types/src/queryParams.ts": "d99020abdfefe60e75ad45f654d75081242a960a1dfb97a27cc367b46ee4deec" },
+    "word_count": 9
+  },
+  "packages/types/src/response.ts": {
+    "size": 312,
+    "mtime_ns": 1797086712103292265,
+    "indexed_at_ns": 1797089393888412126,
+    "hashes": { "packages/types/src/response.ts": "f267317f28265908b2fd55674dd7b92f9dc2012a572b1bbf9b6af0cfa05a954a" },
+    "word_count": 43
+  },
+  "packages/types/src/users.ts": {
+    "size": 64,
+    "mtime_ns": 1797086712103292265,
+    "indexed_at_ns": 1797089393888690830,
+    "hashes": { "packages/types/src/users.ts": "c9b580f4bfb2581e2ecd085781611f9e49cdc322d20ab1bb7039761f649e8e1f" },
+    "word_count": 10
+  },
+  "packages/types/src/websocket.ts": {
+    "size": 428,
+    "mtime_ns": 1797086712103292265,
+    "indexed_at_ns": 1797089393888967064,
+    "hashes": { "packages/types/src/websocket.ts": "de7134d8bc80c8a24deaa7049c75c2b75313c497298914de8fee1e00f3d28d7e" },
+    "word_count": 46
+  },
+  "packages/utils/src/index.ts": {
+    "size": 121,
+    "mtime_ns": 1797086712103453425,
+    "indexed_at_ns": 1797089393889767986,
+    "hashes": { "packages/utils/src/index.ts": "cb6589ef89e0084846b9aa2e5e136f7d2ead60c1068e21f507e93ab0d6039cba" },
+    "word_count": 16
+  },
+  "packages/utils/src/iron.ts": {
+    "size": 372,
+    "mtime_ns": 1797086712103527815,
+    "indexed_at_ns": 1797089393890040760,
+    "hashes": { "packages/utils/src/iron.ts": "89e84e11f44efc234e8c3837a7011b030581dcbd89dab020ef8ce1fea25cfe8b" },
+    "word_count": 44
+  },
+  "packages/utils/src/logTemplate.ts": {
+    "size": 2391,
+    "mtime_ns": 1797086712103527815,
+    "indexed_at_ns": 1797089393890322004,
+    "hashes": { "packages/utils/src/logTemplate.ts": "ee400a1154b1fe8d7b7898ecb1746952212697ab3d17372317dd031a770ba3bd" },
+    "word_count": 296
+  },
+  "packages/utils/src/parseDurationToMs.ts": {
+    "size": 780,
+    "mtime_ns": 1797086712103527815,
+    "indexed_at_ns": 1797089393890620818,
+    "hashes": { "packages/utils/src/parseDurationToMs.ts": "7c5db0e39e1715475790ee25188234aebc302418656cecb72a3bc0120c9547ac" },
+    "word_count": 110
+  },
+  "packages/utils/src/websocket.ts": {
+    "size": 152,
+    "mtime_ns": 1797086712103527815,
+    "indexed_at_ns": 1797089393890895373,
+    "hashes": { "packages/utils/src/websocket.ts": "4197577ee8b5c86ae875c0877bda234f485b91486810374edd53c2c8dcd72a7d" },
+    "word_count": 14
+  }
+}

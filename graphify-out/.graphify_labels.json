@@ -1,0 +1,21 @@
+{
+  "0": "Auth Pages",
+  "1": "Auth Config & Layout",
+  "2": "API Routes & Services",
+  "3": "Auth API Clients",
+  "4": "Example Components",
+  "5": "API Server Core",
+  "6": "Profile Page",
+  "7": "Auth Service & Types",
+  "8": "Users API",
+  "9": "Upload Service & Prisma",
+  "10": "Frontend State Hooks",
+  "11": "Upload API Route",
+  "12": "Shared Schemas & Pagination",
+  "13": "Route Module Templates",
+  "14": "Home Page",
+  "15": "File Format Constants",
+  "16": "Logging Utility",
+  "17": "Global Context Types",
+  "18": "useToggle Hook"
+}

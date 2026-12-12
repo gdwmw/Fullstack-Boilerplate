@@ -1,0 +1,62 @@
+{
+  "name": "turborepo",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "ready": "pnpm cpenv && pnpm generate",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start:next": "pnpm --filter next start",
+    "start:elysia": "pnpm --filter elysia start",
+    "generate": "pnpm --filter elysia generate",
+    "migrate": "pnpm --filter elysia migrate",
+    "migrate:deploy": "pnpm --filter elysia migrate:deploy",
+    "format": "pnpm --filter elysia format",
+    "reset": "pnpm --filter elysia reset",
+    "storybook": "pnpm --filter next storybook",
+    "storybook:build": "turbo run storybook:build",
+    "storybook:start": "pnpm --filter next storybook:start",
+    "vitest:run": "turbo run vitest:run",
+    "playwright": "pnpm --filter next playwright",
+    "playwright:ui": "pnpm --filter next playwright:ui",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "prettier": "turbo run prettier",
+    "cpenv": "turbo run cpenv",
+    "base64": "openssl rand -base64 64",
+    "commit": "git-cz",
+    "prepare": "husky"
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  },
+  "dependencies": {
+    "@hapi/iron": "7.0.1",
+    "date-fns": "^4.4.0",
+    "plaiceholder": "^3.0.0",
+    "sharp": "^0.35.6",
+    "vitest": "^4.1.12",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@commitlint/config-conventional": "^21.3.0",
+    "commitizen": "^4.3.2",
+    "cz-git": "^1.14.1",
+    "eslint": "^9.39.5",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.2",
+    "prettier-plugin-tailwindcss": "^0.8.1",
+    "turbo": "^2.11.14",
+    "typescript": "5.9.3"
+  },
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
