@@ -1,0 +1,33 @@
+# Agent skills & tooling docs — bukan project code
+.agents/
+.devin/skills/
+.claude/
+
+# Documentation
+**/*.md
+
+# Config files, CI & dotfiles — bukan runtime code
+.*
+**/*.config.*
+**/package.json
+**/tsconfig*.json
+**/vitest.setup.*
+packages/eslint-config/
+.storybook/
+
+# Tests, stories & e2e — bukan production code
+**/*.test.*
+**/*.spec.*
+**/*.stories.*
+apps/next/playwright/
+
+# Assets
+public/
+apps/next/public/
+
+# Build artifacts & graph output sendiri
+graphify-out/
+.next/
+dist/
+storybook-static/
+node_modules/

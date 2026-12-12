@@ -7,146 +7,50 @@
       "source": "JuliusBrussee/caveman",
       "sourceType": "github"
     },
-    "caveman-help": {
-      "commit": "c5fea1e0b4f1a619f1c92f0ca5faa78d746bff97",
-      "computedHash": "6a3e3d37fa03b4aa0622a6aec14446a243619c1539ad419e065dc8b1cd70aacd",
-      "skillPath": "skills/caveman-help/SKILL.md",
-      "source": "JuliusBrussee/caveman",
-      "sourceType": "github"
-    },
-    "component-docs": {
-      "commit": "c491d6bb9631237e2cbc6e4a32057e5819b3934d",
-      "computedHash": "c0ff93cd23de5f55a3159aa70688595cbe3237ca98af50340074ecbcb05f4f1b",
-      "installMode": "copy",
-      "ref": "v11.0.3",
-      "skillPath": "skills/component-docs/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
     "ponytail": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
       "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",
       "skillPath": "skills/ponytail/SKILL.md",
       "source": "DietrichGebert/ponytail",
       "sourceType": "github"
     },
     "ponytail-audit": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
       "computedHash": "20dca08a5d047285c61702d496317eb84f501bbd573a45f3c8f93fdb3cecde4c",
       "skillPath": "skills/ponytail-audit/SKILL.md",
       "source": "DietrichGebert/ponytail",
       "sourceType": "github"
     },
-    "ponytail-debt": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-      "computedHash": "6bcafbbd5d7ab3c09fbe1b040c2c8f3d0aae3c7e6e24339be253af354ab5cacd",
-      "skillPath": "skills/ponytail-debt/SKILL.md",
-      "source": "DietrichGebert/ponytail",
-      "sourceType": "github"
-    },
-    "ponytail-gain": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-      "computedHash": "8dc7d5a5314e0720ff2e2b740486314b4607765181ede820f6b7e86a3d5fd814",
-      "skillPath": "skills/ponytail-gain/SKILL.md",
-      "source": "DietrichGebert/ponytail",
-      "sourceType": "github"
-    },
-    "ponytail-help": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-      "computedHash": "decfe28950443ddc04cf06badab1ebe325d149bc7dccdd3ce43ff8be27d92103",
-      "skillPath": "skills/ponytail-help/SKILL.md",
-      "source": "DietrichGebert/ponytail",
-      "sourceType": "github"
-    },
     "ponytail-review": {
-      "commit": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
-      "computedHash": "fe7b781db99ce79d931cdc798b3fbccd84b82538de4a3fc5f6d9d466946d1458",
+      "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
+      "computedHash": "d3129d8175cfd80911ffae9c0ee8685688a679dbe5c02428fc2bbce6de8e900d",
       "skillPath": "skills/ponytail-review/SKILL.md",
       "source": "DietrichGebert/ponytail",
       "sourceType": "github"
     },
-    "storybook-setup": {
-      "commit": "c491d6bb9631237e2cbc6e4a32057e5819b3934d",
-      "computedHash": "220a3f72bc51ba17a5c8acafd007b0f7fe2595dce49554a8e1dc336810484159",
-      "installMode": "copy",
-      "ref": "v11.0.3",
-      "skillPath": "skills/storybook-setup/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
-    "storybook-upgrade": {
-      "commit": "c491d6bb9631237e2cbc6e4a32057e5819b3934d",
-      "computedHash": "c3f1eaa43e85887e70e7c6bb1f5dd2697c322585663c0732a6dc408ad4af1b30",
-      "installMode": "copy",
-      "ref": "v11.0.3",
-      "skillPath": "skills/storybook-upgrade/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
-    "test-stories": {
-      "commit": "c491d6bb9631237e2cbc6e4a32057e5819b3934d",
-      "computedHash": "eaef98166ba3cc644e5bc6c90a9ab0dfd2c3490c339dee992789123aa50ad203",
-      "installMode": "copy",
-      "ref": "v11.0.3",
-      "skillPath": "skills/test-stories/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
-    "ui-review": {
-      "commit": "c491d6bb9631237e2cbc6e4a32057e5819b3934d",
-      "computedHash": "815d054e688fa19e6b4b77421a8d9a0f74aabd55b7ca835c14379912bb82b2a4",
-      "installMode": "copy",
-      "ref": "v11.0.3",
-      "skillPath": "skills/ui-review/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
     "vercel-composition-patterns": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "f711ed8b16162eaa712abbcdbbae6c926f86c57e60127735fecc3ad0dd85b3fa",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "b65525acaa709f7565aefd21d5def822cb4169cb1e78cd0e4fef630f084ff088",
       "skillPath": "skills/composition-patterns/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "vercel-optimize": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "f69b2d70e9928eb4ae0b0acdaabb2ba2f42ba694aa33df52b4ee41e8fb9ced60",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5ac3e97d5bef0022e02305236f78d1451fdd4a217b829ca870773e34590f4807",
       "skillPath": "skills/vercel-optimize/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
     "vercel-react-best-practices": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "7991ed4fbecdac23f47c1a40c243e00a212a9e7f3604db93959b3ae11dffe299",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
+      "computedHash": "5b2570ca07db182833ba721f0f2c4482370a91a2d4b494050c3388fb8efe6a05",
       "skillPath": "skills/react-best-practices/SKILL.md",
       "source": "vercel-labs/agent-skills",
       "sourceType": "github"
     },
-    "vercel-react-native-skills": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "4c160f1f4e623b989cadb71f42a0813be574d172acf5e32a6411c87f3e28c05a",
-      "skillPath": "skills/react-native-skills/SKILL.md",
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github"
-    },
-    "web-design-guidelines": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
-      "computedHash": "5994e4cfd86144903d2ba750f862b9e36af15e3297aac983679e347b99f6cb71",
-      "skillPath": "skills/web-design-guidelines/SKILL.md",
-      "source": "vercel-labs/agent-skills",
-      "sourceType": "github"
-    },
-    "write-stories": {
-      "commit": "c491d6bb9631237e2cbc6e4a32057e5819b3934d",
-      "computedHash": "05567f5a8d34cd182f1388ccab05a11cff7419240e290489324cbec446947279",
-      "installMode": "copy",
-      "ref": "v11.0.3",
-      "skillPath": "skills/write-stories/SKILL.md",
-      "source": "storybookjs/skills",
-      "sourceType": "github"
-    },
     "writing-guidelines": {
-      "commit": "5a37a6329fbad3666c3207392a6a7c0110e92efb",
+      "commit": "18e8440f8e9eebe072fe1617bf19af957e942a97",
       "computedHash": "fe1390adbe2f7ba68d5fb85d3b14a1d55e71ce04cff5c175245c550d1c3a6f7e",
       "skillPath": "skills/writing-guidelines/SKILL.md",
       "source": "vercel-labs/agent-skills",
