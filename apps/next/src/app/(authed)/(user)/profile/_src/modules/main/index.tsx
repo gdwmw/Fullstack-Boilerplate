@@ -219,10 +219,11 @@ export const Main: FC = (): ReactElement => {
       <Header description="Manage your personal information and profile photo." label="Account Profile" />
 
       <form className="flex w-full min-w-0 flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
-        <section className="flex w-full min-w-0 flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center sm:flex-row sm:text-left dark:border-gray-600 dark:bg-gray-700">
+        <div className="flex w-full min-w-0 flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center sm:flex-row sm:text-left dark:border-gray-600 dark:bg-gray-700">
           <Avatar
             className="min-h-20 min-w-20 sm:min-h-24 sm:min-w-24"
             placeholder={previewImage ? null : meQuery.data?.image?.placeholder}
+            previewSrc={meQuery.data?.image?.url ? `${API_URL}${meQuery.data.image.url}` : undefined}
             size="lg"
             src={previewImage || (meQuery.data?.image ? `${API_URL}${meQuery.data?.image?.formats?.thumbnail?.url}` : "")}
           />
@@ -233,7 +234,7 @@ export const Main: FC = (): ReactElement => {
               {session.data?.user?.username} • {session.data?.user?.email}{" "}
             </p>
           </div>
-        </section>
+        </div>
 
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           {FORM_FIELDS_DATA.map((dt) => (

@@ -32,9 +32,9 @@ export const ScrollablePre: FC<I> = (props): ReactElement => {
           maximalThumbYSize={500}
           minimalThumbXSize={50}
           minimalThumbYSize={50}
-          thumbXProps={{ className: "h-2! rounded-full! bg-gray-400! dark:bg-gray-500!" }}
+          thumbXProps={{ className: "h-1! rounded-full! bg-gray-400! dark:bg-gray-500!" }}
           thumbYProps={{ className: "w-1! rounded-full! bg-gray-400! dark:bg-gray-500!" }}
-          trackXProps={{ className: "bottom-1! h-2! bg-transparent!" }}
+          trackXProps={{ className: "bottom-1! h-1! bg-transparent!" }}
           trackYProps={{ className: "right-1! w-1! bg-transparent!" }}
           translateContentSizeYToHolder
         >

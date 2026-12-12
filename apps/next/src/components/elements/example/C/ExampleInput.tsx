@@ -17,6 +17,7 @@ interface I
   } & IExampleLabel["className"];
   icon?: ReactNode;
   iconOnClick?: () => void;
+  iconTitle?: string;
 }
 
 const ExampleInputTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
@@ -27,7 +28,7 @@ const ExampleInputTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
   );
 
 export const ExampleInput: FC<I> = forwardRef<HTMLInputElement, I>(
-  ({ className, color, disabled, errorMessage, icon, iconOnClick, label, ...props }, ref): ReactElement => (
+  ({ className, color, disabled, errorMessage, icon, iconOnClick, iconTitle, label, ...props }, ref): ReactElement => (
     <ExampleInputsContainer className={className?.container}>
       <ExampleLabel
         className={{ fieldset: className?.fieldset, legend: className?.legend }}
@@ -45,6 +46,7 @@ export const ExampleInput: FC<I> = forwardRef<HTMLInputElement, I>(
             disabled={disabled}
             onClick={iconOnClick}
             size="sm"
+            title={iconTitle}
             type="button"
             variant="ghost"
           >

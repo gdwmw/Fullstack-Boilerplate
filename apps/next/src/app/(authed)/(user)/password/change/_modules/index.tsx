@@ -113,6 +113,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
             errorMessage={errors[dt.name]?.message}
             icon={passwordVisibility ? <Eye size={17} /> : <EyeOff size={17} />}
             iconOnClick={() => setPasswordVisibility((prev) => !prev)}
+            iconTitle="Password Visibility"
             key={dt.name}
             label={dt.label}
             maxLength={dt.maxLength}

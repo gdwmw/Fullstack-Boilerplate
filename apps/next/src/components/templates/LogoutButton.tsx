@@ -17,7 +17,7 @@ export const LogoutButton: FC<IExampleA> = (props): ReactElement => {
   };
 
   return (
-    <ExampleA onClick={handleLogout} {...props} disabled={loading}>
+    <ExampleA onClick={handleLogout} title="Log Out" {...props} disabled={loading}>
       {loading ? <Loader2 className="animate-spin" size={17} /> : <Power size={17} />}
     </ExampleA>
   );

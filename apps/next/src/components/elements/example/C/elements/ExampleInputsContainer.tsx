@@ -6,6 +6,4 @@ interface I extends Readonly<PropsWithChildren> {
   className?: string;
 }
 
-export const ExampleInputsContainer: FC<I> = (props): ReactElement => (
-  <section className={twm("space-y-1.5", props.className)}>{props.children}</section>
-);
+export const ExampleInputsContainer: FC<I> = (props): ReactElement => <div className={twm("space-y-1.5", props.className)}>{props.children}</div>;

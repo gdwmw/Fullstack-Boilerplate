@@ -111,6 +111,7 @@ export const Main: FC = (): ReactElement => {
           errorMessage={errors.password?.message}
           icon={passwordVisibility ? <Eye size={17} /> : <EyeOff size={17} />}
           iconOnClick={() => setPasswordVisibility((prev) => !prev)}
+          iconTitle="Password Visibility"
           label="Password"
           placeholder="Enter your password"
           type={passwordVisibility ? "text" : "password"}

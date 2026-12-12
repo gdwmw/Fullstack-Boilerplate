@@ -39,7 +39,7 @@ export const ChangeThemeButton: FC<I> = ({ cookie, ...props }): ReactElement => 
   };
 
   return (
-    <ExampleA onClick={handleTheme} {...props}>
+    <ExampleA onClick={handleTheme} title="Change Theme" {...props}>
       {getThemeIcon(cookie)}
     </ExampleA>
   );

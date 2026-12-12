@@ -157,6 +157,7 @@ export const Main: FC = (): ReactElement => {
               errorMessage={errors[dt.name]?.message}
               icon={getPasswordIcon(dt.isPassword ?? false)}
               iconOnClick={dt.isPassword ? () => setPasswordVisibility((prev) => !prev) : undefined}
+              iconTitle={dt.isPassword ? "Password Visibility" : undefined}
               key={dt.name}
               label={dt.label}
               maxLength={dt.maxLength}
