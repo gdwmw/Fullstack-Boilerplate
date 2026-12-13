@@ -1,4 +1,4 @@
-# Agent skills & tooling docs — bukan project code
+# Agent skills & tooling docs — not project code
 .agents/
 .devin/skills/
 .claude/
@@ -6,7 +6,7 @@
 # Documentation
 **/*.md
 
-# Config files, CI & dotfiles — bukan runtime code
+# Config files, CI & dotfiles — not runtime code
 .*
 **/*.config.*
 **/package.json
@@ -19,7 +19,7 @@
 packages/eslint-config/
 .storybook/
 
-# Tests, stories & e2e — bukan production code
+# Tests, stories & e2e — not production code
 **/*.test.*
 **/*.spec.*
 **/*.stories.*
@@ -32,7 +32,7 @@ apps/next/playwright/
 public/
 apps/next/public/
 
-# Build artifacts & graph output sendiri
+# Build artifacts & graph output itself
 graphify-out/
 .next/
 dist/
