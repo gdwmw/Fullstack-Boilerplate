@@ -29,6 +29,6 @@
     "eslint-plugin-turbo": "2.11.14",
     "eslint-plugin-unused-imports": "^4.4.1",
     "globals": "17.15.0",
-    "typescript-eslint": "^8.75.0"
+    "typescript-eslint": "^8.76.0"
   }
 }
