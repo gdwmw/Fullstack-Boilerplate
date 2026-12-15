@@ -15,8 +15,8 @@ import { ExampleInput } from "@/src/components/elements/example/C/ExampleInput";
 import { Container } from "@/src/components/templates/Container";
 import { Header } from "@/src/components/templates/Header";
 import { SubmitButton } from "@/src/components/templates/SubmitButton";
-import { POSTLogout } from "@/src/utils/api/authentication/logout";
-import { POSTChangePassword } from "@/src/utils/api/authentication/password";
+import { POSTLogout } from "@/src/utils/api/auth/logout";
+import { POSTChangePassword } from "@/src/utils/api/auth/password";
 
 interface IFormField {
   autoComplete: string;

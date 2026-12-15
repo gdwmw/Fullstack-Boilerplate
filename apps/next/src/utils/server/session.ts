@@ -3,7 +3,7 @@
 import { IFilesModel } from "@repo/types";
 import { getServerSession, Session, User } from "next-auth";
 
-import { options } from "@/configs/authentication";
+import { options } from "@/configs/auth";
 
 type T = keyof User;
 

@@ -5,7 +5,7 @@ import { signOut } from "next-auth/react";
 import { FC, ReactElement, useState } from "react";
 
 import { ExampleA, IExampleA } from "@/src/components/elements/example/A/ExampleA";
-import { POSTLogout } from "@/src/utils/api/authentication/logout";
+import { POSTLogout } from "@/src/utils/api/auth/logout";
 
 export const LogoutButton: FC<IExampleA> = (props): ReactElement => {
   const [loading, setLoading] = useState(false);

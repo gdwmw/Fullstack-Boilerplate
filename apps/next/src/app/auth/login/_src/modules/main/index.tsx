@@ -161,7 +161,7 @@ export const Main: FC = (): ReactElement => {
               size: "sm",
               variant: "ghost",
             })}
-            href="/authentication/register"
+            href="/auth/register"
             onClick={(e) => {
               if (loginMutation.isPending) {
                 e.preventDefault();

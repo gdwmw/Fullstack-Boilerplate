@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary, QueryClient } from "@tanstack/react-query";
 import { FC, ReactElement } from "react";
 
-import { GETMe } from "@/src/utils/api/authentication/me";
+import { GETMe } from "@/src/utils/api/auth/me";
 import { isAccessTokenFresh } from "@/src/utils/isAccessTokenFresh";
 import { getAllSession } from "@/src/utils/server/session";
 

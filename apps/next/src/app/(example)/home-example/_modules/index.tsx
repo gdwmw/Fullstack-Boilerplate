@@ -76,11 +76,11 @@ export const HomeModules: FC = async (): Promise<ReactElement> => {
               sm:grid-cols-2
             "
           >
-            <Link className={ExampleATWM({ className: "w-full", color: "black", size: "md", variant: "solid" })} href="/authentication/login">
+            <Link className={ExampleATWM({ className: "w-full", color: "black", size: "md", variant: "solid" })} href="/auth/login">
               Sign In
             </Link>
 
-            <Link className={ExampleATWM({ className: "w-full", color: "blue", size: "md", variant: "outline" })} href="/authentication/register">
+            <Link className={ExampleATWM({ className: "w-full", color: "blue", size: "md", variant: "outline" })} href="/auth/register">
               Create Account
             </Link>
           </div>

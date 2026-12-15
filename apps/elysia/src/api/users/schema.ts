@@ -10,7 +10,11 @@ const commonSchema = z.object({
     .uuid({ message: schemaMessage.string.uuid("image id") })
     .nullable()
     .optional(),
-  name: z.string().min(3, { message: schemaMessage.string.min("name", 3) }),
+  name: z
+    .string()
+    .trim()
+    .min(3, { message: schemaMessage.string.min("name", 3) })
+    .regex(/^[a-zA-Z ]+$/, { message: schemaMessage.string.format("name", "letters and spaces") }),
   phone: z.string().min(10, { message: schemaMessage.string.min("phone", 10) }),
   role: z.enum(["user", "admin"], { message: schemaMessage.string.enum("role") }).optional(),
   username: z.string().min(4, { message: schemaMessage.string.min("username", 4) }),

@@ -23,7 +23,7 @@ const TEMP_PASSWORD = "Playwright*456";
 const STORAGE_STATE_PATH = "playwright/.auth/user.json";
 
 const register = async (page: Page): Promise<void> => {
-  await page.goto("/authentication/register");
+  await page.goto("/auth/register");
   await page.locator('input[name="name"]').fill(CREDENTIALS.name);
   await page.locator('input[name="username"]').fill(CREDENTIALS.username);
   await page.locator('input[name="email"]').fill(CREDENTIALS.email);
@@ -33,17 +33,17 @@ const register = async (page: Page): Promise<void> => {
   await page.getByRole("button", { name: "Create Account" }).click();
 
   await Promise.race([
-    page.waitForURL((url) => url.pathname === "/authentication/login"),
+    page.waitForURL((url) => url.pathname === "/auth/login"),
     page.locator("span.text-red-600").filter({ hasText: /\S/ }).waitFor(),
   ]);
 
-  if (new URL(page.url()).pathname !== "/authentication/login") {
-    await page.goto("/authentication/login");
+  if (new URL(page.url()).pathname !== "/auth/login") {
+    await page.goto("/auth/login");
   }
 };
 
 const login = async (page: Page, password: string = CREDENTIALS.password, identifier: string = CREDENTIALS.username): Promise<void> => {
-  await page.goto("/authentication/login");
+  await page.goto("/auth/login");
   await page.locator('input[name="identifier"]').fill(identifier);
   await page.locator('input[name="password"]').fill(password);
   await page.getByRole("button", { name: "Sign In" }).click();
@@ -78,19 +78,19 @@ const changePassword = async (page: Page, oldPassword: string, newPassword: stri
   await page.waitForURL((url) => !url.pathname.startsWith("/password"));
 };
 
-test.describe("authentication", () => {
+test.describe("auth", () => {
   test.describe.configure({ mode: "serial" });
 
   test("unauthenticated user cannot access protected pages", async ({ page }) => {
     for (const path of PROTECTED_PATHS_DATA) {
       await page.goto(path);
-      await expect(page).toHaveURL(/\/authentication\/login/);
+      await expect(page).toHaveURL(/\/auth\/login/);
     }
   });
 
   test("register", async ({ page }) => {
     await register(page);
-    await expect(page).toHaveURL("/authentication/login");
+    await expect(page).toHaveURL("/auth/login");
   });
 
   test("login", async ({ page }) => {
@@ -144,7 +144,7 @@ test.describe("authentication", () => {
       ]);
 
       await page.goto("/profile");
-      await expect(page).toHaveURL(/\/authentication\/login/);
+      await expect(page).toHaveURL(/\/auth\/login/);
     });
   });
 });

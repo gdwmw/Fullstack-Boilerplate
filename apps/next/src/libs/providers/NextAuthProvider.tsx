@@ -6,7 +6,7 @@ import { SessionProvider, signOut, useSession } from "next-auth/react";
 import { FC, PropsWithChildren, ReactElement, useEffect } from "react";
 
 import { clientEnv } from "@/src/environments/env.client";
-import { POSTRefresh } from "@/src/utils/api/authentication/refresh";
+import { POSTRefresh } from "@/src/utils/api/auth/refresh";
 
 const ACCESS_TOKEN_EXPIRES_IN = clientEnv.NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN;
 const REFRESH_BUFFER_MS = clientEnv.NEXT_PUBLIC_REFRESH_BUFFER_MS;

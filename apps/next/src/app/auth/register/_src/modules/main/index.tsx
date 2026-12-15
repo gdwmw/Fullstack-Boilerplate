@@ -17,7 +17,7 @@ import { ExampleInput } from "@/src/components/elements/example/C/ExampleInput";
 import { Container } from "@/src/components/templates/Container";
 import { Header } from "@/src/components/templates/Header";
 import { SubmitButton } from "@/src/components/templates/SubmitButton";
-import { POSTRegister } from "@/src/utils/api/authentication/register";
+import { POSTRegister } from "@/src/utils/api/auth/register";
 import { inputValidations } from "@/src/utils/inputValidations";
 
 interface IFormField {
@@ -113,7 +113,7 @@ export const Main: FC = (): ReactElement => {
     },
     onSuccess: () => {
       logTemplate.SUCCESS("registered!", "auth/register");
-      router.push("/authentication/login");
+      router.push("/auth/login");
       reset();
     },
   });
@@ -207,7 +207,7 @@ export const Main: FC = (): ReactElement => {
               size: "sm",
               variant: "ghost",
             })}
-            href="/authentication/login"
+            href="/auth/login"
             onClick={(e) => {
               if (registerMutation.isPending) {
                 e.preventDefault();

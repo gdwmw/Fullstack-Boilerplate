@@ -25,7 +25,8 @@ export const registerSchema = z.object({
   name: z
     .string()
     .trim()
-    .min(3, { message: schemaMessage.string.min("name", 3) }),
+    .min(3, { message: schemaMessage.string.min("name", 3) })
+    .regex(/^[a-zA-Z ]+$/, { message: schemaMessage.string.format("name", "letters and spaces") }),
   password: passwordPolicySchema("password"),
   phone: z
     .string()

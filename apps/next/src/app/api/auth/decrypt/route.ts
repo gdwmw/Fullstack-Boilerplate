@@ -2,7 +2,7 @@ import { ironDecrypt } from "@repo/utils";
 import { getServerSession } from "next-auth";
 import { NextRequest, NextResponse } from "next/server";
 
-import { options } from "@/configs/authentication";
+import { options } from "@/configs/auth";
 import { serverEnv } from "@/src/environments/env.server";
 
 export const POST = async (request: NextRequest): Promise<NextResponse> => {

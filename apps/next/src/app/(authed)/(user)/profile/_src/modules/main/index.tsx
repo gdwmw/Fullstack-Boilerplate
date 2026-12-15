@@ -18,7 +18,7 @@ import { Header } from "@/src/components/templates/Header";
 import { SubmitButton } from "@/src/components/templates/SubmitButton";
 import { clientEnv } from "@/src/environments/env.client";
 import { twm } from "@/src/libs/twm";
-import { GETMe } from "@/src/utils/api/authentication/me";
+import { GETMe } from "@/src/utils/api/auth/me";
 import { DELETEUpload, POSTUpload } from "@/src/utils/api/upload";
 import { PUTUsers } from "@/src/utils/api/users";
 import { inputValidations } from "@/src/utils/inputValidations";

@@ -1,6 +1,6 @@
 import { ISuccessResponse } from "@repo/types";
 
-import { IUsersModel } from "./authentication/types";
+import { IUsersModel } from "./auth/types";
 import { deleteApi, getApi, putApi, TQueryParams } from "./base";
 
 export interface IUserUpdatePayload extends Omit<IUsersModel, "createdAt" | "id" | "image" | "imageId" | "role" | "updatedAt"> {
