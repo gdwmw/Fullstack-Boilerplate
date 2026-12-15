@@ -219,9 +219,18 @@ export const Main: FC = (): ReactElement => {
       <Header description="Manage your personal information and profile photo." label="Account Profile" />
 
       <form className="flex w-full min-w-0 flex-col gap-5" onSubmit={handleSubmit(onSubmit)}>
-        <div className="flex w-full min-w-0 flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center sm:flex-row sm:text-left dark:border-gray-600 dark:bg-gray-700">
+        <div
+          className="
+            flex w-full min-w-0 flex-col items-center gap-4 rounded-xl border border-gray-200 bg-gray-100 p-4 text-center
+            sm:flex-row sm:text-left
+            dark:border-gray-600 dark:bg-gray-700
+          "
+        >
           <Avatar
-            className="min-h-20 min-w-20 sm:min-h-24 sm:min-w-24"
+            className="
+              min-h-20 min-w-20
+              sm:min-h-24 sm:min-w-24
+            "
             placeholder={previewImage ? null : meQuery.data?.image?.placeholder}
             previewSrc={meQuery.data?.image?.url ? `${API_URL}${meQuery.data.image.url}` : undefined}
             size="lg"
@@ -229,14 +238,31 @@ export const Main: FC = (): ReactElement => {
           />
 
           <div className="w-full min-w-0 flex-1 space-y-1">
-            <p className="truncate text-sm font-bold sm:text-base">{meQuery.data?.name || "Your Account"}</p>
-            <p className="truncate text-xs text-gray-500 dark:text-gray-300">
+            <p
+              className="
+                truncate text-sm font-bold
+                sm:text-base
+              "
+            >
+              {meQuery.data?.name || "Your Account"}
+            </p>
+            <p
+              className="
+                truncate text-xs text-gray-500
+                dark:text-gray-300
+              "
+            >
               {session.data?.user?.username} • {session.data?.user?.email}{" "}
             </p>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div
+          className="
+            grid grid-cols-1 gap-3
+            sm:grid-cols-2
+          "
+        >
           {FORM_FIELDS_DATA.map((dt) => (
             <div className={twm(dt.name === "image" && "sm:col-span-2")} key={dt.name}>
               <ExampleInput
@@ -258,7 +284,13 @@ export const Main: FC = (): ReactElement => {
 
         {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
 
-        <div className="flex flex-col-reverse gap-3 border-t border-gray-200 pt-4 sm:flex-row sm:items-center sm:justify-between dark:border-gray-600">
+        <div
+          className="
+            flex flex-col-reverse gap-3 border-t border-gray-200 pt-4
+            sm:flex-row sm:items-center sm:justify-between
+            dark:border-gray-600
+          "
+        >
           <Link
             className={ExampleATWM({
               className: "w-full sm:w-fit",
@@ -278,7 +310,10 @@ export const Main: FC = (): ReactElement => {
           </Link>
 
           <SubmitButton
-            className="w-full sm:w-auto"
+            className="
+              w-full
+              sm:w-auto
+            "
             color="black"
             disabled={updateProfileMutation.isPending}
             label={updateProfileMutation.isPending ? "Saving…" : "Save Changes"}

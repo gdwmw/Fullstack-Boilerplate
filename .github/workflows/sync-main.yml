@@ -1,9 +1,9 @@
-name: Sync Development Branch to Main Branch
+name: Sync gdwmw Branch to Main Branch
 
 on:
   push:
     branches:
-      - development
+      - gdwmw
 
 permissions:
   contents: write
@@ -12,10 +12,10 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Development
+      - name: Checkout gdwmw
         uses: actions/checkout@v3
         with:
-          ref: development
+          ref: gdwmw
 
       - name: Set Git identity
         run: |

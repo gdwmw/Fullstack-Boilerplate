@@ -20,27 +20,27 @@ export interface IExampleResponse extends IExampleCreatePayload {}
 
 const label = "example";
 
-export const GETExample = async ({ query }: { query?: TQueryParams }): Promise<ISuccessResponse<IExampleResponse[]>> =>
+export const GETExample = ({ query }: { query?: TQueryParams }): Promise<ISuccessResponse<IExampleResponse[]>> =>
   getApi<IExampleResponse[]>({
     endpoint: "/examples",
     label,
     query,
   });
 
-export const GETExampleById = async ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IExampleResponse>> =>
+export const GETExampleById = ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IExampleResponse>> =>
   getApi<IExampleResponse>({
     endpoint: `/examples/${param.id}`,
     label,
   });
 
-export const POSTExample = async ({ payload }: { payload: IExampleCreatePayload }): Promise<ISuccessResponse<IExampleResponse>> =>
+export const POSTExample = ({ payload }: { payload: IExampleCreatePayload }): Promise<ISuccessResponse<IExampleResponse>> =>
   postApi<IExampleResponse>({
     endpoint: "/examples",
     label,
     payload,
   });
 
-export const PUTExample = async ({
+export const PUTExample = ({
   param,
   payload,
 }: {
@@ -53,7 +53,7 @@ export const PUTExample = async ({
     payload,
   });
 
-export const PATCHExample = async ({
+export const PATCHExample = ({
   param,
   payload,
 }: {
@@ -66,7 +66,7 @@ export const PATCHExample = async ({
     payload,
   });
 
-export const DELETEExample = async ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IExampleResponse>> =>
+export const DELETEExample = ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IExampleResponse>> =>
   deleteApi<IExampleResponse>({
     endpoint: `/examples/${param.id}`,
     label,

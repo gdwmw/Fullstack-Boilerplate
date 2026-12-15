@@ -14,5 +14,10 @@
   "editor.guides.bracketPairs": "active",
   "highlight-matching-tag.highlightSelfClosing": true,
   "highlight-matching-tag.highlightFromContent": true,
-  "tailwindCSS.experimental.classRegex": [["twm\\(([^)]*)\\)", "[\"'`]([^\"'`]*).*?[\"'`]"], "(?<=:\\s*)[\"'`]([^\"'`]+)[\"'`]"]
+  "tailwindCSS.classFunctions": ["twm"],
+  "tailwindCSS.classAttributes": ["class", "ngClass", "class:list", "[\\w$]*classname[\\w$]*"],
+  "tailwindCSS.experimental.classRegex": [
+    "(?<=[?:]\\s*)[\"'`]([^\"'`]+)[\"'`]",
+    "\\b(?:const|let|var)\\s+[\\w$]*(?:[cC][lL][aA][sS][sS][nN][aA][mM][eE]|[tT][wW][mM])[\\w$]*\\s*=\\s*[\"'`]([^\"'`]+)[\"'`]"
+  ]
 }

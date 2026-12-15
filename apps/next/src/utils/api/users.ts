@@ -10,27 +10,27 @@ export interface IUserUpdatePayload extends Omit<IUsersModel, "createdAt" | "id"
 
 const label = "users";
 
-export const GETUsers = async ({ query }: { query?: TQueryParams }): Promise<ISuccessResponse<IUsersModel[]>> =>
+export const GETUsers = ({ query }: { query?: TQueryParams }): Promise<ISuccessResponse<IUsersModel[]>> =>
   getApi<IUsersModel[]>({
     endpoint: "/users",
     label,
     query,
   });
 
-export const GETUsersById = async ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IUsersModel>> =>
+export const GETUsersById = ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IUsersModel>> =>
   getApi<IUsersModel>({
     endpoint: `/users/${param.id}`,
     label,
   });
 
-export const PUTUsers = async ({ param, payload }: { param: { id: string }; payload: IUserUpdatePayload }): Promise<ISuccessResponse<IUsersModel>> =>
+export const PUTUsers = ({ param, payload }: { param: { id: string }; payload: IUserUpdatePayload }): Promise<ISuccessResponse<IUsersModel>> =>
   putApi<IUsersModel>({
     endpoint: `/users/${param.id}`,
     label,
     payload,
   });
 
-export const DELETEUsers = async ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IUsersModel>> =>
+export const DELETEUsers = ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IUsersModel>> =>
   deleteApi<IUsersModel>({
     endpoint: `/users/${param.id}`,
     label,

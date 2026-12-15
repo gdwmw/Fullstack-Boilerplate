@@ -1,109 +1,97 @@
+import pluginNext from "@next/eslint-plugin-next";
 import pluginQuery from "@tanstack/eslint-plugin-query";
-import nextVitals from "eslint-config-next/core-web-vitals";
-import nextTs from "eslint-config-next/typescript";
 import eslintPluginBetterTailwindcss from "eslint-plugin-better-tailwindcss";
 import reactPlugin from "eslint-plugin-react";
+import pluginReactHooks from "eslint-plugin-react-hooks";
 import storybook from "eslint-plugin-storybook";
-import { defineConfig, globalIgnores } from "eslint/config";
+import { globalIgnores } from "eslint/config";
+import globals from "globals";
 
 import { baseConfig } from "./base.js";
 
-export const nextConfig = defineConfig([
-  ...nextVitals,
-  ...nextTs,
-  reactPlugin.configs.flat.recommended,
-  ...pluginQuery.configs["flat/recommended"],
-  ...storybook.configs["flat/recommended"],
+// ------------------------------------------------------------------
+
+const CLASSNAME_PATTERN = "[cC][lL][aA][sS][sS][nN][aA][mM][eE]";
+
+const CLASSNAME_TARGET = `:matches(JSXAttribute[name.name=/${CLASSNAME_PATTERN}/] > JSXExpressionContainer, Property[key.name=/${CLASSNAME_PATTERN}/], Property[key.value=/${CLASSNAME_PATTERN}/], JSXAttribute[name.name=/${CLASSNAME_PATTERN}/] Property)`;
+
+const RESTRICTED_CLASSNAME = Object.entries({
+  ".join()": 'CallExpression[callee.property.name="join"]',
+  "conditional expression": "ConditionalExpression",
+  "logical expression": "LogicalExpression",
+  "string concatenation": 'BinaryExpression[operator="+"]',
+  "template literal": "TemplateLiteral",
+}).map(([name, node]) => ({
+  message: `avoid ${name} in className; use twm(...)`,
+  selector: `${CLASSNAME_TARGET} > ${node}`,
+}));
+
+// ------------------------------------------------------------------
+
+/**
+ * A custom ESLint configuration for libraries that use Next.js.
+ *
+ * @type {import("eslint").Linter.Config[]}
+ * */
+export const nextConfig = [
   ...baseConfig,
   globalIgnores([
     ".next/**",
     "out/**",
     "build/**",
     "next-env.d.ts",
-    ".commitlintrc.cjs",
-    "node_modules/**",
-    "!.storybook",
+    ".turbo/**",
+    ".storybook/**",
     "storybook-static/**",
-    "coverage/**",
-    "dist/**",
-    "test-results/**",
     "playwright-report/**",
-    "blob-report/**",
-    "playwright/.cache/**",
-    "playwright/.auth/**",
-    "playwright.config.ts",
+    "test-results/**",
   ]),
   {
+    languageOptions: {
+      globals: {
+        ...globals.browser,
+        ...globals.serviceworker,
+      },
+    },
+  },
+  {
     plugins: {
-      "better-tailwindcss": eslintPluginBetterTailwindcss,
+      "@next/next": pluginNext,
     },
     rules: {
-      "@tanstack/query/mutation-property-order": "off",
-      "better-tailwindcss/enforce-consistent-important-position": ["warn", { position: "recommended" }],
-      "better-tailwindcss/enforce-consistent-variable-syntax": ["warn", { syntax: "shorthand" }],
-      "better-tailwindcss/enforce-shorthand-classes": ["warn"],
-      "better-tailwindcss/no-deprecated-classes": ["warn"],
-      "better-tailwindcss/no-duplicate-classes": ["warn"],
-      "better-tailwindcss/no-unknown-classes": [
-        "warn",
-        {
-          ignore: ["font-inter", "font-geistMono", "font-geistSans", "font-roboto"],
-        },
-      ],
-      "better-tailwindcss/no-unnecessary-whitespace": ["warn"],
+      ...pluginNext.configs.recommended.rules,
+      ...pluginNext.configs["core-web-vitals"].rules,
+    },
+  },
+  pluginReactHooks.configs.flat.recommended,
+  reactPlugin.configs.flat.recommended,
+  reactPlugin.configs.flat["jsx-runtime"],
+  eslintPluginBetterTailwindcss.configs.recommended,
+  ...pluginQuery.configs["flat/recommended"],
+  ...storybook.configs["flat/recommended"],
+  {
+    rules: {
       curly: ["warn"],
-      "no-restricted-syntax": [
-        "warn",
-        {
-          message: "avoid template literal for className; use twm(...)",
-          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > TemplateLiteral',
-        },
-        {
-          message: "avoid template literal for className; use twm(...)",
-          selector: 'Property[key.name="className"] > TemplateLiteral',
-        },
-        {
-          message: 'avoid .join(" ") for className; use twm(...)',
-          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > CallExpression[callee.property.name="join"]',
-        },
-        {
-          message: 'avoid .join(" ") for className; use twm(...)',
-          selector: 'Property[key.name="className"] > CallExpression[callee.property.name="join"]',
-        },
-        {
-          message: "avoid conditional expression in className; use twm(...)",
-          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > ConditionalExpression',
-        },
-        {
-          message: "avoid conditional expression in className; use twm(...)",
-          selector: 'Property[key.name="className"] > ConditionalExpression',
-        },
-        {
-          message: "avoid conditional expression in className; use twm(...)",
-          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > ObjectExpression > Property > ConditionalExpression',
-        },
-        {
-          message: "avoid logical expression in className; use twm(...)",
-          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > LogicalExpression',
-        },
-        {
-          message: "avoid logical expression in className; use twm(...)",
-          selector: 'Property[key.name="className"] > LogicalExpression',
-        },
-        {
-          message: "avoid logical expression in className; use twm(...)",
-          selector: 'JSXAttribute[name.name="className"] > JSXExpressionContainer > ObjectExpression > Property > LogicalExpression',
-        },
-      ],
-      "react/display-name": "warn",
+    },
+  },
+  {
+    rules: {
       "react/jsx-fragments": "warn",
-      "react/jsx-no-undef": "warn",
       "react/jsx-no-useless-fragment": "warn",
-      "react/no-children-prop": "warn",
       "react/no-danger": "warn",
       "react/no-unstable-nested-components": "warn",
       "react/no-unused-prop-types": "warn",
-      "react/react-in-jsx-scope": "off",
+      "react/prop-types": "off",
+    },
+  },
+  {
+    rules: {
+      "better-tailwindcss/enforce-consistent-important-position": ["warn", { position: "recommended" }],
+      "better-tailwindcss/enforce-consistent-line-wrapping": ["warn", { printWidth: 150 }],
+      "better-tailwindcss/enforce-consistent-variable-syntax": ["warn", { syntax: "shorthand" }],
+      "better-tailwindcss/enforce-shorthand-classes": ["warn"],
+      "better-tailwindcss/no-unknown-classes": ["warn"],
+      "no-restricted-syntax": ["warn", ...RESTRICTED_CLASSNAME],
     },
     settings: {
       "better-tailwindcss": {
@@ -111,10 +99,10 @@ export const nextConfig = defineConfig([
         entryPoint: "src/app/globals.css",
         variables: [
           [".*TWM", [{ match: "strings" }, { match: "objectValues" }]],
-          [".*CLASSNAME", [{ match: "strings" }, { match: "objectValues" }]],
-          [".*ClassName", [{ match: "strings" }, { match: "objectValues" }]],
+          [`.*${CLASSNAME_PATTERN}.*`, [{ match: "strings" }, { match: "objectValues" }]],
         ],
       },
+      react: { version: "19" },
     },
   },
-]);
+];

@@ -1,37 +1,61 @@
 # Dependencies
 **/node_modules
 
-# Build outputs
+# Build outputs & caches
 **/.next
 **/dist
 **/out
 **/build
 **/storybook-static
-.turbo
+**/.turbo
+**/.cache
+**/.eslintcache
+**/*.tsbuildinfo
+**/next-env.d.ts
 
-# Tests / coverage
+# Tests / coverage / reports
 **/coverage
+**/playwright-report
+**/test-results
 
-# Env files (never bake secrets into images)
+# Env files & secrets (never bake into images)
 **/.env
 **/.env.*
-!**/.env.example
+*.pem
+*.key
 
 # Git / CI
 .git
 .github
 .husky
 
+# Docs / tooling metadata
+README.md
+LICENSE
+AGENTS.md
+**/AGENTS.md
+commitlint.config.js
+.lintstagedrc
+**/.prettier*
+.agents
+.devin
+.claude
+graphify-out
+skills-lock.json
+todo.md
+
+# Docker files themselves
+compose*.y*ml
+**/Dockerfile*
+**/.dockerignore
+
 # Editor / OS
 .vscode
+.idea
 .DS_Store
-*.pem
 
-# Logs & caches
+# Logs
 **/*.log
-**/*.tsbuildinfo
-.eslintcache
-**/next-env.d.ts
 
 # Prisma generated client (regenerated inside the image)
 apps/elysia/src/generated
@@ -40,5 +64,5 @@ apps/elysia/src/generated
 apps/elysia/uploads
 apps/elysia/backups
 
-# README screenshots (not needed inside images)
+# README screenshots
 public/project

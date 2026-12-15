@@ -1,6 +1,8 @@
 import { defineMain } from "@storybook/nextjs-vite/node";
+import tailwindcss from "@tailwindcss/vite";
 import { dirname } from "path";
 import { fileURLToPath } from "url";
+import tsconfigPaths from "vite-tsconfig-paths";
 
 /**
  * This function is used to resolve the absolute path of a package.
@@ -12,4 +14,8 @@ export default defineMain({
   framework: getAbsolutePath("@storybook/nextjs-vite"),
   staticDirs: ["../public"],
   stories: ["../src/**/*.stories.@(js|jsx|mjs|ts|tsx)"],
+  viteFinal: async (config) => {
+    config.plugins = [...(config.plugins ?? []), tsconfigPaths(), tailwindcss()];
+    return config;
+  },
 });

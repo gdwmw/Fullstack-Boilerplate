@@ -1,4 +1,5 @@
 import { USER_OMIT_FIELDS } from "@repo/types";
+import { describe, expect, it } from "vitest";
 
 describe("USER_OMIT_FIELDS", () => {
   it("should be an object", () => {

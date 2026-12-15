@@ -1,4 +1,17 @@
-# Agent Instructions
+<!-- BEGIN:turborepo-agent-rules -->
+
+# This is NOT the Turborepo you know
+
+Turborepo configuration, task behavior, and CLI commands can vary between installed versions and may differ from your training data. Resolve the `turbo` package from this file's directory or relevant workspace; in monorepos, it may not be visible from the repository root. For example, run `node -p "require.resolve('turbo/package.json')"` from a workspace that depends on `turbo`.
+
+Read `docs/README.md` inside that installed package first, then read the relevant pages from its `docs/` directory before changing Turborepo configuration or commands. Heed deprecation notices. These bundled docs match the installed package version and are available without network access.
+
+This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
+<!-- END:turborepo-agent-rules -->
+
+<!-- BEGIN:my-agent-instructions -->
+
+# My Agent Instructions
 
 ## Workflow
 
@@ -214,15 +227,15 @@
   <div className={["flex w-16 shrink-0", STATUS_COLOR[dt.status]].join(" ")} />
   ```
 
-- Do not add `aria-*` attributes. Prefer appropriate semantic HTML elements and follow existing UI patterns.
+- Do not add `aria-*` attributes. Prefer appropriate semantic HTML elements.
 
 ## Safety and lint
 
 - Avoid non-null statements (`!`) unless their existence is guaranteed and the reason is clear.
-- Don't disable lint rules without a specific reason.
 
 ## Verification and final report
 
-- Run the relevant checks (lint, type-check) for the files or behavior you changed. If a check cannot be run, say so.
-- Before finishing, compare the change against the closest existing examples you found at the start.
-- In the final response, report any relevant inconsistencies found in existing or changed code. Distinguish pre-existing issues from issues introduced by this change, and state whether each was fixed or left untouched.
+- Run the relevant checks (lint:fix, check-types) for the files or behavior you changed. If a check cannot be run, say so.
+- In the final response, report any relevant inconsistencies found in existing or changed code.
+
+<!-- END:my-agent-instructions -->

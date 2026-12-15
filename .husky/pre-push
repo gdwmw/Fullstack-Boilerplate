@@ -1,5 +1,5 @@
-pnpm lint
-pnpm check-types
-pnpm vitest:run
-pnpm storybook:build
-pnpm build
+bun run lint
+bun run check-types
+bun run vitest:run
+bun run storybook:build
+bun run build

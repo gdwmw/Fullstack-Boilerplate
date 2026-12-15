@@ -67,7 +67,10 @@ export const Avatar: FC<IAvatar> = (props): ReactElement => {
   const avatar = props.src ? (
     <div
       className={twm(
-        "relative aspect-square size-fit overflow-hidden rounded-full border border-gray-400 bg-gray-200 dark:border-gray-200 dark:bg-gray-700",
+        `
+          relative aspect-square size-fit overflow-hidden rounded-full border border-gray-400 bg-gray-200
+          dark:border-gray-200 dark:bg-gray-700
+        `,
         container,
         props.className,
       )}
@@ -85,12 +88,21 @@ export const Avatar: FC<IAvatar> = (props): ReactElement => {
   ) : (
     <div
       className={twm(
-        "flex aspect-square size-fit items-center justify-center rounded-full border border-gray-400 bg-gray-200 dark:border-gray-200 dark:bg-gray-700",
+        `
+          flex aspect-square size-fit items-center justify-center rounded-full border border-gray-400 bg-gray-200
+          dark:border-gray-200 dark:bg-gray-700
+        `,
         container,
         props.className,
       )}
     >
-      <User className="text-gray-400 dark:text-gray-200" size={props.iconSize ? props.iconSize : icon} />
+      <User
+        className="
+          text-gray-400
+          dark:text-gray-200
+        "
+        size={props.iconSize ? props.iconSize : icon}
+      />
     </div>
   );
 

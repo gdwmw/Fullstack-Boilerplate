@@ -16,7 +16,10 @@ interface I extends Omit<TextareaAutosizeProps, "className" | "color">, Omit<IEx
 
 const ExampleTextareaAutoSizeTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
   twm(
-    "max-h-56 min-h-28 w-full resize-y rounded-xs bg-transparent p-1 text-sm leading-relaxed outline-hidden disabled:cursor-not-allowed",
+    `
+      max-h-56 min-h-28 w-full resize-y rounded-xs bg-transparent p-1 text-sm/relaxed outline-hidden
+      disabled:cursor-not-allowed
+    `,
     disabled && "text-gray-400",
     className?.textarea,
   );

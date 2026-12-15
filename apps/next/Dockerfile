@@ -1,34 +1,41 @@
 # syntax=docker/dockerfile:1
 
-FROM node:24-slim AS base
+ARG BUN_VERSION=1.4.5-slim
+ARG TURBO_VERSION=2.11.14
 
-ENV PNPM_HOME="/pnpm"
-ENV PATH="$PNPM_HOME:$PATH"
+# ------------------------------------------------------------------
+# Base: shared Bun runtime for every stage (pulled once, layers shared)
+# ------------------------------------------------------------------
+FROM oven/bun:${BUN_VERSION} AS bun-runtime
+
+ENV BUN_INSTALL=/usr/local
+WORKDIR /app
+
+# ------------------------------------------------------------------
+# Stage 1: Prune the monorepo down to next + its workspace deps
+# ------------------------------------------------------------------
+FROM bun-runtime AS pruner
+ARG TURBO_VERSION
+
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun add -g "turbo@${TURBO_VERSION}"
+
+COPY . .
+RUN bun --bun /usr/local/bin/turbo prune next --docker
+
+# ------------------------------------------------------------------
+# Stage 2: Install dependencies and build the standalone Next.js output
+# ------------------------------------------------------------------
+FROM bun-runtime AS builder
+
 ENV NEXT_TELEMETRY_DISABLED=1
 
-RUN corepack enable && corepack prepare pnpm@12.26.0 --activate
-
-# -----------------------------------------------------------------------------
-
-FROM base AS pruner
-
-RUN npm install -g turbo@2.11.13
-
-WORKDIR /app
-COPY . .
-RUN turbo prune next --docker
-
-# -----------------------------------------------------------------------------
-
-FROM base AS builder
-
-WORKDIR /app
-
 COPY --from=pruner /app/out/json/ .
-RUN pnpm install --frozen-lockfile
+RUN --mount=type=cache,target=/root/.bun/install/cache \
+    bun install --frozen-lockfile
 
 COPY --from=pruner /app/out/full/ .
-COPY --from=pruner /app/tsconfig.base.json ./tsconfig.base.json
+COPY --from=pruner /app/packages/tsconfig.base.json ./packages/tsconfig.base.json
 
 ARG NEXT_PUBLIC_BASE_API_URL
 ARG NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN=15m
@@ -40,34 +47,36 @@ ENV NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN=$NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN
 ENV NEXT_PUBLIC_REFRESH_BUFFER_MS=$NEXT_PUBLIC_REFRESH_BUFFER_MS
 ENV NEXT_PUBLIC_DEBUG_MODE=$NEXT_PUBLIC_DEBUG_MODE
 
-# Inline build-time placeholders satisfy env.server.ts (imported in layout.tsx)
-# during `next build` without baking runtime secrets into the final image.
-RUN NEXTAUTH_URL="http://localhost:3000" \
+# NEXT_PUBLIC_* values are inlined into the client bundle at build time, so
+# each environment needs its own image build. Runtime secrets are NOT baked
+# in — inline placeholders only satisfy env validation during `next build`.
+RUN --mount=type=cache,target=/app/apps/next/.next/cache \
+    if [ -z "$NEXT_PUBLIC_BASE_API_URL" ]; then echo "ERROR: NEXT_PUBLIC_BASE_API_URL build arg is required" >&2; exit 1; fi && \
+    NEXTAUTH_URL="http://localhost:3000" \
     NEXTAUTH_SECRET="build-time-placeholder-secret-min-32-chars" \
     REFRESH_TOKEN_SECRET="build-time-placeholder-secret-min-32-chars" \
     NEXTAUTH_SESSION_EXPIRES_IN="7d" \
-    pnpm --filter next build
+    bun --bun --filter next build
 
-# -----------------------------------------------------------------------------
-
-FROM node:24-slim AS runner
-
-WORKDIR /app
+# ------------------------------------------------------------------
+# Stage 3: Standalone production runtime — Bun only, no Node.js
+# ------------------------------------------------------------------
+FROM bun-runtime AS runner
 
 ENV NODE_ENV=production
 ENV NEXT_TELEMETRY_DISABLED=1
 ENV HOSTNAME="0.0.0.0"
 ENV PORT=3000
 
-RUN addgroup --system --gid 1001 nodejs && \
-    adduser --system --uid 1001 nextjs
+COPY --from=builder --chown=bun:bun /app/apps/next/.next/standalone ./
+COPY --from=builder --chown=bun:bun /app/apps/next/.next/static ./apps/next/.next/static
+COPY --from=builder --chown=bun:bun /app/apps/next/public ./apps/next/public
 
-COPY --from=builder --chown=nextjs:nodejs /app/apps/next/.next/standalone ./
-COPY --from=builder --chown=nextjs:nodejs /app/apps/next/.next/static ./apps/next/.next/static
-COPY --from=builder --chown=nextjs:nodejs /app/apps/next/public ./apps/next/public
-
-USER nextjs
+USER bun
 
 EXPOSE 3000
 
-CMD ["node", "apps/next/server.js"]
+HEALTHCHECK --interval=15s --timeout=5s --retries=3 --start-period=15s \
+    CMD bun -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3000), { signal: AbortSignal.timeout(4000) }).then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+
+CMD ["bun", "apps/next/server.js"]

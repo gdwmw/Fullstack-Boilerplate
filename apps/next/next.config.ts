@@ -22,6 +22,14 @@ const nextConfig: NextConfig = {
     ],
   },
   output: "standalone",
+  turbopack: {
+    rules: {
+      "*.css": {
+        as: "*.css",
+        loaders: ["@tailwindcss/turbopack"],
+      },
+    },
+  },
 };
 
 export default nextConfig;

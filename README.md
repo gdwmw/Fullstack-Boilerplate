@@ -33,7 +33,6 @@ This monorepo is a fullstack starter kit based on Turborepo, consisting of:
 Make sure the following are installed:
 
 - 🟢 Node.js
-- 📦 pnpm
 - ⚡ Bun
 - 🐘 PostgreSQL
 - 🔴 Redis
@@ -53,16 +52,16 @@ cd Fullstack-Boilerplate
 2. **Install dependencies**
 
 ```bash
-pnpm install
+bun install
 ```
 
 3. **Prepare environment files & generate Prisma client**
 
 ```bash
-pnpm ready
+bun run ready
 ```
 
-> `pnpm ready` runs `cpenv` (copies `.env.example` → `.env` in every app) then `generate` (Prisma client). **Careful:** `cpenv` overwrites existing `.env` files.
+> `bun run ready` runs `cpenv` (copies `.env.example` → `.env` in every app) then `generate` (Prisma client). **Careful:** `cpenv` overwrites existing `.env` files.
 
 4. **Configure `.env`**
 
@@ -74,7 +73,7 @@ Update at least:
 💡 Generate random secrets for JWT/tokens:
 
 ```bash
-pnpm base64
+bun run base64
 ```
 
 5. **Ensure services are running**
@@ -85,15 +84,15 @@ pnpm base64
 6. **Run database migrations**
 
 ```bash
-pnpm migrate
+bun run migrate
 ```
 
-> For production/deploy use `pnpm --filter elysia migrate:deploy` (non-interactive).
+> For production/deploy use `bun --filter elysia migrate:deploy` (non-interactive).
 
 7. **Run development mode**
 
 ```bash
-pnpm dev
+bun run dev
 ```
 
 8. **Access the application**
@@ -120,40 +119,40 @@ pnpm dev
 
 ### 🚀 Setup & Development
 
-- ⚙️ `pnpm ready` - first-time setup: create `.env` files + generate Prisma client
-- ▶️ `pnpm dev` - run all apps in development mode
-- 🏗️ `pnpm build` - build all apps/packages
-- 🌐 `pnpm start:next` - run Next.js production server directly
-- ⚙️ `pnpm start:elysia` - run Elysia.js production server directly
-- 📖 `pnpm storybook` - run Storybook dev server
-- 📦 `pnpm storybook:build` - build Storybook static site
-- 🌍 `pnpm storybook:start` - serve built Storybook static site
+- ⚙️ `bun run ready` - first-time setup: create `.env` files + generate Prisma client
+- ▶️ `bun run dev` - run all apps in development mode
+- 🏗️ `bun run build` - build all apps/packages
+- 🌐 `bun run start:next` - run Next.js production server directly
+- ⚙️ `bun run start:elysia` - run Elysia.js production server directly
+- 📖 `bun run storybook` - run Storybook dev server
+- 📦 `bun run storybook:build` - build Storybook static site
+- 🌍 `bun run storybook:start` - serve built Storybook static site
 
 ### 🗄️ Database (Prisma)
 
-- ⚙️ `pnpm generate` - generate Prisma client
-- 🗄️ `pnpm migrate` - run Prisma migrations (development)
-- 🚀 `pnpm migrate:deploy` - run Prisma migrations (production)
-- 🧽 `pnpm format` - format Prisma schema
-- ♻️ `pnpm reset` - reset database & re-run migrations
+- ⚙️ `bun run generate` - generate Prisma client
+- 🗄️ `bun run migrate` - run Prisma migrations (development)
+- 🚀 `bun run migrate:deploy` - run Prisma migrations (production)
+- 🧽 `bun run format` - format Prisma schema
+- ♻️ `bun run reset` - reset database & re-run migrations
 
 ### 🧪 Testing
 
-- 🧪 `pnpm playwright` - run E2E tests (Playwright)
-- 🧪 `pnpm playwright:ui` - run E2E tests (Playwright) with UI
-- 🧪 `pnpm vitest:run` - run unit tests (Vitest)
+- 🧪 `bun run playwright` - run E2E tests (Playwright)
+- 🧪 `bun run playwright:ui` - run E2E tests (Playwright) with UI
+- 🧪 `bun run vitest:run` - run unit tests (Vitest)
 
 ### 🔍 Quality Checks
 
-- 🔍 `pnpm check-types` - TypeScript type-check
-- 🧹 `pnpm lint` - lint the entire workspace
-- 🧹 `pnpm lint:fix` - lint & auto-fix the entire workspace
-- 🎨 `pnpm prettier` - format codebase
+- 🔍 `bun run check-types` - TypeScript type-check
+- 🧹 `bun run lint` - lint the entire workspace
+- 🧹 `bun run lint:fix` - lint & auto-fix the entire workspace
+- 🎨 `bun run prettier` - format codebase
 
 ### 🔑 Utilities
 
-- 🔑 `pnpm base64` - generate a random secret string
-- 💬 `pnpm commit` - commit with Commitizen (cz-git)
+- 🔑 `bun run base64` - generate a random secret string
+- 💬 `bun run commit` - commit with Commitizen (cz-git)
 
 ---
 
@@ -164,14 +163,14 @@ For production, use Turborepo for build orchestration, then run each app directl
 1. **Build all apps/packages**
 
 ```bash
-pnpm build
+bun run build
 ```
 
 2. **Run each app process directly**
 
 ```bash
-pnpm start:next
-pnpm start:elysia
+bun run start:next
+bun run start:elysia
 ```
 
 ---
@@ -210,7 +209,7 @@ docker run -p 3000:3000 --env-file apps/next/.env boilerplate-next
 
 ## 🧾 Commit Guideline
 
-This project uses Commitizen (`pnpm commit`).
+This project uses Commitizen (`bun run commit`).
 
 ---
 

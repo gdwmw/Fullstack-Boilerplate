@@ -13,6 +13,6 @@
     ".": "./src/index.ts"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*"
+    "@repo/eslint-config": "*"
   }
 }

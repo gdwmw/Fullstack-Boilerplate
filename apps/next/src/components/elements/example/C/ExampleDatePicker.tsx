@@ -20,7 +20,11 @@ interface I extends Omit<DatePickerProps, "className">, Omit<IExampleLabel, "chi
 
 const ExampleDatePickerTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
   twm(
-    "min-h-8 w-full rounded-xs bg-transparent px-1 py-0.5 text-sm outline-hidden disabled:cursor-not-allowed sm:min-h-9",
+    `
+      min-h-8 w-full rounded-xs bg-transparent px-1 py-0.5 text-sm outline-hidden
+      disabled:cursor-not-allowed
+      sm:min-h-9
+    `,
     disabled && "text-gray-400",
     className?.datepicker,
   );

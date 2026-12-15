@@ -21,7 +21,10 @@ const FieldsetTWM = ({ className, color, disabled, errorMessage }: Omit<IExample
   const isError = errorMessage && !disabled;
 
   return twm(
-    "group overflow-hidden rounded-lg border px-2.5 pb-2 dark:text-white",
+    `
+      group overflow-hidden rounded-lg border px-2.5 pb-2
+      dark:text-white
+    `,
     isActive && color === "blue" && "focus-within:border-blue-500",
     isActive && color === "red" && "focus-within:border-red-500",
     isActive && color === "green" && "focus-within:border-green-500",

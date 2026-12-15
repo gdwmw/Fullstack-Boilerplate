@@ -1,0 +1,73 @@
+name: fullstack-boilerplate
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-common: &common
+  restart: unless-stopped
+  init: true
+  stop_grace_period: 15s
+  security_opt:
+    - no-new-privileges:true
+  networks:
+    - dokploy-network
+  logging: *logging
+
+services:
+  elysia:
+    <<: *common
+    build:
+      context: .
+      dockerfile: apps/elysia/Dockerfile
+    expose:
+      - "${ELYSIA_PORT:-1337}"
+    environment:
+      NODE_ENV: production
+      ELYSIA_PORT: ${ELYSIA_PORT:-1337}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
+      REDIS_URL: ${REDIS_URL:?REDIS_URL is required}
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET is required}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET is required}
+      JWT_ACCESS_EXPIRES_IN: ${JWT_ACCESS_EXPIRES_IN:-15m}
+      JWT_REFRESH_EXPIRES_IN: ${JWT_REFRESH_EXPIRES_IN:-7d}
+      REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:?REFRESH_TOKEN_SECRET is required}
+      CORS_ORIGINS: ${CORS_ORIGINS:?CORS_ORIGINS is required}
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+    volumes:
+      - elysia_uploads:/app/apps/elysia/uploads
+
+  next:
+    <<: *common
+    build:
+      context: .
+      dockerfile: apps/next/Dockerfile
+      args:
+        NEXT_PUBLIC_BASE_API_URL: ${NEXT_PUBLIC_BASE_API_URL:?NEXT_PUBLIC_BASE_API_URL is required}
+        NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN: ${NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN:-15m}
+        NEXT_PUBLIC_REFRESH_BUFFER_MS: ${NEXT_PUBLIC_REFRESH_BUFFER_MS:-15s}
+        NEXT_PUBLIC_DEBUG_MODE: ${NEXT_PUBLIC_DEBUG_MODE:-false}
+    expose:
+      - "3000"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: 3000
+      NEXTAUTH_URL: ${NEXTAUTH_URL:?NEXTAUTH_URL is required}
+      NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?NEXTAUTH_SECRET is required}
+      NEXTAUTH_SESSION_EXPIRES_IN: ${NEXTAUTH_SESSION_EXPIRES_IN:-7d}
+      REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:?REFRESH_TOKEN_SECRET is required}
+    depends_on:
+      elysia:
+        condition: service_healthy
+
+volumes:
+  elysia_uploads:
+
+networks:
+  # External network created by Dokploy/Traefik. Remove this block and the
+  # `networks:` reference in x-common if you deploy without Dokploy.
+  dokploy-network:
+    external: true

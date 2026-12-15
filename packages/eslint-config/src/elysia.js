@@ -1,20 +1,21 @@
-import { defineConfig, globalIgnores } from "eslint/config";
+import { globalIgnores } from "eslint/config";
+import globals from "globals";
 
 import { baseConfig } from "./base.js";
 
-export const elysiaConfig = defineConfig([
+/**
+ * A custom ESLint configuration for the Elysia.js API.
+ *
+ * @type {import("eslint").Linter.Config[]}
+ * */
+export const elysiaConfig = [
   ...baseConfig,
   globalIgnores(["prisma/**", "src/generated/**"]),
   {
-    files: ["**/.prettierrc.js", "**/.commitlintrc.cjs"],
     languageOptions: {
       globals: {
-        __dirname: "readonly",
-        exports: "readonly",
-        module: "readonly",
-        process: "readonly",
-        require: "readonly",
+        ...globals.node,
       },
     },
   },
-]);
+];

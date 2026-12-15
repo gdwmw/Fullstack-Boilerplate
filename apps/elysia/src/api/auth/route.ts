@@ -71,11 +71,11 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
 
             const extractFieldName = (message: string): string => {
               const split = message.split("\n");
-              const lastLine = split.at(-1);
+              const lastLine = split[split.length - 1];
               const field = lastLine?.match(/`([^`]+)`/)?.[1];
               return (
                 field
-                  ?.replaceAll("_", " ")
+                  ?.replace(/_/g, " ")
                   .split(" ")
                   .map((dt) => dt.charAt(0).toUpperCase() + dt.slice(1))
                   .join(" ") || "[failed to extract field name from error message]"

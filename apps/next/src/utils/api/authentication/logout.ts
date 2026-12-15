@@ -4,7 +4,7 @@ import { postApi } from "../base";
 
 const label = "logout";
 
-export const POSTLogout = async (): Promise<ISuccessResponse<null>> =>
+export const POSTLogout = (): Promise<ISuccessResponse<null>> =>
   postApi<null>({
     endpoint: "/auth/logout",
     label,

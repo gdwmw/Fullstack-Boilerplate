@@ -148,7 +148,12 @@ export const Main: FC = (): ReactElement => {
       <Header description="Create your account to get started." label="Create Account" />
 
       <form className="flex flex-col gap-3.5" noValidate onSubmit={handleSubmit(onSubmit)}>
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div
+          className="
+            grid grid-cols-1 gap-3
+            sm:grid-cols-2
+          "
+        >
           {FORM_FIELDS_DATA.map((dt) => (
             <ExampleInput
               autoComplete={dt.autoComplete}
@@ -180,8 +185,20 @@ export const Main: FC = (): ReactElement => {
           variant="solid"
         />
 
-        <div className="border-t border-gray-200 pt-3 text-center text-xs dark:border-gray-600">
-          <span className="text-gray-500 dark:text-gray-300">Already have an account? </span>
+        <div
+          className="
+            border-t border-gray-200 pt-3 text-center text-xs
+            dark:border-gray-600
+          "
+        >
+          <span
+            className="
+              text-gray-500
+              dark:text-gray-300
+            "
+          >
+            Already have an account?{" "}
+          </span>
           <Link
             className={ExampleATWM({
               className: "inline text-xs sm:text-xs",

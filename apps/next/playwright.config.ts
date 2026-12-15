@@ -71,13 +71,13 @@ export default defineConfig({
   /* Run your local dev server before starting the tests */
   webServer: [
     {
-      command: "pnpm -C ../elysia start",
+      command: "cd ../elysia && bun run start",
       reuseExistingServer: !process.env.CI,
       timeout: parseDurationToMs("1m"),
       url: "http://localhost:1337",
     },
     {
-      command: "pnpm build && pnpm start",
+      command: "bun run build && bun run start",
       reuseExistingServer: !process.env.CI,
       timeout: parseDurationToMs("5m"),
       url: "http://localhost:3000",

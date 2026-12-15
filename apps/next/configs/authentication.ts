@@ -17,7 +17,7 @@ const parseDurationToSeconds = (value: string) => Math.floor(parseDurationToMs(v
 
 export const options: NextAuthOptions = {
   callbacks: {
-    async jwt({ session, token, trigger, user }) {
+    jwt({ session, token, trigger, user }) {
       if (trigger === "update" && session?.user) {
         return {
           ...token,
@@ -53,11 +53,11 @@ export const options: NextAuthOptions = {
       return token;
     },
 
-    async redirect({ baseUrl }) {
+    redirect({ baseUrl }) {
       return baseUrl;
     },
 
-    async session({ session, token }: { session: Session; token: JWT }) {
+    session({ session, token }: { session: Session; token: JWT }) {
       session.user = { ...token };
       return session;
     },
@@ -83,10 +83,10 @@ export const options: NextAuthOptions = {
         } catch (error) {
           if (axios.isAxiosError<IErrorResponse>(error)) {
             const message = error.response?.data?.message;
-            throw new Error(message ?? "authentication failed. please try again.");
+            throw new Error(message ?? "authentication failed. please try again.", { cause: error });
           }
 
-          throw new Error("authentication failed. please try again.");
+          throw new Error("authentication failed. please try again.", { cause: error });
         }
       },
       credentials: {},

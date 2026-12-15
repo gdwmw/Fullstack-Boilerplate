@@ -22,7 +22,14 @@ interface I
 
 const ExampleInputTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
   twm(
-    "min-h-8 w-full rounded-xs bg-transparent px-1 py-0.5 text-sm outline-hidden file:mr-2.5 file:cursor-pointer file:rounded-md file:border-0 file:bg-gray-200 file:px-2.5 file:py-1 file:text-xs file:font-semibold file:text-black disabled:cursor-not-allowed sm:min-h-9 dark:file:bg-gray-700 dark:file:text-white",
+    `
+      min-h-8 w-full rounded-xs bg-transparent px-1 py-0.5 text-sm outline-hidden
+      file:mr-2.5 file:cursor-pointer file:rounded-md file:border-0 file:bg-gray-200 file:px-2.5 file:py-1 file:text-xs file:font-semibold
+      file:text-black
+      disabled:cursor-not-allowed
+      sm:min-h-9
+      dark:file:bg-gray-700 dark:file:text-white
+    `,
     disabled && "text-gray-400",
     className?.input,
   );

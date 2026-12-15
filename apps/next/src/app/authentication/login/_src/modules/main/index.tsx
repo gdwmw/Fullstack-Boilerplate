@@ -73,9 +73,19 @@ export const Main: FC = (): ReactElement => {
       <form className="flex flex-col gap-3.5" noValidate onSubmit={handleSubmit(onSubmit)}>
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-semibold text-gray-500 dark:text-gray-300">Sign in with</span>
+            <span
+              className="
+                text-xs font-semibold text-gray-500
+                dark:text-gray-300
+              "
+            >
+              Sign in with
+            </span>
             <ExampleA
-              className="px-2 py-1 text-xs sm:text-xs"
+              className="
+                px-2 py-1 text-xs
+                sm:text-xs
+              "
               color="blue"
               disabled={loginMutation.isPending}
               onClick={() => {
@@ -129,8 +139,20 @@ export const Main: FC = (): ReactElement => {
           variant="solid"
         />
 
-        <div className="border-t border-gray-200 pt-3 text-center text-xs dark:border-gray-600">
-          <span className="text-gray-500 dark:text-gray-300">New here? </span>
+        <div
+          className="
+            border-t border-gray-200 pt-3 text-center text-xs
+            dark:border-gray-600
+          "
+        >
+          <span
+            className="
+              text-gray-500
+              dark:text-gray-300
+            "
+          >
+            New here?{" "}
+          </span>
           <Link
             className={ExampleATWM({
               className: "inline text-xs sm:text-xs",

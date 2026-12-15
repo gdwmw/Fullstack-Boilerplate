@@ -10,7 +10,7 @@ export interface IPasswordPayload {
 
 const label = "password";
 
-export const POSTChangePassword = async ({ payload }: { payload: IPasswordPayload }): Promise<ISuccessResponse<IUsersModel>> =>
+export const POSTChangePassword = ({ payload }: { payload: IPasswordPayload }): Promise<ISuccessResponse<IUsersModel>> =>
   postApi<IUsersModel>({
     endpoint: "/auth/change-password",
     label,

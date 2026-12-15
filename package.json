@@ -3,23 +3,27 @@
   "version": "0.1.0",
   "license": "MIT",
   "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
-    "ready": "pnpm cpenv && pnpm generate",
+    "ready": "bun run cpenv && bun run generate",
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "start:next": "pnpm --filter next start",
-    "start:elysia": "pnpm --filter elysia start",
-    "generate": "pnpm --filter elysia generate",
-    "migrate": "pnpm --filter elysia migrate",
-    "migrate:deploy": "pnpm --filter elysia migrate:deploy",
-    "format": "pnpm --filter elysia format",
-    "reset": "pnpm --filter elysia reset",
-    "storybook": "pnpm --filter next storybook",
+    "start:next": "bun --filter next start",
+    "start:elysia": "bun --filter elysia start",
+    "generate": "bun --filter elysia generate",
+    "migrate": "bun --filter elysia migrate",
+    "migrate:deploy": "bun --filter elysia migrate:deploy",
+    "format": "bun --filter elysia format",
+    "reset": "bun --filter elysia reset",
+    "storybook": "bun --filter next storybook",
     "storybook:build": "turbo run storybook:build",
-    "storybook:start": "pnpm --filter next storybook:start",
+    "storybook:start": "bun --filter next storybook:start",
     "vitest:run": "turbo run vitest:run",
-    "playwright": "pnpm --filter next playwright",
-    "playwright:ui": "pnpm --filter next playwright:ui",
+    "playwright": "bun --filter next playwright",
+    "playwright:ui": "bun --filter next playwright:ui",
     "check-types": "turbo run check-types",
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
@@ -37,26 +41,29 @@
   "dependencies": {
     "@hapi/iron": "7.0.1",
     "date-fns": "^4.4.0",
-    "plaiceholder": "^3.0.0",
     "sharp": "^0.35.6",
-    "vitest": "^4.1.12",
+    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
-    "@commitlint/config-conventional": "^21.3.0",
-    "commitizen": "^4.3.2",
+    "@repo/eslint-config": "*",
+    "commitizen": "^6.1.0",
     "cz-git": "^1.14.1",
-    "eslint": "^9.39.5",
+    "eslint": "^10.17.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
-    "prettier": "^3.10.2",
-    "prettier-plugin-tailwindcss": "^0.8.1",
+    "prettier": "3.10.3",
     "turbo": "^2.11.14",
-    "typescript": "5.9.3"
+    "typescript": "6.0.3"
   },
-  "packageManager": "pnpm@12.29.0",
   "engines": {
-    "node": ">=24.0.0"
+    "node": ">=24"
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.4.5"
+    }
   }
 }

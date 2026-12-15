@@ -15,13 +15,33 @@ export const ExampleBContainer: FC<IExampleBContainer> = ({ className, ...props 
 );
 
 export const ExampleBIcon: FC<IExampleBIcon> = ({ className, ...props }): ReactElement => (
-  <span className={twm("flex size-16 items-center justify-center sm:size-20", className)} data-testid="example-b-icon" {...props}>
+  <span
+    className={twm(
+      `
+        flex size-16 items-center justify-center
+        sm:size-20
+      `,
+      className,
+    )}
+    data-testid="example-b-icon"
+    {...props}
+  >
     {props.children}
   </span>
 );
 
 export const ExampleBText: FC<IExampleBText> = ({ className, ...props }): ReactElement => (
-  <span className={twm("text-sm font-semibold sm:text-base", className)} data-testid="example-b-text" {...props}>
+  <span
+    className={twm(
+      `
+        text-sm font-semibold
+        sm:text-base
+      `,
+      className,
+    )}
+    data-testid="example-b-text"
+    {...props}
+  >
     {props.children}
   </span>
 );

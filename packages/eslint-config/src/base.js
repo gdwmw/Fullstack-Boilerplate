@@ -1,5 +1,5 @@
 import js from "@eslint/js";
-import eslintConfigPrettier from "eslint-config-prettier";
+import onlyWarn from "eslint-plugin-only-warn";
 import perfectionist from "eslint-plugin-perfectionist";
 import eslintPluginPrettierRecommended from "eslint-plugin-prettier/recommended";
 import turboPlugin from "eslint-plugin-turbo";
@@ -11,13 +11,11 @@ import tseslint from "typescript-eslint";
  *
  * @type {import("eslint").Linter.Config[]}
  * */
-
 export const baseConfig = [
   js.configs.recommended,
-  eslintConfigPrettier,
   ...tseslint.configs.recommended,
-  perfectionist.configs["recommended-alphabetical"],
   eslintPluginPrettierRecommended,
+  perfectionist.configs["recommended-alphabetical"],
   {
     plugins: {
       turbo: turboPlugin,
@@ -28,32 +26,51 @@ export const baseConfig = [
     },
   },
   {
+    plugins: {
+      onlyWarn,
+    },
+  },
+  {
+    ignores: ["dist/**"],
+  },
+  {
     rules: {
-      "prettier/prettier": "warn",
+      "arrow-body-style": ["warn", "as-needed"],
+      "dot-notation": "warn",
+      eqeqeq: ["warn", "always"],
+      "func-style": ["warn", "expression"],
+      "max-params": ["warn", 4],
+      "no-else-return": "warn",
+      "no-nested-ternary": "warn",
+      "no-throw-literal": "warn",
+      "no-useless-return": "warn",
+      "prefer-arrow-callback": "warn",
+      "prefer-template": "warn",
+      "require-await": "warn",
     },
   },
   {
     rules: {
       "@typescript-eslint/no-empty-object-type": "off",
-      "@typescript-eslint/no-explicit-any": "warn",
-      "@typescript-eslint/no-unused-expressions": "warn",
       "@typescript-eslint/no-unused-vars": "off",
       "@typescript-eslint/prefer-function-type": "warn",
-      "arrow-body-style": ["warn", "as-needed"],
-      eqeqeq: ["warn", "always"],
-      "func-style": ["warn", "expression"],
-      "key-spacing": [
+    },
+  },
+  {
+    rules: {
+      "unused-imports/no-unused-imports": "warn",
+      "unused-imports/no-unused-vars": [
         "warn",
         {
-          afterColon: true,
-          beforeColon: false,
+          argsIgnorePattern: "^_",
+          caughtErrorsIgnorePattern: "^_",
+          varsIgnorePattern: "^_",
         },
       ],
-      "max-params": ["warn", 4],
-      "no-magic-numbers": "off",
-      "no-nested-ternary": "warn",
-      "no-unused-expressions": "off",
-      "no-useless-catch": "warn",
+    },
+  },
+  {
+    rules: {
       "perfectionist/sort-imports": [
         "warn",
         {
@@ -102,22 +119,6 @@ export const baseConfig = [
           type: "alphabetical",
         },
       ],
-      "prefer-arrow-callback": "warn",
-      "prefer-const": "warn",
-      "prefer-promise-reject-errors": "warn",
-      "prefer-template": "warn",
-      "unused-imports/no-unused-imports": "warn",
-      "unused-imports/no-unused-vars": [
-        "warn",
-        {
-          argsIgnorePattern: "^_",
-          caughtErrorsIgnorePattern: "^_",
-          varsIgnorePattern: "^_",
-        },
-      ],
     },
-  },
-  {
-    ignores: ["dist/**"],
   },
 ];

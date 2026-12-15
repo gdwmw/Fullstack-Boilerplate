@@ -38,7 +38,10 @@ const HomeLayout: FC<T> = (props): ReactElement => (
         geistMono.variable,
         inter.variable,
         roboto.variable,
-        "font-inter min-h-dvh bg-gray-100 antialiased dark:bg-gray-900",
+        `
+          min-h-dvh bg-gray-100 font-inter antialiased
+          dark:bg-gray-900
+        `,
       )}
     >
       <NextThemesProvider>

@@ -16,7 +16,13 @@ export const ScrollablePre: FC<I> = (props): ReactElement => {
   }, []);
 
   const content = (
-    <pre className="size-fit rounded-md border border-black/10 bg-black/5 p-3 font-mono text-xs leading-relaxed text-black/90 sm:p-4 dark:border-white/10 dark:bg-white/5 dark:text-white/90">
+    <pre
+      className="
+        size-fit rounded-md border border-black/10 bg-black/5 p-3 font-mono text-xs/relaxed text-black/90
+        sm:p-4
+        dark:border-white/10 dark:bg-white/5 dark:text-white/90
+      "
+    >
       {props.children}
     </pre>
   );

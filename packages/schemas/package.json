@@ -10,13 +10,12 @@
     "check-types": "tsc --noEmit"
   },
   "exports": {
-    ".": "./src/index.ts",
-    "./auth": "./src/auth.ts"
+    ".": "./src/index.ts"
   },
   "dependencies": {
-    "@repo/constants": "workspace:*"
+    "@repo/constants": "*"
   },
   "devDependencies": {
-    "@repo/eslint-config": "workspace:*"
+    "@repo/eslint-config": "*"
   }
 }
