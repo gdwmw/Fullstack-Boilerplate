@@ -1,4 +1,5 @@
 import { USER_OMIT_FIELDS } from "@repo/types";
+import { differenceInSeconds } from "date-fns";
 
 import { UsersGetPayload } from "@/src/generated/prisma/models";
 import { prisma } from "@/src/libs/prisma";
@@ -18,7 +19,7 @@ type TUserWithoutImage = UsersGetPayload<typeof AUTH_USER_QUERY>;
 
 export const service = {
   async addToBlocklist(jti: string, expiresAt: Date) {
-    const remainingTtlSeconds = Math.floor((expiresAt.getTime() - Date.now()) / 1000);
+    const remainingTtlSeconds = differenceInSeconds(expiresAt, Date.now());
 
     if (remainingTtlSeconds <= 0) {
       return;

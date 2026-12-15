@@ -2,6 +2,7 @@
 
 import { parseDurationToMs } from "@repo/utils";
 import axios from "axios";
+import { format } from "date-fns";
 import { Check, Server, X } from "lucide-react";
 import { FC, ReactElement, useEffect, useState } from "react";
 
@@ -154,7 +155,7 @@ export const APIHealth: FC = (): ReactElement => {
                 dark:border-gray-600
               "
             >
-              <span>{lastChecked ? `Checked ${lastChecked.toLocaleTimeString()}` : "Checking..."}</span>
+              <span>{lastChecked ? `Checked ${format(lastChecked, "HH:mm:ss")}` : "Checking..."}</span>
               <span className={twm("font-semibold", allConnected ? "text-green-500" : "text-red-500")}>
                 {allConnected ? "Operational" : "Degraded"}
               </span>

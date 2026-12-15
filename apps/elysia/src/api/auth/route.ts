@@ -1,4 +1,5 @@
 import { changePasswordSchema, loginSchema, registerSchema } from "@repo/schemas";
+import { fromUnixTime } from "date-fns";
 import Elysia from "elysia";
 
 import { responseMessage } from "@/src/constants/responseMessage";
@@ -165,7 +166,7 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
         return error(user.error, set);
       }
 
-      const refreshExpiresAt = new Date(decoded.exp * 1000);
+      const refreshExpiresAt = fromUnixTime(decoded.exp);
       await service.addToBlocklist(decoded.jti, refreshExpiresAt);
 
       return SUCCESS_RESPONSE({
@@ -186,7 +187,7 @@ export const authRoutes = new Elysia({ prefix: "/auth" })
         return authError;
       }
 
-      const expiresAt = new Date(jwt.exp * 1000);
+      const expiresAt = fromUnixTime(jwt.exp);
       await service.addToBlocklist(jwt.jti, expiresAt);
 
       return SUCCESS_RESPONSE({ data: null, message: responseMessage("logout").success });
