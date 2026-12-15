@@ -111,7 +111,7 @@ bun run dev
 │   ├── next              # Next.js frontend (standalone build)
 │   └── elysia            # Elysia.js backend + Prisma
 ├── packages              # Shared packages/config across apps
-├── docker-compose.yml    # Production compose stack (Dokploy)
+├── compose.yaml           # Production compose stack (Dokploy)
 └── .env.example          # Root environment template for Docker Compose
 ```
 
@@ -177,10 +177,10 @@ bun run start:elysia
 
 ## 🐳 Docker (Dokploy)
 
-Each app has its own `Dockerfile`, and the root `docker-compose.yml` is ready for **Dokploy** deployment via GitHub (connects to external PostgreSQL & Redis via `dokploy-network`).
+Each app has its own `Dockerfile`, and the root `compose.yaml` is ready for **Dokploy** deployment via GitHub (connects to external PostgreSQL & Redis via `dokploy-network`).
 
 1. **Create a Compose service in Dokploy**
-   - Connect your GitHub repository and use `./docker-compose.yml` as the Compose path.
+   - Connect your GitHub repository and use `./compose.yaml` as the Compose path.
 2. **Set Environment Variables**
    - Add the variables from root `.env.example` in Dokploy's **Environment Variables** tab.
 3. **Configure Domains**

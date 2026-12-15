@@ -63,7 +63,7 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 ### packages
 
-- Each package is a flat `src/` folder with an `index.ts` barrel; `package.json` `exports` maps subpaths (for example `@repo/schemas/auth`).
+- Each package is a flat `src/` folder with an `index.ts` barrel; `package.json` `exports` maps subpaths (for example `@repo/eslint-config/next`).
 - `packages/constants` holds shared constants/messages, `packages/types` shared interfaces/types, `packages/schemas` shared zod schemas, `packages/utils` shared helpers, and `packages/eslint-config` the shared flat ESLint configs (`base`, `next`, `elysia`).
 - Follow the existing naming rules (`I`/`T` prefixes, `UPPER_SNAKE_CASE` constants) inside packages too.
 
