@@ -31,7 +31,8 @@ export const Container: FC<I> = ({ children, className, href, label, ...props })
     <main
       className={twm(
         `
-          flex h-dvh w-full items-center justify-center overflow-hidden px-4 py-6
+          flex h-dvh w-full items-center justify-center overflow-hidden pt-[max(1.5rem,env(safe-area-inset-top))]
+          pr-[max(1rem,env(safe-area-inset-right))] pb-[max(1.5rem,env(safe-area-inset-bottom))] pl-[max(1rem,env(safe-area-inset-left))]
           sm:px-6 sm:py-10
         `,
         className?.container,

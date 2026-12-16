@@ -44,13 +44,13 @@ export const Main: FC = (): ReactElement => {
       });
 
       if (!res?.ok) {
-        throw new Error(res?.error ?? "sign-in failed. double-check your credentials and try again.");
+        throw new Error(res?.error ?? "Sign-in failed. Check your credentials and try again.");
       }
 
       return true;
     },
     onError: (error) => {
-      setErrorMessage(error instanceof Error ? error.message : "sign-in failed. double-check your credentials and try again.");
+      setErrorMessage(error instanceof Error ? error.message : "Sign-in failed. Check your credentials and try again.");
       logTemplate.WARN("failed to log in!", "auth/login");
     },
     onSuccess: () => {
@@ -85,6 +85,7 @@ export const Main: FC = (): ReactElement => {
               className="
                 px-2 py-1 text-xs
                 sm:text-xs
+                coarse:min-h-11 coarse:px-3
               "
               color="blue"
               disabled={loginMutation.isPending}
@@ -121,7 +122,7 @@ export const Main: FC = (): ReactElement => {
           errorMessage={errors.password?.message}
           icon={passwordVisibility ? <Eye size={17} /> : <EyeOff size={17} />}
           iconOnClick={() => setPasswordVisibility((prev) => !prev)}
-          iconTitle="Password Visibility"
+          iconTitle={passwordVisibility ? "Hide Password" : "Show Password"}
           label="Password"
           placeholder="Enter your password"
           type={passwordVisibility ? "text" : "password"}

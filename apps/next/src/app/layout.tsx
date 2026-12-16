@@ -13,6 +13,7 @@ import "./globals.css";
 
 export const viewport: Viewport = {
   initialScale: 1,
+  viewportFit: "cover",
   width: "device-width",
 };
 

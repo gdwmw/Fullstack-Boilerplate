@@ -76,7 +76,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "could not update your password. please try again.");
+      setErrorMessage(axiosError.response?.data?.message ?? "Couldn't update your password. Please try again.");
       logTemplate.WARN("failed to change password!", "auth/change-password");
     },
     onSuccess: () => {
@@ -89,7 +89,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
     setErrorMessage("");
 
     if (getValues("newPassword") !== getValues("confirmPassword")) {
-      setErrorMessage("new passwords do not match. please verify both fields.");
+      setErrorMessage("New passwords don't match. Check both fields.");
       return;
     }
 
@@ -106,7 +106,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
           dark:border-gray-600 dark:bg-gray-700 dark:text-gray-300
         "
       >
-        Use at least 8 characters with uppercase, lowercase, numbers, and symbols. You will be signed out after updating.
+        Use at least 8 characters with an uppercase letter, a number, and a symbol (!@#$%^&amp;*). You will be signed out after updating.
       </p>
 
       <form className="flex w-full flex-col gap-3.5" onSubmit={handleSubmit(onSubmit)}>
@@ -118,7 +118,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
             errorMessage={errors[dt.name]?.message}
             icon={passwordVisibility ? <Eye size={17} /> : <EyeOff size={17} />}
             iconOnClick={() => setPasswordVisibility((prev) => !prev)}
-            iconTitle="Password Visibility"
+            iconTitle={passwordVisibility ? "Hide Password" : "Show Password"}
             key={dt.name}
             label={dt.label}
             maxLength={dt.maxLength}

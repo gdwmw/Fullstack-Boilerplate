@@ -42,6 +42,13 @@
       "source": "docker/skills",
       "sourceType": "github"
     },
+    "impeccable": {
+      "commit": "637e3adaa1adc72a38bbb80c82e1f200f239ceec",
+      "computedHash": "b8aa2b17eacffd2d44122e1fe104c456d1998e3a8272a8ad33329980e9b2113a",
+      "skillPath": ".agents/skills/impeccable/SKILL.md",
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
+    },
     "ponytail": {
       "commit": "4b36f09c2754e7663f93afe1ee8b79b684e59356",
       "computedHash": "56d72677aca02689ac89bd48734e8c19b40ab86716d1257eaf5f1238b43cda6b",

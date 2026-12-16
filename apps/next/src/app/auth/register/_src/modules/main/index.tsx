@@ -72,7 +72,7 @@ const FORM_FIELDS_DATA: IFormField[] = [
     label: "Password",
     maxLength: 72,
     name: "password",
-    placeholder: "At least 8 characters",
+    placeholder: "At least 8 characters, 1 uppercase, 1 number, 1 symbol",
     type: "password",
   },
   {
@@ -108,7 +108,7 @@ export const Main: FC = (): ReactElement => {
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "could not create your account. please try again.");
+      setErrorMessage(axiosError.response?.data?.message ?? "Couldn't create your account. Please try again.");
       logTemplate.WARN("failed to register!", "auth/register");
     },
     onSuccess: () => {
@@ -118,11 +118,13 @@ export const Main: FC = (): ReactElement => {
     },
   });
 
+  const passwordIconTitle = passwordVisibility ? "Hide Password" : "Show Password";
+
   const onSubmit: SubmitHandler<TRegisterFormSchema> = (dt) => {
     setErrorMessage("");
 
     if (getValues("password") !== getValues("confirmPassword")) {
-      setErrorMessage("passwords do not match. please verify both fields.");
+      setErrorMessage("Passwords don't match. Check both fields.");
       return;
     }
 
@@ -162,7 +164,7 @@ export const Main: FC = (): ReactElement => {
               errorMessage={errors[dt.name]?.message}
               icon={getPasswordIcon(dt.isPassword ?? false)}
               iconOnClick={dt.isPassword ? () => setPasswordVisibility((prev) => !prev) : undefined}
-              iconTitle={dt.isPassword ? "Password Visibility" : undefined}
+              iconTitle={dt.isPassword ? passwordIconTitle : undefined}
               key={dt.name}
               label={dt.label}
               maxLength={dt.maxLength}

@@ -187,7 +187,7 @@ export const Main: FC = (): ReactElement => {
     },
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
-      setErrorMessage(axiosError.response?.data?.message ?? "could not update your profile. please try again.");
+      setErrorMessage(axiosError.response?.data?.message ?? "Couldn't update your profile. Please try again.");
       logTemplate.WARN("failed to update profile!", "auth/profile");
     },
     onSuccess: async (res) => {
@@ -252,7 +252,7 @@ export const Main: FC = (): ReactElement => {
                 dark:text-gray-300
               "
             >
-              {session.data?.user?.username} • {session.data?.user?.email}{" "}
+              {session.data?.user?.username} • {session.data?.user?.email}
             </p>
           </div>
         </div>
