@@ -17,6 +17,8 @@ Boilerplate by [Gede Dewo Wahyu M.W](https://github.com/gdwmw)
 ![Redis](https://img.shields.io/badge/Cache-Redis-red)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
+A fullstack starter kit: Next.js frontend, Elysia.js REST API with Prisma, PostgreSQL, Redis, and Docker-based deployment.
+
 ---
 
 ## 📖 Description
@@ -95,7 +97,7 @@ bun run migrate
 bun run dev
 ```
 
-8. **Access the application**
+8. **Access the application** at:
 
 - 🌐 Frontend: [http://localhost:3000](http://localhost:3000)
 - 🔗 API: [http://localhost:1337](http://localhost:1337)
@@ -119,46 +121,46 @@ bun run dev
 
 ### 🚀 Setup & Development
 
-- ⚙️ `bun run ready` - first-time setup: create `.env` files + generate Prisma client
-- ▶️ `bun run dev` - run all apps in development mode
-- 🏗️ `bun run build` - build all apps/packages
-- 🌐 `bun run start:next` - run Next.js production server directly
-- ⚙️ `bun run start:elysia` - run Elysia.js production server directly
-- 📖 `bun run storybook` - run Storybook dev server
-- 📦 `bun run storybook:build` - build Storybook static site
-- 🌍 `bun run storybook:start` - serve built Storybook static site
+- **`bun run ready`**: first-time setup, creates `.env` files and generates the Prisma client
+- **`bun run dev`**: run all apps in development mode
+- **`bun run build`**: build all apps and packages
+- **`bun run start:next`**: run the Next.js production server directly
+- **`bun run start:elysia`**: run the Elysia.js production server directly
+- **`bun run storybook`**: run the Storybook dev server
+- **`bun run storybook:build`**: build the Storybook static site
+- **`bun run storybook:start`**: serve the built Storybook static site
 
 ### 🗄️ Database (Prisma)
 
-- ⚙️ `bun run generate` - generate Prisma client
-- 🗄️ `bun run migrate` - run Prisma migrations (development)
-- 🚀 `bun run migrate:deploy` - run Prisma migrations (production)
-- 🧽 `bun run format` - format Prisma schema
-- ♻️ `bun run reset` - reset database & re-run migrations
+- **`bun run generate`**: generate the Prisma client
+- **`bun run migrate`**: run Prisma migrations in development
+- **`bun run migrate:deploy`**: run Prisma migrations in production
+- **`bun run format`**: format the Prisma schema
+- **`bun run reset`**: reset the database and re-run migrations
 
 ### 🧪 Testing
 
-- 🧪 `bun run playwright` - run E2E tests (Playwright)
-- 🧪 `bun run playwright:ui` - run E2E tests (Playwright) with UI
-- 🧪 `bun run vitest:run` - run unit tests (Vitest)
+- **`bun run playwright`**: run E2E tests with Playwright
+- **`bun run playwright:ui`**: run Playwright E2E tests with the UI
+- **`bun run vitest:run`**: run unit tests with Vitest
 
 ### 🔍 Quality Checks
 
-- 🔍 `bun run check-types` - TypeScript type-check
-- 🧹 `bun run lint` - lint the entire workspace
-- 🧹 `bun run lint:fix` - lint & auto-fix the entire workspace
-- 🎨 `bun run prettier` - format codebase
+- **`bun run check-types`**: TypeScript type-check
+- **`bun run lint`**: lint the entire workspace
+- **`bun run lint:fix`**: lint and auto-fix the entire workspace
+- **`bun run prettier`**: format the codebase
 
 ### 🔑 Utilities
 
-- 🔑 `bun run base64` - generate a random secret string
-- 💬 `bun run commit` - commit with Commitizen (cz-git)
+- **`bun run base64`**: generate a random secret string
+- **`bun run commit`**: commit with Commitizen (cz-git)
 
 ---
 
 ## 🚢 Production Run Recommendation
 
-For production, use Turborepo for build orchestration, then run each app directly (not through Turborepo runtime task).
+For production, build with Turborepo, then start each app with its own script instead of `turbo run`.
 
 1. **Build all apps/packages**
 
@@ -177,7 +179,7 @@ bun run start:elysia
 
 ## 🐳 Docker (Dokploy)
 
-Each app has its own `Dockerfile`, and the root `compose.yaml` is ready for **Dokploy** deployment via GitHub (connects to external PostgreSQL & Redis via `dokploy-network`).
+Each app has its own `Dockerfile`, and the root `compose.yaml` targets **Dokploy** deployment via GitHub. It connects to external PostgreSQL and Redis over `dokploy-network`.
 
 1. **Create a Compose service in Dokploy**
    - Connect your GitHub repository and use `./compose.yaml` as the Compose path.
@@ -186,7 +188,7 @@ Each app has its own `Dockerfile`, and the root `compose.yaml` is ready for **Do
 3. **Configure Domains**
    - Map your frontend domain to `next` (port `3000`) and API domain to `elysia` (port `1337`), then click **Deploy**.
 
-> `elysia` automatically runs database migrations on startup. For `next`, only `NEXT_PUBLIC_*` variables are baked at build time (trigger a **Rebuild** if you change them).
+> `elysia` runs database migrations automatically on startup. For `next`, `NEXT_PUBLIC_*` variables are inlined at build time, so trigger a **Rebuild** after changing them.
 
 <details>
 <summary>Run individual Docker images locally (optional)</summary>
@@ -215,16 +217,18 @@ This project uses Commitizen (`bun run commit`).
 
 ## 🤝 Contribution
 
-1. Fork repository
-2. Create branch (`feat/your-feature`)
-3. Run checks
-4. Commit & PR
+To contribute:
+
+1. Fork the repository
+2. Create a branch (`feat/your-feature`)
+3. Run the checks
+4. Commit and open a PR
 
 ---
 
 ## ❓ Q&A / Help
 
-Include:
+Open a [GitHub issue](https://github.com/gdwmw/Fullstack-Boilerplate/issues) and include:
 
 - Context
 - Error message
