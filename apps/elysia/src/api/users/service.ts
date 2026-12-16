@@ -1,11 +1,11 @@
 import { IMeta, USER_OMIT_FIELDS } from "@repo/types";
 
-import { createFileRecord, deleteFileRecord, prepareUploadFiles, removeUploadFiles } from "@/src/api/upload/service";
-import { TUploadPayloadSchema } from "@/src/api/upload/type";
 import { UsersGetPayload } from "@/src/generated/prisma/models";
 import { prisma } from "@/src/libs/prisma";
 import { createPaginationMeta } from "@/src/utils/pagination";
 
+import { createFileRecord, deleteFileRecord, prepareUploadFiles, removeUploadFiles } from "../upload/service";
+import { TUploadPayloadSchema } from "../upload/type";
 import { TParamSchema, TQuerySchema, TUpdatePayloadSchema } from "./type";
 
 export type TError = "userNotFound";
