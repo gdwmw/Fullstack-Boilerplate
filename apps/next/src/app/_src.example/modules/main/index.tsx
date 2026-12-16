@@ -1,5 +1,7 @@
-import { FC, PropsWithChildren, ReactElement } from "react";
+import { FC, ReactElement } from "react";
 
-type T = Readonly<PropsWithChildren>;
-
-export const Main: FC<T> = (props): ReactElement => <main>{props.children}</main>;
+export const Main: FC = (): ReactElement => (
+  <main>
+    <span>main</span>
+  </main>
+);

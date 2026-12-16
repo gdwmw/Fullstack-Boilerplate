@@ -3,7 +3,7 @@ import { FC, ReactElement } from "react";
 
 import { DEFAULT_ROBOTS, SITE_CREATOR, SITE_DESCRIPTION, SITE_IMAGE, SITE_NAME, SITE_URL } from "@/src/constants/metadata";
 
-import { HomeModules } from "./(example)/home-example/_modules";
+import { HomeModules } from "./(example)/home-example/_src/modules";
 
 export const metadata: Metadata = {
   description: SITE_DESCRIPTION,

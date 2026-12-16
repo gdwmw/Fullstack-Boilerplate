@@ -1,0 +1,13 @@
+flowchart TD
+    A["ChangePasswordModules (client component)"] --> B["useForm + zodResolver(changePasswordFormSchema)"]
+    B --> C["FORM_FIELDS_DATA.map → ExampleInput (3 password fields)"]
+    C --> D["passwordVisibility toggle → Eye/EyeOff icon + type text/password"]
+    D --> E["handleSubmit → onSubmit"]
+    E --> F["changePasswordMutation.mutate(dt)"]
+    F --> G["mutationFn: strip confirmPassword → POSTChangePassword(payload)"]
+    G --> H["POSTLogout()"]
+    H --> I["signOut() (next-auth)"]
+    I --> J["onSuccess → logTemplate.SUCCESS + reset()"]
+    G -- "error" --> K["onError → axiosError.response?.data?.message ?? fallback → setErrorMessage + logTemplate.WARN"]
+    K --> L["show errorMessage banner"]
+    M["'Change Password' link from /profile → isPending guard"] -.-> A

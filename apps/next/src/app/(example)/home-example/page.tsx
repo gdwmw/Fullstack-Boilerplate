@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { FC, ReactElement } from "react";
 
-import { HomeModules } from "./_modules";
+import { HomeModules } from "./_src/modules";
 
 export const metadata: Metadata = {
   title: "Home",

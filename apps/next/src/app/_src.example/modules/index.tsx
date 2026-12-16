@@ -7,13 +7,19 @@ import { Main } from "./main";
 import { Nav } from "./nav";
 
 export const ExampleModules: FC = (): ReactElement => (
-  <>
+  <div className="flex flex-col">
     <Header>
       <Nav />
     </Header>
-    <Main>
-      <Aside />
-    </Main>
+
+    <div className="flex">
+      <Aside>
+        <Nav />
+      </Aside>
+
+      <Main />
+    </div>
+
     <Footer />
-  </>
+  </div>
 );

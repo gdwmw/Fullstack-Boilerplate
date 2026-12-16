@@ -1,7 +1,10 @@
-import { FC, ReactElement } from "react";
+import { FC, PropsWithChildren, ReactElement } from "react";
 
-export const Aside: FC = (): ReactElement => (
+type T = Readonly<PropsWithChildren>;
+
+export const Aside: FC<T> = (props): ReactElement => (
   <aside>
-    <nav></nav>
+    <span>aside</span>
+    {props.children}
   </aside>
 );

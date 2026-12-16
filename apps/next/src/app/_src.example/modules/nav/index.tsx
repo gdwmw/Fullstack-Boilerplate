@@ -1,3 +1,7 @@
 import { FC, ReactElement } from "react";
 
-export const Nav: FC = (): ReactElement => <nav></nav>;
+export const Nav: FC = (): ReactElement => (
+  <nav>
+    <span>nav</span>
+  </nav>
+);

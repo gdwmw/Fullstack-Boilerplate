@@ -23,7 +23,7 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 
 ## Project structure
 
-- Route code in `apps/next/src/app/` may follow `_src.example`, but it is a reference, not a requirement. Simple routes may keep code in `page.tsx` or `_modules/`; larger routes use `_src/`. Keep `page.tsx` in the route folder, never inside `_src/`. Never modify `_src.example` itself.
+- Route code in `apps/next/src/app/` may follow `_src.example`, but it is a reference, not a requirement — adapt it to the route's needs; do not copy it blindly. Simple routes may keep code in `page.tsx`; routes with extracted code use `_src/`. Keep `page.tsx` in the route folder, never inside `_src/`. Never modify `_src.example` itself.
 - Before building a route, check how existing routes adapt the template and follow the closest example.
 - Template layout:
 
@@ -33,14 +33,18 @@ This block is written and re-added by `turbo` before repository-scoped commands 
   │   ├── components/          # local to this route
   │   ├── modules/             # index.tsx + aside/footer/header/main/nav; each module: index.tsx + batches/
   │   ├── utils/               # non-UI helpers
+  │   ├── hooks/               # route-local hooks
+  │   ├── constants/           # route-local constants (UPPER_SNAKE_CASE)
+  │   ├── docs/                # Mermaid diagrams (.mmd) documenting the route
   │   ├── schemas.ts           # schemas and types
   │   └── useLocalContext.ts   # local state/context
   └── page.tsx
   ```
 
-- With modules (`_src/modules/` or `_modules/`), each module has `index.tsx` plus `batches/` for its smaller parts. No module sub-parts in `components/`; no module importing another module's `batches/`.
-- Narrowest place wins: one module's part → its `batches/`; shared across modules → `components/`; non-UI → `utils/`.
+- With modules (`_src/modules/`), each module has `index.tsx` plus `batches/` for its smaller parts. No module sub-parts in `components/`; no module importing another module's `batches/`.
+- Narrowest place wins: one module's part → its `batches/`; shared across modules → `components/`; non-UI → `utils/`; route-local hooks → `hooks/`; route-local constants → `constants/`.
 - `.gitkeep` files are placeholders only: never copy them, and remove one when adding a real file to its folder.
+- `_src/docs/` holds Mermaid diagram files (`.mmd`, e.g. `flowchart.mmd`, `sequence.mmd`, `state.mmd`, `class.mmd`, `journey.mmd`) documenting route logic. Empty templates live in `_src.example/docs/`; copy the relevant one and fill it in.
 
 ## Monorepo layout
 
