@@ -37,8 +37,7 @@ const RefreshSessionGuard: FC = (): null | ReactElement => {
     return () => {
       globalThis.clearTimeout(timeoutId);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session.status]);
+  }, [session.status, session.data?.user?.sessionExpiresAt]);
 
   return null;
 };
@@ -119,7 +118,7 @@ const AccessTokenRefreshGuard: FC = (): null | ReactElement => {
       globalThis.clearTimeout(timeoutId);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [session.status]);
+  }, [session.status, session.data?.user?.accessTokenExpiresAt]);
 
   return null;
 };

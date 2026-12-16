@@ -101,6 +101,9 @@
     "packages/constants": {
       "name": "@repo/constants",
       "version": "0.1.0",
+      "dependencies": {
+        "@repo/types": "*",
+      },
       "devDependencies": {
         "@repo/eslint-config": "*",
       },
@@ -146,6 +149,9 @@
     "packages/utils": {
       "name": "@repo/utils",
       "version": "0.1.0",
+      "dependencies": {
+        "@repo/types": "*",
+      },
       "devDependencies": {
         "@repo/eslint-config": "*",
       },

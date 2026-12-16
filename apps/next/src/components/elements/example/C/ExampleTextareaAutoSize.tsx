@@ -1,4 +1,4 @@
-import { FC, forwardRef, ReactElement } from "react";
+import { FC, ReactElement, Ref } from "react";
 import TextareaAutosize, { TextareaAutosizeProps } from "react-textarea-autosize";
 
 import { twm } from "@/src/libs/twm";
@@ -12,6 +12,7 @@ interface I extends Omit<TextareaAutosizeProps, "className" | "color">, Omit<IEx
     container?: string;
     textarea?: string;
   } & IExampleLabel["className"];
+  ref?: Ref<HTMLTextAreaElement>;
 }
 
 const ExampleTextareaAutoSizeTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
@@ -24,28 +25,24 @@ const ExampleTextareaAutoSizeTWM = ({ className, disabled }: Omit<I, "color" | "
     className?.textarea,
   );
 
-export const ExampleTextareaAutoSize: FC<I> = forwardRef<HTMLTextAreaElement, I>(
-  ({ className, color, disabled, errorMessage, label, ...props }, ref): ReactElement => (
-    <ExampleInputsContainer className={className?.container}>
-      <ExampleLabel
-        className={{ fieldset: className?.fieldset, legend: className?.legend }}
-        color={color}
+export const ExampleTextareaAutoSize: FC<I> = ({ className, color, disabled, errorMessage, label, ref, ...props }): ReactElement => (
+  <ExampleInputsContainer className={className?.container}>
+    <ExampleLabel
+      className={{ fieldset: className?.fieldset, legend: className?.legend }}
+      color={color}
+      disabled={disabled}
+      errorMessage={errorMessage}
+      label={label}
+    >
+      <TextareaAutosize
+        className={ExampleTextareaAutoSizeTWM({ className, disabled })}
+        data-testid="example-textarea-autosize"
         disabled={disabled}
-        errorMessage={errorMessage}
-        label={label}
-      >
-        <TextareaAutosize
-          className={ExampleTextareaAutoSizeTWM({ className, disabled })}
-          data-testid="example-textarea-autosize"
-          disabled={disabled}
-          ref={ref}
-          {...props}
-        />
-      </ExampleLabel>
+        ref={ref}
+        {...props}
+      />
+    </ExampleLabel>
 
-      {errorMessage && !disabled && <ExampleErrorMessage errorMessage={errorMessage} />}
-    </ExampleInputsContainer>
-  ),
+    {errorMessage && !disabled ? <ExampleErrorMessage errorMessage={errorMessage} /> : null}
+  </ExampleInputsContainer>
 );
-
-ExampleTextareaAutoSize.displayName = "ExampleTextareaAutoSize";

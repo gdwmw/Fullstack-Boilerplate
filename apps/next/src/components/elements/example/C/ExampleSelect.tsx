@@ -1,4 +1,4 @@
-import { DetailedHTMLProps, FC, forwardRef, ReactElement, SelectHTMLAttributes } from "react";
+import { DetailedHTMLProps, FC, ReactElement, Ref, SelectHTMLAttributes } from "react";
 
 import { twm } from "@/src/libs/twm";
 
@@ -14,6 +14,7 @@ interface I
     container?: string;
     select?: string;
   } & IExampleLabel["className"];
+  ref?: Ref<HTMLSelectElement>;
 }
 
 const ExampleSelectTWM = ({ className, disabled }: Omit<I, "color" | "label">) =>
@@ -28,24 +29,20 @@ const ExampleSelectTWM = ({ className, disabled }: Omit<I, "color" | "label">) =
     className?.select,
   );
 
-export const ExampleSelect: FC<I> = forwardRef<HTMLSelectElement, I>(
-  ({ className, color, disabled, errorMessage, label, ...props }, ref): ReactElement => (
-    <ExampleInputsContainer className={className?.container}>
-      <ExampleLabel
-        className={{ fieldset: className?.fieldset, legend: className?.legend }}
-        color={color}
-        disabled={disabled}
-        errorMessage={errorMessage}
-        label={label}
-      >
-        <select className={ExampleSelectTWM({ className, disabled })} data-testid="example-select" disabled={disabled} ref={ref} {...props}>
-          {props.children}
-        </select>
-      </ExampleLabel>
+export const ExampleSelect: FC<I> = ({ className, color, disabled, errorMessage, label, ref, ...props }): ReactElement => (
+  <ExampleInputsContainer className={className?.container}>
+    <ExampleLabel
+      className={{ fieldset: className?.fieldset, legend: className?.legend }}
+      color={color}
+      disabled={disabled}
+      errorMessage={errorMessage}
+      label={label}
+    >
+      <select className={ExampleSelectTWM({ className, disabled })} data-testid="example-select" disabled={disabled} ref={ref} {...props}>
+        {props.children}
+      </select>
+    </ExampleLabel>
 
-      {errorMessage && !disabled && <ExampleErrorMessage errorMessage={errorMessage} />}
-    </ExampleInputsContainer>
-  ),
+    {errorMessage && !disabled ? <ExampleErrorMessage errorMessage={errorMessage} /> : null}
+  </ExampleInputsContainer>
 );
-
-ExampleSelect.displayName = "ExampleSelect";

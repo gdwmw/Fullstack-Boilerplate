@@ -72,7 +72,7 @@ export const APIHealth: FC = (): ReactElement => {
       "
     >
       <div className="flex flex-col items-end gap-2">
-        {isOpen && (
+        {isOpen ? (
           <div
             className="
               flex max-h-[75dvh] w-[calc(100vw-2rem)] max-w-sm flex-col gap-3 overflow-y-auto rounded-xl border border-gray-200 bg-white p-4 shadow-xs
@@ -161,9 +161,9 @@ export const APIHealth: FC = (): ReactElement => {
               </span>
             </div>
           </div>
-        )}
+        ) : null}
 
-        {!isOpen && (
+        {!isOpen ? (
           <ExampleA className="relative size-10 p-0" color="blue" onClick={open} size="sm" title="API Health" variant="solid">
             <Server size={18} />
             <span
@@ -176,7 +176,7 @@ export const APIHealth: FC = (): ReactElement => {
               )}
             />
           </ExampleA>
-        )}
+        ) : null}
       </div>
     </div>
   );

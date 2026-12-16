@@ -81,12 +81,8 @@ export const options: NextAuthOptions = {
 
           return res.data as IAuthResponse & User;
         } catch (error) {
-          if (axios.isAxiosError<IErrorResponse>(error)) {
-            const message = error.response?.data?.message;
-            throw new Error(message ?? "authentication failed. please try again.", { cause: error });
-          }
-
-          throw new Error("authentication failed. please try again.", { cause: error });
+          const message = axios.isAxiosError<IErrorResponse>(error) ? error.response?.data?.message : undefined;
+          throw new Error(message ?? "authentication failed. please try again.", { cause: error });
         }
       },
       credentials: {},

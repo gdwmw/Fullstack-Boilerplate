@@ -14,7 +14,7 @@ export const HomeModules: FC = async (): Promise<ReactElement> => {
   const [session, themeCookie] = await Promise.all([getSession("status"), getCookie("theme")]);
 
   return (
-    <Container className={{ innerContainer: "max-w-lg" }} href="" label="">
+    <Container className={{ innerContainer: "max-w-lg" }}>
       <div className="flex items-start justify-between gap-4">
         <Header description="One foundation. Fullstack velocity with Next.js and Elysia.js." label="Fullstack Boilerplate" />
 

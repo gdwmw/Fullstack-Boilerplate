@@ -1,4 +1,4 @@
-import { TFormatKey } from "../../types/src";
+import { TFormatKey } from "@repo/types";
 
 export const IMAGE_FORMATS: { name: TFormatKey; width: number }[] = [
   { name: "thumbnail", width: 245 },

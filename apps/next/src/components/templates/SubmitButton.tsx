@@ -9,7 +9,7 @@ interface I {
 
 export const SubmitButton: FC<I & IExampleA> = ({ disabled, label, ...props }): ReactElement => (
   <ExampleA disabled={disabled} type="submit" {...props}>
-    {disabled && <Loader2 className="animate-spin" size={16} />}
+    {disabled ? <Loader2 className="animate-spin" size={16} /> : null}
     {label}
   </ExampleA>
 );

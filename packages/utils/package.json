@@ -12,6 +12,9 @@
   "exports": {
     ".": "./src/index.ts"
   },
+  "dependencies": {
+    "@repo/types": "*"
+  },
   "devDependencies": {
     "@repo/eslint-config": "*"
   }

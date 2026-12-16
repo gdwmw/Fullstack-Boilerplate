@@ -15,8 +15,8 @@ interface I extends Omit<LinkProps, "href"> {
     innerContainer?: string;
     link?: string;
   };
-  href: string;
-  label: string;
+  href?: string;
+  label?: string;
 }
 
 export const Container: FC<I> = ({ children, className, href, label, ...props }): ReactElement => {
@@ -48,7 +48,7 @@ export const Container: FC<I> = ({ children, className, href, label, ...props })
           className?.innerContainer,
         )}
       >
-        {href && (
+        {href && label ? (
           <Link
             className={ExampleATWM({
               className: twm(
@@ -67,7 +67,7 @@ export const Container: FC<I> = ({ children, className, href, label, ...props })
           >
             <ChevronLeft size={15} /> {label}
           </Link>
-        )}
+        ) : null}
 
         {isMounted ? (
           <Scrollbar

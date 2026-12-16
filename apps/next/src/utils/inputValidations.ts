@@ -2,14 +2,14 @@ import { KeyboardEvent } from "react";
 
 const ALLOWED_KEYS_DATA = ["ArrowLeft", "ArrowRight", "Backspace", "Delete", "Tab"];
 
-const createValidation =
-  (regex: RegExp, additionalKeys: string[] = []) =>
-  (e: KeyboardEvent) => {
-    const allowedKeys = [...ALLOWED_KEYS_DATA, ...additionalKeys];
+const createValidation = (regex: RegExp, additionalKeys: string[] = []) => {
+  const allowedKeys = [...ALLOWED_KEYS_DATA, ...additionalKeys];
+  return (e: KeyboardEvent) => {
     if (!regex.test(e.key) && !allowedKeys.includes(e.key)) {
       e.preventDefault();
     }
   };
+};
 
 export const inputValidations = {
   email: createValidation(/^[a-zA-Z0-9@._-]$/),

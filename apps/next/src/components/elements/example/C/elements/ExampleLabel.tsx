@@ -55,7 +55,7 @@ export const ExampleLabel: FC<IExampleLabel> = ({ className, color, disabled, er
   <fieldset className={FieldsetTWM({ className, color, disabled, errorMessage })} data-testid="example-label-fieldset">
     <legend className={LegendTWM({ className, color, disabled, errorMessage })} data-testid="example-label-legend">
       {label}
-      {errorMessage && !disabled && <CircleAlert className="text-red-600" data-testid="example-label-icon" size={12} />}
+      {!disabled && errorMessage ? <CircleAlert className="text-red-600" data-testid="example-label-icon" size={12} /> : null}
     </legend>
 
     <div className="flex items-center gap-1.5">{props.children}</div>

@@ -46,8 +46,6 @@ export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMess
       />
     </ExampleLabel>
 
-    {errorMessage && !disabled && <ExampleErrorMessage errorMessage={errorMessage} />}
+    {errorMessage && !disabled ? <ExampleErrorMessage errorMessage={errorMessage} /> : null}
   </ExampleInputsContainer>
 );
-
-ExampleDatePicker.displayName = "ExampleDatePicker";

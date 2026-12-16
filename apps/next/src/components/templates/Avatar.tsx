@@ -101,7 +101,7 @@ export const Avatar: FC<IAvatar> = (props): ReactElement => {
           text-gray-400
           dark:text-gray-200
         "
-        size={props.iconSize ? props.iconSize : icon}
+        size={props.iconSize ?? icon}
       />
     </div>
   );
@@ -116,7 +116,7 @@ export const Avatar: FC<IAvatar> = (props): ReactElement => {
         {avatar}
       </button>
 
-      {isOpen && <AvatarPreview onClose={close} src={props.previewSrc} />}
+      {isOpen ? <AvatarPreview onClose={close} src={props.previewSrc} /> : null}
     </>
   );
 };

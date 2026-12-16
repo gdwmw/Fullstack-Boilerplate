@@ -2,7 +2,7 @@
 
 import { parseDurationToMs } from "@repo/utils";
 import { useSession } from "next-auth/react";
-import { createContext, FC, PropsWithChildren, ReactElement, useCallback, useContext, useEffect, useRef, useState } from "react";
+import { createContext, FC, PropsWithChildren, ReactElement, use, useCallback, useEffect, useRef, useState } from "react";
 
 import { clientEnv } from "@/src/environments/env.client";
 import { websocket } from "@/src/utils/server/websocket";
@@ -117,7 +117,7 @@ export const WebsocketProvider: FC<T> = (props): ReactElement => {
 };
 
 export const useWebsocket = (): IWebsocketContext => {
-  const context = useContext(WebsocketContext);
+  const context = use(WebsocketContext);
 
   if (!context) {
     throw new Error("useWebsocket must be used within WebsocketProvider");
