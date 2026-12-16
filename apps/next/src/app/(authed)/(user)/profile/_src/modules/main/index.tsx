@@ -19,8 +19,7 @@ import { SubmitButton } from "@/src/components/templates/SubmitButton";
 import { clientEnv } from "@/src/environments/env.client";
 import { twm } from "@/src/libs/twm";
 import { GETMe } from "@/src/utils/api/auth/me";
-import { DELETEUpload, POSTUpload } from "@/src/utils/api/upload";
-import { PUTUsers } from "@/src/utils/api/users";
+import { PUTUsers, PUTUsersImage } from "@/src/utils/api/users";
 import { inputValidations } from "@/src/utils/inputValidations";
 import { isAccessTokenFresh } from "@/src/utils/isAccessTokenFresh";
 
@@ -150,21 +149,17 @@ export const Main: FC = (): ReactElement => {
       let imageId: null | string | undefined = currentUser.imageId;
 
       if (dt.image && dt.image.length > 0) {
-        const [, uploadResponse] = await Promise.all([
-          currentUser.imageId ? DELETEUpload({ param: { id: currentUser.imageId } }) : Promise.resolve(),
-          POSTUpload({
-            payload: {
-              file: dt.image[0],
-            },
-          }),
-        ]);
+        const imageResponse = await PUTUsersImage({
+          param: { id: currentUser.id },
+          payload: { file: dt.image[0] },
+        });
 
-        if (!uploadResponse.data) {
-          logTemplate.WARN("failed to upload profile image!", "upload");
-          throw new Error("failed to upload image");
+        if (!imageResponse.data) {
+          logTemplate.WARN("failed to update profile image!", "upload");
+          throw new Error("failed to update image");
         }
 
-        imageId = uploadResponse.data.id;
+        imageId = imageResponse.data.imageId;
       }
 
       const userResponse = await PUTUsers({

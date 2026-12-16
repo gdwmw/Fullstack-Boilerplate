@@ -1,6 +1,6 @@
 import { DocumentDecoration } from "elysia";
 
-export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "update", DocumentDecoration> => {
+export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "update" | "updateImage", DocumentDecoration> => {
   const idParameter = {
     in: "path",
     name: "id",
@@ -85,6 +85,37 @@ export const docs = (label: string): Record<"delete" | "getAll" | "getById" | "u
       },
       security: [{ bearerAuth: [] }],
       summary: "update user",
+      tags: [label.toLowerCase()],
+    },
+
+    updateImage: {
+      description: "update a user's image by ID",
+      parameters: [idParameter],
+      requestBody: {
+        content: {
+          "multipart/form-data": {
+            schema: {
+              properties: {
+                file: {
+                  description: "File to upload (maximum size: 10 MB).",
+                  format: "binary",
+                  maxLength: 10485760,
+                  type: "string",
+                },
+              },
+              required: ["file"],
+              type: "object",
+            },
+          },
+        },
+        required: true,
+      },
+      responses: {
+        200: { description: "user image updated successfully" },
+        404: { description: "user not found" },
+      },
+      security: [{ bearerAuth: [] }],
+      summary: "update user image",
       tags: [label.toLowerCase()],
     },
   };

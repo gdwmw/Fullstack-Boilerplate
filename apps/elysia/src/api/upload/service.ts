@@ -20,6 +20,11 @@ type TResult<T> = { data: T } | { error: TError };
 
 interface IData extends IFilesModel {}
 
+export interface IPreparedUpload {
+  data: Prisma.FilesCreateInput;
+  filenames: string[];
+}
+
 const toIData = (record: FilesModel): IData => ({
   ...record,
   formats: (record.formats as null | TFormats) ?? null,
@@ -60,11 +65,12 @@ const processImage = async (buffer: Buffer, originalWidth: number): Promise<TFor
   return Object.fromEntries(processedFormats) as TFormats;
 };
 
-const deleteUploadedFile = async (filename: string) => {
+const deleteUploadedFile = async (filename: string): Promise<null | string> => {
   const filePath = join(UPLOAD_DIR, filename);
 
   try {
     await unlink(filePath);
+    return null;
   } catch (error) {
     logger.warn(
       {
@@ -75,29 +81,124 @@ const deleteUploadedFile = async (filename: string) => {
       },
       "failed to delete uploaded file from disk",
     );
+
+    return filename;
   }
+};
+
+const getFilenames = (file: Pick<IFilesModel, "filename" | "formats">): string[] => [
+  file.filename,
+  ...Object.values(file.formats ?? {}).map((dt) => dt.filename),
+];
+
+export const prepareUploadFiles = async ({ file }: { file: File }): Promise<IPreparedUpload> => {
+  await mkdir(UPLOAD_DIR, { recursive: true });
+
+  const originalFilename = file.name;
+  const extension = extname(originalFilename);
+  const filename = `${randomUUID()}${extension}`;
+  const relativePath = `uploads/${filename}`;
+  const absolutePath = join(UPLOAD_DIR, filename);
+  const fileBuffer = Buffer.from(await file.arrayBuffer());
+
+  await writeFile(absolutePath, fileBuffer);
+
+  let width: null | number = null;
+  let height: null | number = null;
+  let dominantColor: null | string = null;
+  let placeholder: null | string = null;
+  let formats: null | TFormats = null;
+  const isAllowedImageType = ALLOWED_TYPES.includes(file.type as (typeof ALLOWED_TYPES)[number]);
+
+  if (isAllowedImageType) {
+    const imageMetadata = await sharp(fileBuffer).metadata();
+    width = imageMetadata.width ?? null;
+    height = imageMetadata.height ?? null;
+
+    if (width && height) {
+      const [placeholderData, generatedFormats] = await Promise.all([getPlaiceholder(fileBuffer, { size: 32 }), processImage(fileBuffer, width)]);
+
+      placeholder = placeholderData.base64;
+      dominantColor = placeholderData.color.hex;
+      formats = generatedFormats;
+    }
+  }
+
+  return {
+    data: {
+      dominantColor,
+      filename,
+      formats: formats ? (structuredClone(formats) as unknown as Prisma.InputJsonValue) : undefined,
+      height,
+      mimetype: file.type || "application/octet-stream",
+      originalFilename,
+      path: relativePath,
+      placeholder,
+      size: file.size,
+      url: `/${relativePath}`,
+      width,
+    },
+    filenames: [filename, ...Object.values(formats ?? {}).map((dt) => dt.filename)],
+  };
+};
+
+export const createFileRecord = async ({ data, tx = prisma }: { data: Prisma.FilesCreateInput; tx?: Prisma.TransactionClient }): Promise<IData> => {
+  const fileRecord = await tx.files.create({ data });
+
+  return toIData(fileRecord);
+};
+
+export const deleteFileRecord = async ({ id, tx = prisma }: { id: string; tx?: Prisma.TransactionClient }): Promise<IData | null> => {
+  const existing = await tx.files.findUnique({ select: { id: true }, where: { id } });
+
+  if (!existing) {
+    return null;
+  }
+
+  const fileRecord = await tx.files.delete({ where: { id } });
+
+  return toIData(fileRecord);
+};
+
+export const removeUploadFiles = async (props: { file: Pick<IFilesModel, "filename" | "formats"> } | { filenames: string[] }): Promise<string[]> => {
+  const filenames = "filenames" in props ? props.filenames : getFilenames(props.file);
+  const results = await Promise.all(filenames.map((dt) => deleteUploadedFile(dt)));
+
+  return results.filter((dt): dt is string => dt !== null);
+};
+
+export const uploadFiles = async ({ file }: { file: File }): Promise<IData> => {
+  const prepared = await prepareUploadFiles({ file });
+
+  try {
+    return await createFileRecord({ data: prepared.data });
+  } catch (error) {
+    await removeUploadFiles({ filenames: prepared.filenames });
+    throw error;
+  }
+};
+
+export const deleteFiles = async ({ id }: { id: string }): Promise<IData | null> => {
+  const fileRecord = await deleteFileRecord({ id });
+
+  if (!fileRecord) {
+    return null;
+  }
+
+  await removeUploadFiles({ file: fileRecord });
+
+  return fileRecord;
 };
 
 export const service = {
   async delete({ param }: { param: TParamSchema }): Promise<TResult<IData>> {
-    const existing = await prisma.files.findUnique({ select: { id: true }, where: { id: param.id } });
+    const fileRecord = await deleteFiles({ id: param.id });
 
-    if (!existing) {
+    if (!fileRecord) {
       return { error: "fileNotFound" };
     }
 
-    const fileRecord = await prisma.files.delete({ where: { id: param.id } });
-
-    await deleteUploadedFile(fileRecord.filename);
-
-    const generatedFormats = fileRecord.formats as null | TFormats;
-
-    if (generatedFormats) {
-      const generatedFiles = Object.values(generatedFormats);
-      await Promise.all(generatedFiles.map(({ filename }) => deleteUploadedFile(filename)));
-    }
-
-    return { data: toIData(fileRecord) };
+    return { data: fileRecord };
   },
 
   async getAll({ query }: { query: TQuerySchema }): Promise<TResult<{ data: IData[]; meta: IMeta }>> {
@@ -131,59 +232,6 @@ export const service = {
   },
 
   async upload({ payload }: { payload: TUploadPayloadSchema }): Promise<TResult<IData>> {
-    await mkdir(UPLOAD_DIR, { recursive: true });
-
-    const originalFilename = payload.file.name;
-    const extension = extname(originalFilename);
-    const filename = `${randomUUID()}${extension}`;
-    const relativePath = `uploads/${filename}`;
-    const absolutePath = join(UPLOAD_DIR, filename);
-    const fileBuffer = Buffer.from(await payload.file.arrayBuffer());
-
-    await writeFile(absolutePath, fileBuffer);
-
-    let width: null | number = null;
-    let height: null | number = null;
-    let dominantColor: null | string = null;
-    let placeholder: null | string = null;
-    let formats: null | TFormats = null;
-    const isAllowedImageType = ALLOWED_TYPES.includes(payload.file.type as (typeof ALLOWED_TYPES)[number]);
-
-    if (isAllowedImageType) {
-      const imageMetadata = await sharp(fileBuffer).metadata();
-      width = imageMetadata.width ?? null;
-      height = imageMetadata.height ?? null;
-
-      if (width && height) {
-        const [placeholderData, generatedFormats] = await Promise.all([getPlaiceholder(fileBuffer, { size: 32 }), processImage(fileBuffer, width)]);
-
-        placeholder = placeholderData.base64;
-        dominantColor = placeholderData.color.hex;
-        formats = generatedFormats;
-      }
-    }
-
-    const fileRecord = await prisma.files.create({
-      data: {
-        dominantColor,
-        filename,
-        formats: formats ? (structuredClone(formats) as unknown as Prisma.InputJsonValue) : undefined,
-        height,
-        mimetype: payload.file.type || "application/octet-stream",
-        originalFilename,
-        path: relativePath,
-        placeholder,
-        size: payload.file.size,
-        url: `/${relativePath}`,
-        width,
-      },
-    });
-
-    return {
-      data: {
-        ...fileRecord,
-        formats: (fileRecord.formats as null | TFormats) ?? null,
-      },
-    };
+    return { data: await uploadFiles({ file: payload.file }) };
   },
 };

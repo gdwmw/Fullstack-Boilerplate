@@ -1,5 +1,6 @@
 import Elysia from "elysia";
 
+import { uploadSchema } from "@/src/api/upload/schema";
 import { responseMessage } from "@/src/constants/responseMessage";
 import { SUCCESS_RESPONSE } from "@/src/constants/responseTemplate";
 import { errorHandler } from "@/src/utils/errorHandler";
@@ -48,6 +49,22 @@ export const usersRoutes = new Elysia({ prefix: "/users" })
       return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).retrieved });
     },
     { detail: docs(LABEL).getById },
+  )
+
+  .put(
+    "/:id/image",
+    async ({ body, params, set }) => {
+      const param = paramSchema.parse(params);
+      const payload = uploadSchema.parse(body);
+      const res = await service.updateImage({ param, payload });
+
+      if ("error" in res) {
+        return error(res.error, set);
+      }
+
+      return SUCCESS_RESPONSE({ data: res.data, message: responseMessage(LABEL).updated });
+    },
+    { detail: docs(LABEL).updateImage },
   )
 
   .put(

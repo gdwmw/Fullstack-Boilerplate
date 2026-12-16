@@ -1,5 +1,7 @@
 import { IMeta, USER_OMIT_FIELDS } from "@repo/types";
 
+import { createFileRecord, deleteFileRecord, prepareUploadFiles, removeUploadFiles } from "@/src/api/upload/service";
+import { TUploadPayloadSchema } from "@/src/api/upload/type";
 import { UsersGetPayload } from "@/src/generated/prisma/models";
 import { prisma } from "@/src/libs/prisma";
 import { createPaginationMeta } from "@/src/utils/pagination";
@@ -73,5 +75,41 @@ export const service = {
         where: { id: param.id },
       }),
     };
+  },
+
+  async updateImage({ param, payload }: { param: TParamSchema; payload: TUploadPayloadSchema }): Promise<TResult<TUser>> {
+    const existing = await prisma.users.findUnique({
+      select: { id: true, imageId: true },
+      where: { id: param.id },
+    });
+
+    if (!existing) {
+      return { error: "userNotFound" };
+    }
+
+    const prepared = await prepareUploadFiles({ file: payload.file });
+
+    const transactionResult = await prisma
+      .$transaction(async (tx) => {
+        const newFile = await createFileRecord({ data: prepared.data, tx });
+        const updatedUser = await tx.users.update({
+          ...USER_QUERY,
+          data: { imageId: newFile.id },
+          where: { id: param.id },
+        });
+        const oldFile = existing.imageId ? await deleteFileRecord({ id: existing.imageId, tx }) : null;
+
+        return { oldFile, updatedUser };
+      })
+      .catch(async (error) => {
+        await removeUploadFiles({ filenames: prepared.filenames });
+        throw error;
+      });
+
+    if (transactionResult.oldFile) {
+      await removeUploadFiles({ file: transactionResult.oldFile });
+    }
+
+    return { data: transactionResult.updatedUser };
   },
 };

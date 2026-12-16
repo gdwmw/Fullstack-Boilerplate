@@ -30,6 +30,17 @@ export const PUTUsers = ({ param, payload }: { param: { id: string }; payload: I
     payload,
   });
 
+export const PUTUsersImage = ({ param, payload }: { param: { id: string }; payload: { file: File } }): Promise<ISuccessResponse<IUsersModel>> => {
+  const formData = new FormData();
+  formData.append("file", payload.file);
+
+  return putApi<IUsersModel>({
+    endpoint: `/users/${param.id}/image`,
+    label,
+    payload: formData,
+  });
+};
+
 export const DELETEUsers = ({ param }: { param: { id: string } }): Promise<ISuccessResponse<IUsersModel>> =>
   deleteApi<IUsersModel>({
     endpoint: `/users/${param.id}`,
