@@ -16,7 +16,7 @@ const PROFILE_UPDATE_DATA = {
   username: "playupd",
 };
 
-const PROTECTED_PATHS_DATA = ["/user-example", "/admin-example", "/profile", "/password/change"] as const;
+const PROTECTED_PATHS_DATA = ["/user-example", "/admin-example", "/profile", "/password/update"] as const;
 
 const TEMP_PASSWORD = "Playwright*456";
 
@@ -64,8 +64,8 @@ const updateProfile = async (page: Page, data: typeof CREDENTIALS | typeof PROFI
   ]);
 };
 
-const changePassword = async (page: Page, oldPassword: string, newPassword: string): Promise<void> => {
-  await page.goto("/password/change");
+const updatePassword = async (page: Page, oldPassword: string, newPassword: string): Promise<void> => {
+  await page.goto("/password/update");
   await page.locator('input[name="oldPassword"]').fill(oldPassword);
   await page.locator('input[name="newPassword"]').fill(newPassword);
   await page.locator('input[name="confirmPassword"]').fill(newPassword);
@@ -113,7 +113,7 @@ test.describe("auth", () => {
     });
 
     test("user can update password", async ({ page }) => {
-      await changePassword(page, CREDENTIALS.password, TEMP_PASSWORD);
+      await updatePassword(page, CREDENTIALS.password, TEMP_PASSWORD);
 
       await login(page, TEMP_PASSWORD);
       await expect(page.getByRole("link", { name: "User Session" })).toBeVisible();
@@ -132,7 +132,7 @@ test.describe("auth", () => {
     test("restore", async ({ page }) => {
       await updateProfile(page, CREDENTIALS);
 
-      await changePassword(page, TEMP_PASSWORD, CREDENTIALS.password);
+      await updatePassword(page, TEMP_PASSWORD, CREDENTIALS.password);
 
       await login(page);
       await expect(page.getByRole("link", { name: "User Session" })).toBeVisible();

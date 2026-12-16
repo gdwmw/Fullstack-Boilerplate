@@ -52,7 +52,7 @@ const FORM_FIELDS_DATA: IFormField[] = [
   },
 ];
 
-export const ChangePasswordModules: FC = (): ReactElement => {
+export const UpdatePasswordModules: FC = (): ReactElement => {
   const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | undefined>("");
 
@@ -65,10 +65,10 @@ export const ChangePasswordModules: FC = (): ReactElement => {
     resolver: zodResolver(changePasswordFormSchema),
   });
 
-  const changePasswordMutation = useMutation({
+  const updatePasswordMutation = useMutation({
     mutationFn: async (dt: TChangePasswordFormSchema) => {
-      const { confirmPassword: _confirmPassword, ...changePasswordPayload } = dt;
-      await POSTChangePassword({ payload: changePasswordPayload });
+      const { confirmPassword: _confirmPassword, ...updatePasswordPayload } = dt;
+      await POSTChangePassword({ payload: updatePasswordPayload });
       await POSTLogout();
       signOut();
       return true;
@@ -76,17 +76,17 @@ export const ChangePasswordModules: FC = (): ReactElement => {
     onError: (error) => {
       const axiosError = error as AxiosError<IErrorResponse>;
       setErrorMessage(axiosError.response?.data?.message ?? "Couldn't update your password. Please try again.");
-      logTemplate.WARN("failed to change password!", "auth/change-password");
+      logTemplate.WARN("failed to update password!", "auth/update-password");
     },
     onSuccess: () => {
-      logTemplate.SUCCESS("password changed!", "auth/change-password");
+      logTemplate.SUCCESS("password updated!", "auth/update-password");
       reset();
     },
   });
 
   const onSubmit: SubmitHandler<TChangePasswordFormSchema> = (dt) => {
     setErrorMessage("");
-    changePasswordMutation.mutate(dt);
+    updatePasswordMutation.mutate(dt);
   };
 
   return (
@@ -107,7 +107,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
           <ExampleInput
             autoComplete={dt.autoComplete}
             color="default"
-            disabled={changePasswordMutation.isPending}
+            disabled={updatePasswordMutation.isPending}
             errorMessage={errors[dt.name]?.message}
             icon={passwordVisibility ? <Eye size={17} /> : <EyeOff size={17} />}
             iconOnClick={() => setPasswordVisibility((prev) => !prev)}
@@ -126,8 +126,8 @@ export const ChangePasswordModules: FC = (): ReactElement => {
         <SubmitButton
           className="w-full"
           color="black"
-          disabled={changePasswordMutation.isPending}
-          label={changePasswordMutation.isPending ? "Updating…" : "Update Password"}
+          disabled={updatePasswordMutation.isPending}
+          label={updatePasswordMutation.isPending ? "Updating…" : "Update Password"}
           size="md"
           variant="solid"
         />

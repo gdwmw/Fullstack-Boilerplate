@@ -294,14 +294,14 @@ export const Main: FC = (): ReactElement => {
               size: "md",
               variant: "ghost",
             })}
-            href="/password/change"
+            href="/password/update"
             onClick={(e) => {
               if (updateProfileMutation.isPending) {
                 e.preventDefault();
               }
             }}
           >
-            Change Password
+            Update Password
           </Link>
 
           <SubmitButton
