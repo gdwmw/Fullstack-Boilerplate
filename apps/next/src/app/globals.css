@@ -4,8 +4,8 @@
 @custom-variant coarse (@media (pointer: coarse));
 
 @theme inline {
-  --font-geistMono: var(--font-geist-sans);
-  --font-geistSans: var(--font-geist-mono);
+  --font-geistMono: var(--font-geist-mono);
+  --font-geistSans: var(--font-geist-sans);
   --font-inter: var(--font-inter);
   --font-roboto: var(--font-roboto);
 }

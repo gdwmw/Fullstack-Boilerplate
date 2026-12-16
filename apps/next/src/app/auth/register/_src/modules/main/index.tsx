@@ -92,7 +92,6 @@ export const Main: FC = (): ReactElement => {
 
   const {
     formState: { errors },
-    getValues,
     handleSubmit,
     register,
     reset,
@@ -122,12 +121,6 @@ export const Main: FC = (): ReactElement => {
 
   const onSubmit: SubmitHandler<TRegisterFormSchema> = (dt) => {
     setErrorMessage("");
-
-    if (getValues("password") !== getValues("confirmPassword")) {
-      setErrorMessage("Passwords don't match. Check both fields.");
-      return;
-    }
-
     registerMutation.mutate(dt);
   };
 
@@ -176,7 +169,7 @@ export const Main: FC = (): ReactElement => {
           ))}
         </div>
 
-        {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
+        {errorMessage ? <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span> : null}
 
         <SubmitButton
           className="w-full"

@@ -58,7 +58,6 @@ export const ChangePasswordModules: FC = (): ReactElement => {
 
   const {
     formState: { errors },
-    getValues,
     handleSubmit,
     register,
     reset,
@@ -87,12 +86,6 @@ export const ChangePasswordModules: FC = (): ReactElement => {
 
   const onSubmit: SubmitHandler<TChangePasswordFormSchema> = (dt) => {
     setErrorMessage("");
-
-    if (getValues("newPassword") !== getValues("confirmPassword")) {
-      setErrorMessage("New passwords don't match. Check both fields.");
-      return;
-    }
-
     changePasswordMutation.mutate(dt);
   };
 
@@ -128,7 +121,7 @@ export const ChangePasswordModules: FC = (): ReactElement => {
           />
         ))}
 
-        {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
+        {errorMessage ? <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span> : null}
 
         <SubmitButton
           className="w-full"

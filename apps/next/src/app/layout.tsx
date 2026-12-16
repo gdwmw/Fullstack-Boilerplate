@@ -49,7 +49,7 @@ const HomeLayout: FC<T> = (props): ReactElement => (
         <ReactQueryProvider>
           <NextAuthProvider>
             {props.children}
-            {(process.env.NODE_ENV === "development" || clientEnv.NEXT_PUBLIC_DEBUG_MODE) && <APIHealth />}
+            {process.env.NODE_ENV === "development" || clientEnv.NEXT_PUBLIC_DEBUG_MODE ? <APIHealth /> : null}
           </NextAuthProvider>
         </ReactQueryProvider>
       </NextThemesProvider>

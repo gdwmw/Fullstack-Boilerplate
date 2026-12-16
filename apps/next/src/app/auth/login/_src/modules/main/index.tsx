@@ -8,7 +8,7 @@ import { ArrowLeftRight, Eye, EyeOff } from "lucide-react";
 import { signIn } from "next-auth/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { FC, ReactElement, useState } from "react";
+import { FC, ReactElement, useMemo, useState } from "react";
 import { SubmitHandler, useForm } from "react-hook-form";
 
 import { ExampleA, ExampleATWM } from "@/src/components/elements/example/A/ExampleA";
@@ -23,13 +23,15 @@ export const Main: FC = (): ReactElement => {
   const [passwordVisibility, setPasswordVisibility] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
 
+  const resolver = useMemo(() => zodResolver(loginFormSchema(loginWithEmail)), [loginWithEmail]);
+
   const {
     formState: { errors },
     handleSubmit,
     register,
     reset,
   } = useForm<TLoginFormSchema>({
-    resolver: zodResolver(loginFormSchema(loginWithEmail)),
+    resolver,
   });
 
   const loginMutation = useMutation({
@@ -129,7 +131,7 @@ export const Main: FC = (): ReactElement => {
           {...register("password")}
         />
 
-        {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
+        {errorMessage ? <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span> : null}
 
         <SubmitButton
           className="w-full"

@@ -150,15 +150,14 @@ export const Main: FC = (): ReactElement => {
       let imageId: null | string | undefined = currentUser.imageId;
 
       if (dt.image && dt.image.length > 0) {
-        if (currentUser.imageId) {
-          await DELETEUpload({ param: { id: currentUser.imageId } });
-        }
-
-        const uploadResponse = await POSTUpload({
-          payload: {
-            file: dt.image[0],
-          },
-        });
+        const [, uploadResponse] = await Promise.all([
+          currentUser.imageId ? DELETEUpload({ param: { id: currentUser.imageId } }) : Promise.resolve(),
+          POSTUpload({
+            payload: {
+              file: dt.image[0],
+            },
+          }),
+        ]);
 
         if (!uploadResponse.data) {
           logTemplate.WARN("failed to upload profile image!", "upload");
@@ -191,19 +190,20 @@ export const Main: FC = (): ReactElement => {
       logTemplate.WARN("failed to update profile!", "auth/profile");
     },
     onSuccess: async (res) => {
-      await session.update({
-        user: {
-          ...session.data?.user,
-          email: res.email,
-          image: res.image,
-          imageId: res.imageId,
-          name: res.name,
-          phone: res.phone,
-          username: res.username,
-        },
-      });
-
-      await queryClient.invalidateQueries({ queryKey: ["me"] });
+      await Promise.all([
+        session.update({
+          user: {
+            ...session.data?.user,
+            email: res.email,
+            image: res.image,
+            imageId: res.imageId,
+            name: res.name,
+            phone: res.phone,
+            username: res.username,
+          },
+        }),
+        queryClient.invalidateQueries({ queryKey: ["me"] }),
+      ]);
       logTemplate.SUCCESS("profile updated!", "auth/profile");
       window.location.reload();
     },
@@ -282,7 +282,7 @@ export const Main: FC = (): ReactElement => {
           ))}
         </div>
 
-        {errorMessage && <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span>}
+        {errorMessage ? <span className="rounded-lg border border-red-500 px-3 py-2 text-center text-xs text-red-600">{errorMessage}</span> : null}
 
         <div
           className="

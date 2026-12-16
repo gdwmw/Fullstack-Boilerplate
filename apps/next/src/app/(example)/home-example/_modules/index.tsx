@@ -20,7 +20,7 @@ export const HomeModules: FC = async (): Promise<ReactElement> => {
 
         <div className="flex shrink-0 items-center gap-2">
           <ChangeThemeButton className="size-10 p-0" color="blue" cookie={themeCookie?.value ?? ""} size="sm" variant="outline" />
-          {session && <LogoutButton className="size-10 p-0" color="gray" size="sm" variant="solid" />}
+          {session ? <LogoutButton className="size-10 p-0" color="gray" size="sm" variant="solid" /> : null}
         </div>
       </div>
 
