@@ -1,7 +1,7 @@
 "use client";
 
 import { parseDurationToMs } from "@repo/utils";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import { SessionProvider, signOut, useSession } from "next-auth/react";
 import { FC, PropsWithChildren, ReactElement, useEffect } from "react";
 
@@ -44,7 +44,6 @@ const RefreshSessionGuard: FC = (): null | ReactElement => {
 
 const AccessTokenRefreshGuard: FC = (): null | ReactElement => {
   const session = useSession();
-  const queryClient = useQueryClient();
 
   const refreshTokenMutation = useMutation({
     mutationFn: (refreshToken: string) => POSTRefresh({ payload: { encryptedRefreshToken: refreshToken } }),
@@ -100,8 +99,6 @@ const AccessTokenRefreshGuard: FC = (): null | ReactElement => {
             status: session.data?.user?.status ?? "authenticated",
           },
         });
-
-        queryClient.invalidateQueries();
       } catch {
         signOut();
       }
