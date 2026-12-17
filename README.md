@@ -89,7 +89,7 @@ bun run base64
 bun run migrate
 ```
 
-> For production/deploy use `bun --filter elysia migrate:deploy` (non-interactive).
+> For production/deploy use `bun run migrate:deploy` (non-interactive).
 
 7. **Run development mode**
 
