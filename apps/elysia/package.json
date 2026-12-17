@@ -9,7 +9,7 @@
     "migrate": "prisma migrate dev",
     "migrate:deploy": "prisma migrate deploy",
     "format": "prisma format --schema prisma",
-    "reset": "prisma migrate reset --force",
+    "reset": "prisma migrate reset",
     "vitest": "vitest",
     "vitest:run": "vitest run",
     "check-types": "tsc --noEmit",

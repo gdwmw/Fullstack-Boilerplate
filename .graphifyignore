@@ -37,3 +37,8 @@ graphify-out/
 dist/
 storybook-static/
 node_modules/
+
+# Generated code & templates — not hand-written source
+apps/elysia/src/generated/
+**/*.prisma
+apps/next/_src.example/

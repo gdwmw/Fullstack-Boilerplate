@@ -14,7 +14,7 @@ export const swaggerPlugin = swagger({
     info: {
       description: "Fullstack boilerplate REST API built with Elysia.js, Prisma (PostgreSQL), Redis, and JWT authentication",
       title: "Fullstack Boilerplate API",
-      version: "1.0.0",
+      version: "0.1.0",
     },
     tags: [
       { description: "register, login, refresh, logout, and password management", name: "authentication" },

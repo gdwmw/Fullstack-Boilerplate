@@ -7,7 +7,7 @@ const ALLOWED_ORIGINS = new Set(env.CORS_ORIGINS);
 export const corsPlugin = cors({
   allowedHeaders: ["Content-Type", "Authorization"],
   credentials: true,
-  methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+  methods: ["GET", "POST", "PUT", "PATCH", "DELETE"],
   origin: (request) => {
     const requestOrigin = request.headers.get("origin");
 
