@@ -1,0 +1,18 @@
+flowchart TD
+    A["LoginModules (server component)"] --> B["getAllSession()"]
+    B --> C{"session?.user?.status?"}
+    C -- "yes" --> D["redirect('/')"]
+    C -- "no / undefined" --> E["render <Main />"]
+    E --> F["Main (client component)"]
+    F --> G["loginWithEmail state → zodResolver(loginFormSchema(loginWithEmail))"]
+    G --> H{"toggle 'Use email/username instead'?"}
+    H -- "click" --> I["reset passwordVisibility + errorMessage + form → re-render with new schema"]
+    I --> G
+    G --> J["handleSubmit → onSubmit"]
+    J --> K["loginMutation.mutate(dt)"]
+    K --> L["signIn('credentials', identifier, method=email|username, password, redirect:false)"]
+    L --> M{"res?.ok?"}
+    M -- "no" --> N["throw Error(res.error ?? fallback)"]
+    N --> O["onError → setErrorMessage + logTemplate.WARN('auth/login')"]
+    O --> P["show errorMessage banner"]
+    M -- "yes" --> Q["onSuccess → logTemplate.SUCCESS → router.push('/') → router.refresh() → reset()"]

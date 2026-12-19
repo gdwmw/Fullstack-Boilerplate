@@ -1,0 +1,68 @@
+{
+  "name": "turborepo",
+  "version": "0.1.0",
+  "private": true,
+  "license": "MIT",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "ready": "bun run cpenv && bun run generate",
+    "dev": "turbo run dev",
+    "build": "turbo run build",
+    "start:next": "bun --filter next start",
+    "start:elysia": "bun --filter elysia start",
+    "generate": "bun --filter elysia generate",
+    "migrate": "cd apps/elysia && bun run migrate",
+    "migrate:deploy": "bun --filter elysia migrate:deploy",
+    "format": "bun --filter elysia format",
+    "reset": "cd apps/elysia && bun run reset",
+    "storybook": "bun --filter next storybook",
+    "storybook:build": "turbo run storybook:build",
+    "storybook:start": "bun --filter next storybook:start",
+    "test": "turbo run test",
+    "playwright": "bun --filter next playwright",
+    "playwright:ui": "bun --filter next playwright:ui",
+    "check-types": "turbo run check-types",
+    "lint": "turbo run lint",
+    "lint:fix": "turbo run lint:fix",
+    "prettier": "turbo run prettier",
+    "cpenv": "turbo run cpenv",
+    "base64": "openssl rand -base64 64",
+    "commit": "git-cz",
+    "prepare": "husky"
+  },
+  "dependencies": {
+    "@hapi/iron": "7.0.1",
+    "date-fns": "^4.4.0",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@commitlint/cli": "^21.3.0",
+    "@repo/eslint-config": "*",
+    "commitizen": "^6.1.0",
+    "cz-git": "^1.14.1",
+    "eslint": "^10.17.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^17.7.0",
+    "prettier": "3.10.3",
+    "turbo": "^2.11.14",
+    "typescript": "6.0.3"
+  },
+  "config": {
+    "commitizen": {
+      "path": "node_modules/cz-git"
+    }
+  },
+  "devEngines": {
+    "packageManager": {
+      "name": "bun",
+      "version": "1.5.0"
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

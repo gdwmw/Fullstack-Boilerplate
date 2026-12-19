@@ -1,0 +1,34 @@
+{
+  "name": "@repo/eslint-config",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./base": "./src/base.js",
+    "./elysia": "./src/elysia.js",
+    "./next": "./src/next.js",
+    "./utils": "./src/utils.js"
+  },
+  "scripts": {
+    "lint": "bun lint --no-script --max-warnings 0 --type-aware",
+    "lint:fix": "bun lint --no-script --fix",
+    "prettier": "bun fmt"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@next/eslint-plugin-next": "16.5.1",
+    "@tanstack/eslint-plugin-query": "^5.108.7",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-better-tailwindcss": "^4.12.0",
+    "eslint-plugin-only-warn": "1.2.1",
+    "eslint-plugin-perfectionist": "^5.14.0",
+    "eslint-plugin-prettier": "^5.5.7",
+    "eslint-plugin-react": "^7.37.5",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "eslint-plugin-storybook": "^11.0.5",
+    "eslint-plugin-turbo": "2.11.14",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "17.15.0",
+    "typescript-eslint": "^8.76.0"
+  }
+}
