@@ -142,7 +142,7 @@ bun run dev
 
 - **`bun run playwright`**: run E2E tests with Playwright
 - **`bun run playwright:ui`**: run Playwright E2E tests with the UI
-- **`bun run vitest:run`**: run unit tests with Vitest
+- **`bun run test`**: run unit tests with Bun
 
 ### 🔍 Quality Checks
 

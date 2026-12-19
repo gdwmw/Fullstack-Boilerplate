@@ -1,16 +1,16 @@
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it, mock } from "bun:test";
 
 import { inputValidations } from "../inputValidations";
 
 type TKeyEventMock = {
   key: string;
-  preventDefault: ReturnType<typeof vi.fn>;
+  preventDefault: ReturnType<typeof mock>;
 };
 
 const createKeyEventMock = (key: string): TKeyEventMock =>
   ({
     key,
-    preventDefault: vi.fn(),
+    preventDefault: mock(),
   }) as TKeyEventMock;
 
 describe("inputValidations", () => {

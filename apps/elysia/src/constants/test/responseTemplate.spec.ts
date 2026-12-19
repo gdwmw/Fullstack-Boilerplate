@@ -1,16 +1,4 @@
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("@/src/generated/prisma/client", () => ({
-  Prisma: {
-    PrismaClientKnownRequestError: class PrismaClientKnownRequestError extends Error {
-      code: string;
-      constructor(message: string, { code }: { clientVersion?: string; code: string }) {
-        super(message);
-        this.code = code;
-      }
-    },
-  },
-}));
+import { describe, expect, it } from "bun:test";
 
 import { ERROR_RESPONSE, SUCCESS_RESPONSE } from "@/src/constants/responseTemplate";
 

@@ -21,7 +21,7 @@
     "storybook": "bun --filter next storybook",
     "storybook:build": "turbo run storybook:build",
     "storybook:start": "bun --filter next storybook:start",
-    "vitest:run": "turbo run vitest:run",
+    "test": "turbo run test",
     "playwright": "bun --filter next playwright",
     "playwright:ui": "bun --filter next playwright:ui",
     "check-types": "turbo run check-types",
@@ -42,7 +42,6 @@
     "@hapi/iron": "7.0.1",
     "date-fns": "^4.4.0",
     "sharp": "^0.35.6",
-    "vitest": "^5.1.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -63,7 +62,7 @@
   "devEngines": {
     "packageManager": {
       "name": "bun",
-      "version": "1.4.5"
+      "version": "1.5.0"
     }
   }
 }
