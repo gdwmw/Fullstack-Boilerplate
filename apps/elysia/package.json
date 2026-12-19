@@ -13,8 +13,8 @@
     "reset": "prisma migrate reset",
     "test": "bun test",
     "check-types": "tsc --noEmit",
-    "lint": "eslint --max-warnings 0",
-    "lint:fix": "eslint --fix",
+    "lint": "bun lint --no-script --max-warnings 0 --type-aware",
+    "lint:fix": "bun lint --no-script --fix",
     "prettier": "bun fmt",
     "cpenv": "cp .env.example .env"
   },
