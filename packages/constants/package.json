@@ -1,16 +1,16 @@
 {
   "name": "@repo/constants",
   "version": "0.1.0",
-  "type": "module",
   "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
   "scripts": {
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
-    "prettier": "prettier --write .",
+    "prettier": "bun fmt",
     "check-types": "tsc --noEmit"
-  },
-  "exports": {
-    ".": "./src/index.ts"
   },
   "dependencies": {
     "@repo/types": "*"

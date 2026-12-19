@@ -41,5 +41,8 @@ yarn-error.log*
 .devin/
 graphify-out/
 
+# Prisma generated
+apps/elysia/src/generated/
+
 # Vitest reports and artifacts
 .vitest/

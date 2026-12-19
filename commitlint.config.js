@@ -1,6 +1,6 @@
-const { defineConfig } = require("cz-git");
+import { defineConfig } from "cz-git";
 
-module.exports = defineConfig({
+export default defineConfig({
   prompt: {
     aiNumber: 1,
     alias: { fd: "docs: fix typos" },

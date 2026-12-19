@@ -15,7 +15,7 @@
     "check-types": "tsc --noEmit",
     "lint": "eslint --max-warnings 0",
     "lint:fix": "eslint --fix",
-    "prettier": "prettier --write .",
+    "prettier": "bun fmt",
     "vercel": "vercel --prod",
     "vercel:link": "vercel link",
     "vercel:pull": "vercel env pull .env",
