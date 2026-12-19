@@ -100,13 +100,18 @@ This block is written and re-added by `turbo` before repository-scoped commands 
 - Any non-static `className` (multiple parts, conditions, dynamic values) MUST use `twm(...)` from `@/src/libs/twm`. No raw ternaries/`&&`/template literals/`join(" ")` in `className`. Conditional classes go inside `twm(...)` (`&&`/ternaries; falsy dropped, conflicts merged). Fully static strings stay plain.
 - No `aria-*` attributes; prefer semantic HTML.
 
+## Conditional rendering
+
+- Conditional JSX MUST use ternary with `null` fallback: `condition ? <Component /> : null`. Never use `condition && <Component />` for JSX children or ReactNode props.
+- Boolean logic outside JSX (for example inside `twm(...)`, event handlers, or variable assignments) is unaffected.
+
 ## Safety and lint
 
 - Avoid non-null statements (`!`) unless existence is guaranteed and the reason is clear.
 
 ## Verification and final report
 
-- Run relevant checks (lint:fix, check-types) for changed files/behavior; if a check cannot run, say so.
+- Run relevant checks (lint:fix, check-types) for changed files/behavior; run `lint:fix` instead of plain `lint` so issues are auto-fixed instead of extra manual work; if a check cannot run, say so.
 - In the final response, report relevant inconsistencies found in existing or changed code.
 
 <!-- END:my-agent-instructions -->
