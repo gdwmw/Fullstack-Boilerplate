@@ -12,7 +12,7 @@
     "format": "prisma format --schema prisma",
     "reset": "prisma migrate reset",
     "test": "bun test",
-    "check-types": "tsc --noEmit",
+    "check-types": "bun check",
     "lint": "bun lint --no-script --max-warnings 0 --type-aware",
     "lint:fix": "bun lint --no-script --fix",
     "prettier": "bun fmt",
