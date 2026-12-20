@@ -11,10 +11,11 @@ import { ExampleLabel, IExampleLabel } from "./elements/ExampleLabel";
 
 import "@/src/styles/datepicker.css";
 
-interface I extends Omit<DatePickerProps, "className">, Omit<IExampleLabel, "children" | "className"> {
+interface I extends Omit<DatePickerProps, "className" | "wrapperClassName">, Omit<IExampleLabel, "children" | "className"> {
   className?: {
     container?: string;
     datepicker?: string;
+    datepickerWrapperClassName?: string;
   } & IExampleLabel["className"];
 }
 
@@ -29,7 +30,7 @@ const ExampleDatePickerTWM = ({ className, disabled }: Omit<I, "color" | "label"
     className?.datepicker,
   );
 
-export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMessage, label, wrapperClassName, ...props }): ReactElement => (
+export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMessage, label, ...props }): ReactElement => (
   <ExampleInputsContainer className={className?.container}>
     <ExampleLabel
       className={{ fieldset: className?.fieldset, legend: className?.legend }}
@@ -41,7 +42,7 @@ export const ExampleDatePicker: FC<I> = ({ className, color, disabled, errorMess
       <DatePicker
         className={ExampleDatePickerTWM({ className, disabled })}
         disabled={disabled}
-        wrapperClassName={twm("w-full", wrapperClassName)}
+        wrapperClassName={twm("w-full", className?.datepickerWrapperClassName)}
         {...(props as DatePickerProps)}
       />
     </ExampleLabel>
