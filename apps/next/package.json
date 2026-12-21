@@ -16,11 +16,7 @@
     "lint": "bun lint --no-script --max-warnings 0 --type-aware",
     "lint:fix": "bun lint --no-script --fix",
     "prettier": "bun fmt",
-    "vercel": "vercel --prod",
-    "vercel:link": "vercel link",
-    "vercel:pull": "vercel env pull .env",
-    "cpenv": "cp .env.example .env",
-    "clean": "rimraf .next"
+    "cpenv": "cp .env.example .env"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.24",

@@ -56,13 +56,8 @@
       "path": "node_modules/cz-git"
     }
   },
-  "devEngines": {
-    "packageManager": {
-      "name": "bun",
-      "version": "1.5.0"
-    }
-  },
   "engines": {
     "node": ">=24"
-  }
+  },
+  "packageManager": "bun@1.5.0"
 }

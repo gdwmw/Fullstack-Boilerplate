@@ -1,7 +1,7 @@
 # syntax=docker/dockerfile:1
 
-ARG BUN_VERSION=1.4.5-slim
-ARG TURBO_VERSION=2.11.14
+ARG BUN_VERSION=1.5.0-slim
+ARG TURBO_VERSION=2.11.17
 
 # ------------------------------------------------------------------
 # Base: shared Bun runtime for every stage (pulled once, layers shared)
