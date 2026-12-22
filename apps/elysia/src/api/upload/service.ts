@@ -26,7 +26,7 @@ export interface IPreparedUpload {
   keys: string[];
 }
 
-const toIData = (record: FilesModel): IData => ({
+export const toIData = (record: FilesModel): IData => ({
   ...record,
   formats: (record.formats as null | TFormats) ?? null,
 });
