@@ -41,6 +41,11 @@ const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
   REDIS_URL: z.string().min(1, "REDIS_URL is required"),
   REFRESH_TOKEN_SECRET: z.string().min(32, "REFRESH_TOKEN_SECRET must be at least 32 characters"),
+  S3_ACCESS_KEY: z.string().min(1, "S3_ACCESS_KEY is required"),
+  S3_BUCKET: z.string().min(1, "S3_BUCKET is required"),
+  S3_ENDPOINT: z.url("S3_ENDPOINT must be a valid URL"),
+  S3_REGION: z.string().min(1).default("ap-southeast-1"),
+  S3_SECRET_KEY: z.string().min(1, "S3_SECRET_KEY is required"),
 });
 
 const parsed = envSchema.safeParse(process.env);

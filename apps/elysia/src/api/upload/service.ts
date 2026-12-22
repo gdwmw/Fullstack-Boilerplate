@@ -1,8 +1,8 @@
 import { ALLOWED_TYPES, IMAGE_FORMATS } from "@repo/constants";
 import { IFilesModel, IMeta, TFormats } from "@repo/types";
 import { randomUUID } from "crypto";
-import { mkdir, unlink, writeFile } from "fs/promises";
-import { extname, join } from "path";
+import { format } from "date-fns";
+import { extname } from "path";
 import { getPlaiceholder } from "plaiceholder";
 import sharp from "sharp";
 
@@ -10,6 +10,7 @@ import { Prisma } from "@/src/generated/prisma/client";
 import { FilesModel } from "@/src/generated/prisma/models";
 import { logger } from "@/src/libs/pino";
 import { prisma } from "@/src/libs/prisma";
+import { s3, S3_KEY_PREFIX } from "@/src/libs/s3";
 import { createPaginationMeta } from "@/src/utils/pagination";
 
 import { TParamSchema, TQuerySchema, TUploadPayloadSchema } from "./type";
@@ -22,7 +23,7 @@ interface IData extends IFilesModel {}
 
 export interface IPreparedUpload {
   data: Prisma.FilesCreateInput;
-  filenames: string[];
+  keys: string[];
 }
 
 const toIData = (record: FilesModel): IData => ({
@@ -30,22 +31,22 @@ const toIData = (record: FilesModel): IData => ({
   formats: (record.formats as null | TFormats) ?? null,
 });
 
-const UPLOAD_DIR = join(process.cwd(), "uploads");
+const toObjectUrl = (key: string) => `/${key}`;
 
-const processImage = async (buffer: Buffer, originalWidth: number): Promise<TFormats> => {
+const processImage = async (buffer: Buffer, originalWidth: number, id: string, datePrefix: string): Promise<TFormats> => {
   const formatsToGenerate = IMAGE_FORMATS.filter((dt) => originalWidth > dt.width);
 
   const processedFormats = await Promise.all(
     formatsToGenerate.map(async (dt) => {
-      const filename = `${randomUUID()}.webp`;
-      const relativePath = `uploads/${filename}`;
-      const filePath = join(UPLOAD_DIR, filename);
       const { data, info } = await sharp(buffer)
         .resize({ width: dt.width, withoutEnlargement: true })
         .webp({ quality: 80 })
         .toBuffer({ resolveWithObject: true });
 
-      await writeFile(filePath, data);
+      const filename = `${id}.webp`;
+      const key = `${S3_KEY_PREFIX}/${datePrefix}/${dt.name}/${filename}`;
+
+      await s3.write(key, data, { type: "image/webp" });
 
       return [
         dt.name,
@@ -53,9 +54,9 @@ const processImage = async (buffer: Buffer, originalWidth: number): Promise<TFor
           filename,
           height: info.height,
           mimetype: "image/webp",
-          path: relativePath,
+          path: key,
           size: info.size,
-          url: `/${relativePath}`,
+          url: toObjectUrl(key),
           width: info.width,
         },
       ] as const;
@@ -65,81 +66,83 @@ const processImage = async (buffer: Buffer, originalWidth: number): Promise<TFor
   return Object.fromEntries(processedFormats) as TFormats;
 };
 
-const deleteUploadedFile = async (filename: string): Promise<null | string> => {
-  const filePath = join(UPLOAD_DIR, filename);
-
+const deleteObject = async (key: string): Promise<null | string> => {
   try {
-    await unlink(filePath);
+    await s3.delete(key);
     return null;
   } catch (error) {
     logger.warn(
       {
         error,
-        filename,
-        filePath,
+        key,
         scope: "upload",
       },
-      "failed to delete uploaded file from disk",
+      "failed to delete uploaded file from object storage",
     );
 
-    return filename;
+    return key;
   }
 };
 
-const getFilenames = (file: Pick<IFilesModel, "filename" | "formats">): string[] => [
-  file.filename,
-  ...Object.values(file.formats ?? {}).map((dt) => dt.filename),
-];
+const getKeys = (file: Pick<IFilesModel, "formats" | "path">): string[] => [file.path, ...Object.values(file.formats ?? {}).map((dt) => dt.path)];
 
 export const prepareUploadFiles = async ({ file }: { file: File }): Promise<IPreparedUpload> => {
-  await mkdir(UPLOAD_DIR, { recursive: true });
-
-  const originalFilename = file.name;
-  const extension = extname(originalFilename);
-  const filename = `${randomUUID()}${extension}`;
-  const relativePath = `uploads/${filename}`;
-  const absolutePath = join(UPLOAD_DIR, filename);
+  const id = randomUUID();
+  const extension = extname(file.name);
+  const datePrefix = format(new Date(), "yyyy/MM/dd");
+  const filename = `${id}${extension}`;
+  const originalKey = `${S3_KEY_PREFIX}/${datePrefix}/${filename}`;
   const fileBuffer = Buffer.from(await file.arrayBuffer());
+  const writtenKeys = [originalKey];
 
-  await writeFile(absolutePath, fileBuffer);
+  try {
+    await s3.write(originalKey, fileBuffer, { type: file.type || "application/octet-stream" });
 
-  let width: null | number = null;
-  let height: null | number = null;
-  let dominantColor: null | string = null;
-  let placeholder: null | string = null;
-  let formats: null | TFormats = null;
-  const isAllowedImageType = ALLOWED_TYPES.includes(file.type as (typeof ALLOWED_TYPES)[number]);
+    let width: null | number = null;
+    let height: null | number = null;
+    let dominantColor: null | string = null;
+    let placeholder: null | string = null;
+    let formats: null | TFormats = null;
+    const isAllowedImageType = ALLOWED_TYPES.includes(file.type as (typeof ALLOWED_TYPES)[number]);
 
-  if (isAllowedImageType) {
-    const imageMetadata = await sharp(fileBuffer).metadata();
-    width = imageMetadata.width ?? null;
-    height = imageMetadata.height ?? null;
+    if (isAllowedImageType) {
+      const imageMetadata = await sharp(fileBuffer).metadata();
+      width = imageMetadata.width ?? null;
+      height = imageMetadata.height ?? null;
 
-    if (width && height) {
-      const [placeholderData, generatedFormats] = await Promise.all([getPlaiceholder(fileBuffer, { size: 32 }), processImage(fileBuffer, width)]);
+      if (width && height) {
+        const [placeholderData, generatedFormats] = await Promise.all([
+          getPlaiceholder(fileBuffer, { size: 32 }),
+          processImage(fileBuffer, width, id, datePrefix),
+        ]);
 
-      placeholder = placeholderData.base64;
-      dominantColor = placeholderData.color.hex;
-      formats = generatedFormats;
+        placeholder = placeholderData.base64;
+        dominantColor = placeholderData.color.hex;
+        formats = generatedFormats;
+        writtenKeys.push(...Object.values(formats).map((dt) => dt.path));
+      }
     }
-  }
 
-  return {
-    data: {
-      dominantColor,
-      filename,
-      formats: formats ? (structuredClone(formats) as unknown as Prisma.InputJsonValue) : undefined,
-      height,
-      mimetype: file.type || "application/octet-stream",
-      originalFilename,
-      path: relativePath,
-      placeholder,
-      size: file.size,
-      url: `/${relativePath}`,
-      width,
-    },
-    filenames: [filename, ...Object.values(formats ?? {}).map((dt) => dt.filename)],
-  };
+    return {
+      data: {
+        dominantColor,
+        filename,
+        formats: formats ? (structuredClone(formats) as unknown as Prisma.InputJsonValue) : undefined,
+        height,
+        mimetype: file.type || "application/octet-stream",
+        originalFilename: file.name,
+        path: originalKey,
+        placeholder,
+        size: file.size,
+        url: toObjectUrl(originalKey),
+        width,
+      },
+      keys: writtenKeys,
+    };
+  } catch (error) {
+    await removeUploadFiles({ keys: writtenKeys });
+    throw error;
+  }
 };
 
 export const createFileRecord = async ({ data, tx = prisma }: { data: Prisma.FilesCreateInput; tx?: Prisma.TransactionClient }): Promise<IData> => {
@@ -160,9 +163,9 @@ export const deleteFileRecord = async ({ id, tx = prisma }: { id: string; tx?: P
   return toIData(fileRecord);
 };
 
-export const removeUploadFiles = async (props: { file: Pick<IFilesModel, "filename" | "formats"> } | { filenames: string[] }): Promise<string[]> => {
-  const filenames = "filenames" in props ? props.filenames : getFilenames(props.file);
-  const results = await Promise.all(filenames.map((dt) => deleteUploadedFile(dt)));
+export const removeUploadFiles = async (props: { file: Pick<IFilesModel, "formats" | "path"> } | { keys: string[] }): Promise<string[]> => {
+  const keys = "keys" in props ? props.keys : getKeys(props.file);
+  const results = await Promise.all(keys.map((dt) => deleteObject(dt)));
 
   return results.filter((dt): dt is string => dt !== null);
 };
@@ -173,7 +176,7 @@ export const uploadFiles = async ({ file }: { file: File }): Promise<IData> => {
   try {
     return await createFileRecord({ data: prepared.data });
   } catch (error) {
-    await removeUploadFiles({ filenames: prepared.filenames });
+    await removeUploadFiles({ keys: prepared.keys });
     throw error;
   }
 };

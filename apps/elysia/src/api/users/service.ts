@@ -102,7 +102,7 @@ export const service = {
         return { oldFile, updatedUser };
       })
       .catch(async (error) => {
-        await removeUploadFiles({ filenames: prepared.filenames });
+        await removeUploadFiles({ keys: prepared.keys });
         throw error;
       });
 

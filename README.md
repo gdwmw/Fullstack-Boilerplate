@@ -15,9 +15,10 @@ Boilerplate by [Gede Dewo Wahyu M.W](https://github.com/gdwmw)
 ![Prisma](https://img.shields.io/badge/ORM-Prisma-2D3748)
 ![PostgreSQL](https://img.shields.io/badge/Database-PostgreSQL-blue)
 ![Redis](https://img.shields.io/badge/Cache-Redis-red)
+![RustFS](<https://img.shields.io/badge/Storage-RustFS%20(S3)-orange>)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-A fullstack starter kit: Next.js frontend, Elysia.js REST API with Prisma, PostgreSQL, Redis, and Docker-based deployment.
+A fullstack starter kit: Next.js frontend, Elysia.js REST API with Prisma, PostgreSQL, Redis, S3-compatible object storage (RustFS), and Docker-based deployment.
 
 ---
 
@@ -38,6 +39,7 @@ Make sure the following are installed:
 - ⚡ Bun
 - 🐘 PostgreSQL
 - 🔴 Redis
+- 🪣 RustFS or any S3-compatible object storage
 - 🐳 Docker (optional, for container deployment)
 
 ---
@@ -72,6 +74,8 @@ Update at least:
 - `apps/elysia/.env`
 - `apps/next/.env`
 
+The API requires the `S3_*` variables in `apps/elysia/.env` (`S3_ENDPOINT`, `S3_ACCESS_KEY`, `S3_SECRET_KEY`, `S3_BUCKET`, `S3_REGION`). They can point to a local RustFS instance or a remote S3-compatible service.
+
 💡 Generate random secrets for JWT/tokens:
 
 ```bash
@@ -82,6 +86,7 @@ bun run base64
 
 - 🐘 PostgreSQL must be active (`DATABASE_URL`)
 - 🔴 Redis must be active (`REDIS_URL`)
+- 🪣 Object storage must be reachable (`S3_ENDPOINT`) with the target bucket created
 
 6. **Run database migrations**
 
@@ -116,6 +121,20 @@ bun run dev
 ├── compose.yaml           # Production compose stack (Dokploy)
 └── .env.example          # Root environment template for Docker Compose
 ```
+
+### 🪣 Object Storage
+
+Uploaded files are stored in an S3-compatible bucket (RustFS by default) instead of the local filesystem. Object keys are organized by date and format:
+
+```text
+uploads/yyyy/MM/dd/<uuid>.<ext>              # original file
+uploads/yyyy/MM/dd/thumbnail/<uuid>.webp    # generated variants
+uploads/yyyy/MM/dd/small/<uuid>.webp
+uploads/yyyy/MM/dd/medium/<uuid>.webp
+uploads/yyyy/MM/dd/large/<uuid>.webp
+```
+
+Files are served through the API at `GET /uploads/*`, which streams objects from the bucket — the frontend keeps using the `url`/`path` fields returned by the upload endpoints.
 
 ---
 
@@ -179,14 +198,16 @@ bun run start:elysia
 
 ## 🐳 Docker (Dokploy)
 
-Each app has its own `Dockerfile`, and the root `compose.yaml` targets **Dokploy** deployment via GitHub. It connects to external PostgreSQL and Redis over `dokploy-network`.
+Each app has its own `Dockerfile`, and the root `compose.yaml` targets **Dokploy** deployment via GitHub. It connects to external PostgreSQL, Redis, and S3-compatible object storage (e.g. a separate RustFS Dokploy service) over `dokploy-network`.
 
 1. **Create a Compose service in Dokploy**
    - Connect your GitHub repository and use `./compose.yaml` as the Compose path.
 2. **Set Environment Variables**
-   - Add the variables from root `.env.example` in Dokploy's **Environment Variables** tab.
+   - Add the variables from root `.env.example` in Dokploy's **Environment Variables** tab, including the `S3_*` variables pointing to your object storage service.
 3. **Configure Domains**
    - Map your frontend domain to `next` (port `3000`) and API domain to `elysia` (port `1337`), then click **Deploy**.
+4. **Prepare the bucket**
+   - Create the bucket named in `S3_BUCKET` (e.g. `boilerplate`) in your object storage service console before uploading files.
 
 > `elysia` runs database migrations automatically on startup. For `next`, `NEXT_PUBLIC_*` variables are inlined at build time, so trigger a **Rebuild** after changing them.
 

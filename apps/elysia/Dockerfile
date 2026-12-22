@@ -68,9 +68,6 @@ COPY --from=builder --chown=bun:bun /app/apps/elysia/prisma ./apps/elysia/prisma
 COPY --from=builder --chown=bun:bun /app/apps/elysia/src ./apps/elysia/src
 COPY --from=builder --chown=bun:bun /app/apps/elysia/node_modules ./apps/elysia/node_modules
 
-RUN mkdir -p /app/apps/elysia/uploads && \
-    chown bun:bun /app/apps/elysia/uploads
-
 USER bun
 WORKDIR /app/apps/elysia
 
