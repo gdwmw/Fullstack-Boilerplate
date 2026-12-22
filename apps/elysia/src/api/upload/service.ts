@@ -84,7 +84,10 @@ const deleteObject = async (key: string): Promise<null | string> => {
   }
 };
 
-const getKeys = (file: Pick<IFilesModel, "formats" | "path">): string[] => [file.path, ...Object.values(file.formats ?? {}).map((dt) => dt.path)];
+export const getKeys = (file: Pick<IFilesModel, "formats" | "path">): string[] => [
+  file.path,
+  ...Object.values(file.formats ?? {}).map((dt) => dt.path),
+];
 
 export const prepareUploadFiles = async ({ file }: { file: File }): Promise<IPreparedUpload> => {
   const id = randomUUID();
