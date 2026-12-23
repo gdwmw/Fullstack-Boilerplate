@@ -112,6 +112,13 @@ export const Main: FC = (): ReactElement => {
 
   const watch = useWatch({ control });
 
+  const hasChanges =
+    watch.name !== meQuery.data?.name ||
+    watch.username !== meQuery.data?.username ||
+    watch.email !== meQuery.data?.email ||
+    watch.phone !== meQuery.data?.phone ||
+    Boolean(watch?.image?.[0]);
+
   useEffect(() => {
     if (meQuery.data) {
       reset({
@@ -310,7 +317,7 @@ export const Main: FC = (): ReactElement => {
               sm:w-auto
             "
             color="black"
-            disabled={updateProfileMutation.isPending}
+            disabled={updateProfileMutation.isPending || !hasChanges}
             label={updateProfileMutation.isPending ? "Saving…" : "Save Changes"}
             size="md"
             variant="solid"
