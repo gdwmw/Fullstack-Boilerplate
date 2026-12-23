@@ -113,10 +113,10 @@ export const Main: FC = (): ReactElement => {
   const watch = useWatch({ control });
 
   const hasChanges =
-    watch.name !== meQuery.data?.name ||
-    watch.username !== meQuery.data?.username ||
-    watch.email !== meQuery.data?.email ||
-    watch.phone !== meQuery.data?.phone ||
+    watch.name?.trim() !== meQuery.data?.name ||
+    watch.username?.trim() !== meQuery.data?.username ||
+    watch.email?.trim() !== meQuery.data?.email ||
+    watch.phone?.trim() !== meQuery.data?.phone ||
     Boolean(watch?.image?.[0]);
 
   useEffect(() => {
