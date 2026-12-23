@@ -319,6 +319,7 @@ export const Main: FC = (): ReactElement => {
             color="black"
             disabled={updateProfileMutation.isPending || !hasChanges}
             label={updateProfileMutation.isPending ? "Saving…" : "Save Changes"}
+            loading={updateProfileMutation.isPending}
             size="md"
             variant="solid"
           />

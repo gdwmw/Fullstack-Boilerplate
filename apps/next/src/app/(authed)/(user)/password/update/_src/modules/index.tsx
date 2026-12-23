@@ -128,6 +128,7 @@ export const UpdatePasswordModules: FC = (): ReactElement => {
           color="black"
           disabled={updatePasswordMutation.isPending}
           label={updatePasswordMutation.isPending ? "Updating…" : "Update Password"}
+          loading={updatePasswordMutation.isPending}
           size="md"
           variant="solid"
         />

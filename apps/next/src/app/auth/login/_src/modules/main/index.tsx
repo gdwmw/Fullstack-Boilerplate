@@ -138,6 +138,7 @@ export const Main: FC = (): ReactElement => {
           color="black"
           disabled={loginMutation.isPending}
           label={loginMutation.isPending ? "Signing in…" : "Sign In"}
+          loading={loginMutation.isPending}
           size="md"
           variant="solid"
         />

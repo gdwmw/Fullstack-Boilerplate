@@ -5,11 +5,12 @@ import { ExampleA, IExampleA } from "@/src/components/elements/example/A/Example
 
 interface I {
   label: string;
+  loading?: boolean;
 }
 
-export const SubmitButton: FC<I & IExampleA> = ({ disabled, label, ...props }): ReactElement => (
+export const SubmitButton: FC<I & IExampleA> = ({ disabled, label, loading = false, ...props }): ReactElement => (
   <ExampleA disabled={disabled} type="submit" {...props}>
-    {disabled ? <Loader2 className="animate-spin" size={16} /> : null}
+    {loading ? <Loader2 className="animate-spin" size={16} /> : null}
     {label}
   </ExampleA>
 );

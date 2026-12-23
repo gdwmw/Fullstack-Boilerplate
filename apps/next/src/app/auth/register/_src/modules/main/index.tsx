@@ -176,6 +176,7 @@ export const Main: FC = (): ReactElement => {
           color="black"
           disabled={registerMutation.isPending}
           label={registerMutation.isPending ? "Creating account…" : "Create Account"}
+          loading={registerMutation.isPending}
           size="md"
           variant="solid"
         />
