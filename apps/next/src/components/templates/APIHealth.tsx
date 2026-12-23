@@ -42,10 +42,6 @@ export const APIHealth: FC = (): ReactElement => {
     };
 
     const checkConfiguredConnections = () => {
-      if (!isOpen) {
-        return;
-      }
-
       const connectionChecks = ENVIRONMENT_DATA_VALUES.map((dt, i) => {
         if (!dt) {
           setConnectionStatus(false, i);
