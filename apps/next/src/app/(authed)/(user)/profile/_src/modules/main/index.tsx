@@ -116,6 +116,7 @@ export const Main: FC = (): ReactElement => {
     if (meQuery.data) {
       reset({
         email: meQuery.data.email,
+        image: null,
         name: meQuery.data.name,
         phone: meQuery.data.phone,
         username: meQuery.data.username,
@@ -200,7 +201,6 @@ export const Main: FC = (): ReactElement => {
         queryClient.invalidateQueries({ queryKey: ["me"] }),
       ]);
       logTemplate.SUCCESS("profile updated!", "auth/profile");
-      window.location.reload();
     },
   });
 
