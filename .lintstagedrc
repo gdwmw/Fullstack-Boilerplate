@@ -1,0 +1,4 @@
+{
+  "*.{js,jsx,ts,tsx,mjs,cjs}": ["bun lint --no-script --fix --max-warnings 0 --no-warn-ignored", "bun fmt"],
+  "*.{json,css,md}": ["bun fmt"]
+}

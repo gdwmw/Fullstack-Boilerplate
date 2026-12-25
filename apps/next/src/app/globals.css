@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+@custom-variant coarse (@media (pointer: coarse));
+
+@theme inline {
+  --font-geistMono: var(--font-geist-mono);
+  --font-geistSans: var(--font-geist-sans);
+  --font-inter: var(--font-inter);
+  --font-roboto: var(--font-roboto);
+}

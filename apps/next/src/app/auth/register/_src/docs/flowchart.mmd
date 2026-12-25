@@ -1,0 +1,14 @@
+flowchart TD
+    A["RegisterModules (server component)"] --> B["getAllSession()"]
+    B --> C{"session?.user?.status?"}
+    C -- "yes" --> D["redirect('/')"]
+    C -- "no / undefined" --> E["render <Main />"]
+    E --> F["Main (client component)"]
+    F --> G["useForm + zodResolver(registerFormSchema)"]
+    G --> H["FORM_FIELDS_DATA.map → ExampleInput"]
+    H --> I["handleSubmit → onSubmit"]
+    I --> J["registerMutation.mutate(dt)"]
+    J --> K["POSTRegister(payload without confirmPassword)"]
+    K -- "success" --> L["logTemplate.SUCCESS → router.push('/auth/login') → reset()"]
+    K -- "error" --> M["setErrorMessage(axiosError.response?.data?.message ?? fallback) → logTemplate.WARN"]
+    M --> N["show errorMessage banner"]

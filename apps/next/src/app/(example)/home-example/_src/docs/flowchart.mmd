@@ -1,0 +1,8 @@
+flowchart TD
+    A["HomeModules (server component)"] --> B["Promise.all: getSession('status') + getCookie('theme')"]
+    B --> C{"session exists?"}
+    C -- "yes" --> D["Show: Header + ChangeThemeButton + LogoutButton"]
+    D --> E["Nav: Account Profile link (/profile)"]
+    E --> F["Nav: Session Pages → User Session (/user-example) + Admin Session (/admin-example)"]
+    C -- "no" --> G["Nav: Sign In (/auth/login) + Create Account (/auth/register)"]
+    H["Container (no href/label → no back button)"] -.-> A
