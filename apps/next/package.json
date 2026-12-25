@@ -19,7 +19,7 @@
     "cpenv": "cp .env.example .env"
   },
   "dependencies": {
-    "@hookform/resolvers": "^7.0.27",
+    "@hookform/resolvers": "^7.0.29",
     "@repo/constants": "*",
     "@repo/schemas": "*",
     "@repo/types": "*",

@@ -42,7 +42,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
     "@repo/eslint-config": "*",
-    "commitizen": "^6.1.0",
+    "commitizen": "^6.1.1",
     "cz-git": "^1.14.1",
     "eslint": "^10.17.0",
     "husky": "^9.1.7",
