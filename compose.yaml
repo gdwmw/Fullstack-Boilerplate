@@ -7,7 +7,6 @@ x-logging: &logging
     max-file: "3"
 
 x-common: &common
-  restart: unless-stopped
   init: true
   stop_grace_period: 15s
   security_opt:
@@ -62,12 +61,7 @@ services:
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?NEXTAUTH_SECRET is required}
       NEXTAUTH_SESSION_EXPIRES_IN: ${NEXTAUTH_SESSION_EXPIRES_IN:-7d}
       REFRESH_TOKEN_SECRET: ${REFRESH_TOKEN_SECRET:?REFRESH_TOKEN_SECRET is required}
-    depends_on:
-      elysia:
-        condition: service_healthy
 
 networks:
-  # External network created by Dokploy/Traefik. Remove this block and the
-  # `networks:` reference in x-common if you deploy without Dokploy.
   dokploy-network:
     external: true

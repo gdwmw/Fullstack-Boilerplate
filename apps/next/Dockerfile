@@ -76,7 +76,4 @@ USER bun
 
 EXPOSE 3000
 
-HEALTHCHECK --interval=15s --timeout=5s --retries=3 --start-period=15s \
-    CMD bun -e "fetch('http://127.0.0.1:' + (process.env.PORT || 3000), { signal: AbortSignal.timeout(4000) }).then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-
 CMD ["bun", "apps/next/server.js"]

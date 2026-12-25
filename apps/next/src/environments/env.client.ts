@@ -6,7 +6,7 @@ const booleanFromString = z
 
 const clientEnvSchema = z.object({
   NEXT_PUBLIC_ACCESS_TOKEN_EXPIRES_IN: z.string().min(1).default("15m"),
-  NEXT_PUBLIC_BASE_API_URL: z.string().min(1, "NEXT_PUBLIC_BASE_API_URL is required").url(),
+  NEXT_PUBLIC_BASE_API_URL: z.url({ message: "NEXT_PUBLIC_BASE_API_URL is required and must be a valid URL" }),
   NEXT_PUBLIC_DEBUG_MODE: booleanFromString.default(false),
   NEXT_PUBLIC_REFRESH_BUFFER_MS: z.string().min(1).default("15s"),
 });

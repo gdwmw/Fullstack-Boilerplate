@@ -73,8 +73,5 @@ WORKDIR /app/apps/elysia
 
 EXPOSE 1337
 
-HEALTHCHECK --interval=15s --timeout=5s --retries=3 --start-period=20s \
-    CMD bun -e "fetch('http://127.0.0.1:' + (process.env.ELYSIA_PORT || 1337), { signal: AbortSignal.timeout(4000) }).then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
-
 # Apply pending Prisma migrations, then start the API under Bun.
 CMD ["sh", "-c", "bun run ./node_modules/prisma/build/index.js migrate deploy && exec bun run src/index.ts"]
