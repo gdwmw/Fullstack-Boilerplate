@@ -8,6 +8,7 @@ x-logging: &logging
 
 x-common: &common
   init: true
+  restart: unless-stopped
   stop_grace_period: 15s
   security_opt:
     - no-new-privileges:true
