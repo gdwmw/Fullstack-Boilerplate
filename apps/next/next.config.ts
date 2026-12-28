@@ -1,3 +1,4 @@
+import { withTailcloak } from "@tailcloak/next";
 import { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -32,4 +33,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withTailcloak(nextConfig);

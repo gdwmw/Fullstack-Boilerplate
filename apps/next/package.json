@@ -48,6 +48,7 @@
     "@playwright/test": "^1.66.1",
     "@repo/eslint-config": "*",
     "@storybook/nextjs-vite": "^11.1.0",
+    "@tailcloak/next": "^0.7.0",
     "@tailwindcss/turbopack": "^4.3.5",
     "@tailwindcss/vite": "4.3.5",
     "@testing-library/dom": "^10.4.2",

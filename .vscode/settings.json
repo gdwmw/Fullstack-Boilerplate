@@ -19,5 +19,6 @@
   "tailwindCSS.experimental.classRegex": [
     "(?<=[?:]\\s*)[\"'`]([^\"'`]+)[\"'`]",
     "\\b(?:const|let|var)\\s+[\\w$]*(?:[cC][lL][aA][sS][sS][nN][aA][mM][eE]|[tT][wW][mM])[\\w$]*\\s*=\\s*[\"'`]([^\"'`]+)[\"'`]"
-  ]
+  ],
+  "npm.scriptRunner": "bun"
 }

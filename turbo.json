@@ -1,6 +1,7 @@
 {
   "$schema": "https://turborepo.dev/schema.json",
   "ui": "tui",
+  "globalDependencies": ["tailcloak.config.ts"],
   "globalEnv": [
     "NODE_ENV",
     "ELYSIA_PORT",
