@@ -3,5 +3,5 @@ import type { TailcloakConfig } from "tailcloak";
 export default {
   functions: ["twm"],
   prefix: "tc_",
-  seed: "906b48f58d9a1bc413ee45ce4ffb0a43",
+  seed: "71d048d01d93e254f6e832e8ec5625a0",
 } satisfies TailcloakConfig;

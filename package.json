@@ -48,7 +48,6 @@
     "husky": "^9.1.7",
     "lint-staged": "^17.7.1",
     "prettier": "3.10.3",
-    "tailcloak": "^0.7.0",
     "turbo": "^2.11.17",
     "typescript": "6.0.3"
   },
