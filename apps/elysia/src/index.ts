@@ -30,13 +30,15 @@ const app = new Elysia()
     }
 
     const object = s3.file(`${S3_KEY_PREFIX}/${wildcard}`);
+    const stats = await object.stat().catch(() => null);
 
-    if (!(await object.exists())) {
+    if (!stats) {
       set.status = 404;
       return "file not found";
     }
 
-    set.headers["content-type"] = object.type || "application/octet-stream";
+    set.headers["content-type"] = stats.type || "application/octet-stream";
+    set.headers["content-disposition"] = "inline";
     return new Response(object.stream());
   })
 

@@ -1,4 +1,4 @@
-import { schemaMessage } from "@repo/constants";
+import { MAX_FILE_SIZE, schemaMessage } from "@repo/constants";
 import { z } from "zod";
 
 const commonSchema = z.object({
@@ -7,7 +7,10 @@ const commonSchema = z.object({
     .any()
     .refine((files) => files instanceof FileList, "invalid file list")
     .refine((files) => files.length <= 1, "maximum 1 files")
-    .refine((files) => Array.from(files).every((dt) => (dt as File).size <= 5 * 1024 * 1024), "maximum file size 5 MB")
+    .refine(
+      (files) => Array.from(files).every((dt) => (dt as File).size <= MAX_FILE_SIZE),
+      schemaMessage.file.maxSize("file", `"${(MAX_FILE_SIZE / (1024 * 1024)).toFixed(0)} MB"`),
+    )
     .optional(),
   name: z
     .string()

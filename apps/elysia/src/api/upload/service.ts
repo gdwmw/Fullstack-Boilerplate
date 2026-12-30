@@ -2,6 +2,7 @@ import { ALLOWED_TYPES, IMAGE_FORMATS } from "@repo/constants";
 import { IFilesModel, IMeta, TFormats } from "@repo/types";
 import { randomUUID } from "crypto";
 import { format } from "date-fns";
+import { fileTypeFromBuffer } from "file-type";
 import { extname } from "path";
 import { getPlaiceholder } from "plaiceholder";
 import sharp from "sharp";
@@ -91,22 +92,26 @@ export const getKeys = (file: Pick<IFilesModel, "formats" | "path">): string[] =
 
 export const prepareUploadFiles = async ({ file }: { file: File }): Promise<IPreparedUpload> => {
   const id = randomUUID();
-  const extension = extname(file.name);
+  const originalName = file.name.trim();
+  const extension = extname(originalName);
   const datePrefix = format(new Date(), "yyyy/MM/dd");
   const filename = `${id}${extension}`;
   const originalKey = `${S3_KEY_PREFIX}/${datePrefix}/${filename}`;
   const fileBuffer = Buffer.from(await file.arrayBuffer());
+  const detected = await fileTypeFromBuffer(fileBuffer);
+  const mimeType = detected?.mime ?? (file.type && file.type !== "application/octet-stream" ? file.type : Bun.file(originalName).type);
   const writtenKeys = [originalKey];
 
   try {
-    await s3.write(originalKey, fileBuffer, { type: file.type || "application/octet-stream" });
+    await s3.write(originalKey, fileBuffer, { type: mimeType });
 
     let width: null | number = null;
     let height: null | number = null;
     let dominantColor: null | string = null;
     let placeholder: null | string = null;
     let formats: null | TFormats = null;
-    const isAllowedImageType = ALLOWED_TYPES.includes(file.type as (typeof ALLOWED_TYPES)[number]);
+
+    const isAllowedImageType = ALLOWED_TYPES.includes(mimeType as (typeof ALLOWED_TYPES)[number]);
 
     if (isAllowedImageType) {
       const imageMetadata = await sharp(fileBuffer).metadata();
@@ -132,8 +137,8 @@ export const prepareUploadFiles = async ({ file }: { file: File }): Promise<IPre
         filename,
         formats: formats ? (structuredClone(formats) as unknown as Prisma.InputJsonValue) : undefined,
         height,
-        mimetype: file.type || "application/octet-stream",
-        originalFilename: file.name,
+        mimetype: mimeType,
+        originalFilename: originalName,
         path: originalKey,
         placeholder,
         size: file.size,
