@@ -1,0 +1,5 @@
+bun run lint
+bun run check-types
+bun run test
+bun run storybook:build
+bun run build

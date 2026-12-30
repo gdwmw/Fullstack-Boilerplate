@@ -1,0 +1,3 @@
+# Linguist: exclude generated/vendored dirs from language stats
+.agents/** linguist-vendored
+graphify-out/** linguist-vendored

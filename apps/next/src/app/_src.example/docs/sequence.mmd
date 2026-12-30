@@ -1,0 +1,11 @@
+sequenceDiagram
+    actor User
+    participant Page as page.tsx
+    participant Modules as _src/modules
+    participant API as Elysia API
+
+    User->>Page: request route
+    Page->>Modules: render
+    Modules->>API: fetch data
+    API-->>Modules: response
+    Modules-->>User: HTML

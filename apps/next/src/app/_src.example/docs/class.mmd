@@ -1,0 +1,14 @@
+classDiagram
+    class Page {
+        +metadata
+        +render()
+    }
+    class Modules {
+        +server guards
+    }
+    class Main {
+        +useForm()
+        +useMutation()
+    }
+    Page --> Modules
+    Modules --> Main

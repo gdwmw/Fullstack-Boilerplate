@@ -1,0 +1,44 @@
+# Agent skills & tooling docs — not project code
+.agents/
+.devin/skills/
+.claude/
+
+# Documentation
+**/*.md
+
+# Config files, CI & dotfiles — not runtime code
+.*
+**/*.config.*
+**/package.json
+**/*.json
+**/*.yml
+**/*.yaml
+**/tsconfig*.json
+**/*.sql
+packages/eslint-config/
+.storybook/
+
+# Tests, stories & e2e — not production code
+**/*.test.*
+**/*.spec.*
+**/*.stories.*
+**/stories/
+**/__tests__/
+**/__mocks__/
+apps/next/playwright/
+
+# Assets
+public/
+apps/next/public/
+
+# Build artifacts & graph output itself
+graphify-out/
+.next/
+dist/
+storybook-static/
+node_modules/
+
+# Generated code & templates — not hand-written source
+apps/elysia/src/generated/
+**/*.prisma
+apps/next/_src.example/

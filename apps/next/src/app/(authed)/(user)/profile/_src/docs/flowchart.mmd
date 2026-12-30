@@ -1,0 +1,22 @@
+flowchart TD
+    A["ProfileModules (server component)"] --> B["new QueryClient + getAllSession()"]
+    B --> C{"isAccessTokenFresh(session.user.accessTokenExpiresAt)?"}
+    C -- "yes" --> D["queryClient.query: GETMe() → store under queryKey ['me']"]
+    C -- "no" --> E["skip prefetch"]
+    D --> F["HydrationBoundary(state=dehydrate(queryClient))"]
+    E --> F
+    F --> G["render <Main /> (client)"]
+    G --> H["useSession + useQuery(['me']) enabled=isAccessTokenFresh"]
+    H --> I["meQuery.data → reset form (name, username, email, phone)"]
+    I --> J["watch.image[0] → FileReader → previewImage (dataURL)"]
+    J --> K["Avatar shows previewImage / meQuery.data.image"]
+    K --> L["handleSubmit → onSubmit → updateProfileMutation.mutate(dt)"]
+    L --> M{"dt.image present?"}
+    M -- "yes" --> N["PUTUsersImage(id, file) → imageId"]
+    M -- "no" --> O["imageId = currentUser.imageId"]
+    N --> P["PUTUsers(id, email/name/phone/username/imageId)"]
+    O --> P
+    P --> Q{"userResponse.data?"}
+    Q -- "no" --> R["throw Error → onError: setErrorMessage + logTemplate.WARN"]
+    Q -- "yes" --> S["onSuccess: session.update(new user) + invalidateQueries(['me'])"]
+    S --> T["logTemplate.SUCCESS → window.location.reload()"]

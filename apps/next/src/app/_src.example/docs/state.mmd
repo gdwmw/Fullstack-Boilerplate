@@ -1,0 +1,8 @@
+stateDiagram-v2
+    [*] --> Idle
+    Idle --> Loading: submit / fetch
+    Loading --> Success: resolved
+    Loading --> Error: rejected
+    Success --> Idle: reset
+    Error --> Idle: retry / reset
+    
